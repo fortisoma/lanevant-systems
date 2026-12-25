@@ -42,9 +42,9 @@ app.innerHTML = `
     <div class="topline"><div class="container topline-inner"><span class="status-mark"></span><span>INDEPENDENT SECURITY ENGINEERING & INTELLIGENCE</span><span class="topline-right">PRECISION / INTELLIGENCE / RESILIENCE</span></div></div>
     <header class="header" id="top">
       <div class="container nav-wrap">
-        <a class="brand" href="#top" aria-label="LANEVANT Systems home">
+        <a class="brand" href="#top" aria-label="LANEVANT home">
           <span class="brand-mark"><span></span><span></span><span></span></span>
-          <span class="brand-word">LANEVANT<span>SYSTEMS</span></span>
+          <span class="brand-word">LANEVANT</span>
         </a>
         <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav">${icon("menu")}</button>
         <nav class="nav" id="primary-nav" aria-label="Primary navigation">
@@ -85,7 +85,7 @@ app.innerHTML = `
       <section class="intro section-light">
         <div class="container intro-grid">
           <div class="section-kicker dark-kicker"><span>01</span><span>WHO WE ARE</span></div>
-          <div class="intro-main"><p class="statement">Security is not a product. It is a <em>discipline</em> — built through understanding, engineering and continuous attention.</p><p class="intro-note">LANEVANT SYSTEMS is an emerging security organisation focused on the intersection of cyber resilience, technical assurance and intelligence-led decision-making. We believe effective security starts with seeing the environment clearly.</p></div>
+          <div class="intro-main"><p class="statement">Security is not a product. It is a <em>discipline</em> — built through understanding, engineering and continuous attention.</p><p class="intro-note">LANEVANT is an emerging security organisation focused on the intersection of cyber resilience, technical assurance and intelligence-led decision-making. We believe effective security starts with seeing the environment clearly.</p></div>
           <div class="intro-aside"><div class="aside-rule"></div><span>OUR MANDATE</span><strong>Make the complex<br>understandable.<br>Make the essential<br>more resilient.</strong></div>
         </div>
       </section>
@@ -132,7 +132,7 @@ app.innerHTML = `
       <section class="contact section-light" id="contact">
         <div class="container contact-inner">
           <div class="section-kicker dark-kicker"><span>06</span><span>THE NEXT STEP</span></div>
-          <div class="contact-content"><h2>Make the next<br>decision a <em>stronger one.</em></h2><p>LANEVANT SYSTEMS is establishing its public presence. Our formal enquiry channels and service information will be published as they are confirmed.</p><a class="button button-dark" href="https://github.com/fortisoma/lanevant-systems" target="_blank" rel="noreferrer">Follow our development ${icon("arrowUp")}</a></div>
+          <div class="contact-content"><h2>Make the next<br>decision a <em>stronger one.</em></h2><p>LANEVANT is establishing its public presence. Our formal enquiry channels and service information will be published as they are confirmed.</p><a class="button button-dark" href="https://github.com/fortisoma/lanevant-systems" target="_blank" rel="noreferrer">Follow our development ${icon("arrowUp")}</a></div>
           <div class="contact-mark"><div class="brand-mark large-mark"><span></span><span></span><span></span></div><span>LV / SYSTEMS</span></div>
         </div>
       </section>
