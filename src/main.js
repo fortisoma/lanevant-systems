@@ -1,0 +1,179 @@
+import "./style.css";
+
+const icon = (name) => {
+  const paths = {
+    arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    arrowUp: '<path d="M7 17 17 7M7 7h10v10"/>',
+    shield: '<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/>',
+    radar: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="m12 12 6-6M12 3v2M21 12h-2"/>',
+    network: '<circle cx="12" cy="5" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="m11 7-5 9m7-9 5 9M7 18h10"/>',
+    lock: '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/>',
+    scan: '<path d="M4 8V5a1 1 0 0 1 1-1h3m8 0h3a1 1 0 0 1 1 1v3m0 8v3a1 1 0 0 1-1 1h-3m-8 0H5a1 1 0 0 1-1-1v-3M4 12h16"/>',
+    layers: '<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/>',
+    compass: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8 4.8-2.2Z"/>',
+    menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+    close: '<path d="m6 6 12 12M18 6 6 18"/>',
+    check: '<path d="m5 12 4 4L19 6"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>'
+  };
+  return `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">${paths[name] ?? paths.arrow}</svg>`;
+};
+
+const capabilities = [
+  { n:"01", icon:"shield", title:"Cybersecurity strategy", text:"Turn security priorities into a coherent programme grounded in business context, risk and measurable outcomes." },
+  { n:"02", icon:"radar", title:"Threat intelligence", text:"Develop a clearer picture of relevant threats, adversary behaviour and the signals that matter to decisions." },
+  { n:"03", icon:"scan", title:"Security assessment", text:"Identify weaknesses, test assumptions and establish a defensible view of exposure across digital environments." },
+  { n:"04", icon:"lock", title:"Security engineering", text:"Design practical safeguards, secure architectures and controls that support resilient operations." },
+  { n:"05", icon:"network", title:"Infrastructure resilience", text:"Strengthen the systems, dependencies and recovery practices that keep essential services dependable." },
+  { n:"06", icon:"layers", title:"Security operations", text:"Improve the workflows, coordination and evidence behind detection, response and continuous improvement." }
+];
+
+const principles = [
+  ["01","Evidence before assertion","Recommendations should be traceable to observations, validated information and clearly stated assumptions."],
+  ["02","Security by design","Resilience is engineered into systems and processes, not added as an afterthought."],
+  ["03","Proportionate action","Controls should address meaningful risk while respecting operational realities."],
+  ["04","Human accountability","Technology can extend capability; responsibility, authority and consequential decisions remain explicit."]
+];
+
+const app = document.querySelector("#app");
+
+app.innerHTML = `
+  <div class="site-shell">
+    <div class="topline"><div class="container topline-inner"><span class="status-mark"></span><span>INDEPENDENT SECURITY ENGINEERING & INTELLIGENCE</span><span class="topline-right">PRECISION / INTELLIGENCE / RESILIENCE</span></div></div>
+    <header class="header" id="top">
+      <div class="container nav-wrap">
+        <a class="brand" href="#top" aria-label="LANEVANT Systems home">
+          <span class="brand-mark"><span></span><span></span><span></span></span>
+          <span class="brand-word">LANEVANT<span>SYSTEMS</span></span>
+        </a>
+        <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav">${icon("menu")}</button>
+        <nav class="nav" id="primary-nav" aria-label="Primary navigation">
+          <a href="#capabilities">Capabilities</a><a href="#approach">Approach</a><a href="#sectors">Sectors</a><a href="#principles">Principles</a>
+          <a class="nav-cta" href="#contact">Start a conversation ${icon("arrowUp")}</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-grid"></div><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-line"></span> SECURITY FOR A COMPLEX WORLD</div>
+            <h1>Clarity in the<br><em>face of complexity.</em></h1>
+            <p class="hero-lede">We bring together cybersecurity, security engineering and intelligence to help organisations understand risk, strengthen resilience and make better security decisions.</p>
+            <div class="hero-actions"><a class="button button-primary" href="#capabilities">Explore our capabilities ${icon("arrow")}</a><a class="text-link" href="#approach">How we think <span>↘</span></a></div>
+            <div class="hero-proof"><span class="proof-rule"></span><span>DISCIPLINED BY EVIDENCE</span><span class="proof-dot">·</span><span>BUILT FOR RESILIENCE</span></div>
+          </div>
+          <div class="hero-visual" aria-label="Abstract security systems visual" role="img">
+            <div class="visual-label label-top"><span>LV / 001</span><span>OPERATIONAL PICTURE</span></div>
+            <div class="radar-frame">
+              <div class="radar-ring ring-a"></div><div class="radar-ring ring-b"></div><div class="radar-ring ring-c"></div>
+              <div class="radar-cross cross-h"></div><div class="radar-cross cross-v"></div>
+              <div class="radar-sweep"></div><div class="radar-core"></div>
+              <span class="radar-point point-a"></span><span class="radar-point point-b"></span><span class="radar-point point-c"></span>
+              <span class="radar-coordinate coord-a">51°30' N</span><span class="radar-coordinate coord-b">00°07' W</span>
+              <div class="radar-center">L<span>V</span></div>
+            </div>
+            <div class="visual-label label-bottom"><span>ASSESS</span><i></i><span>UNDERSTAND</span><i></i><span>STRENGTHEN</span></div>
+            <div class="visual-index">01 <span>/</span> 04</div>
+          </div>
+        </div>
+        <div class="hero-foot container"><span>INDEPENDENT THINKING. ENGINEERED RESILIENCE.</span><span>SCROLL TO EXPLORE <b>↓</b></span></div>
+      </section>
+
+      <section class="intro section-light">
+        <div class="container intro-grid">
+          <div class="section-kicker dark-kicker"><span>01</span><span>WHO WE ARE</span></div>
+          <div class="intro-main"><p class="statement">Security is not a product. It is a <em>discipline</em> — built through understanding, engineering and continuous attention.</p><p class="intro-note">LANEVANT SYSTEMS is an emerging security organisation focused on the intersection of cyber resilience, technical assurance and intelligence-led decision-making. We believe effective security starts with seeing the environment clearly.</p></div>
+          <div class="intro-aside"><div class="aside-rule"></div><span>OUR MANDATE</span><strong>Make the complex<br>understandable.<br>Make the essential<br>more resilient.</strong></div>
+        </div>
+      </section>
+
+      <section class="capabilities section-dark" id="capabilities">
+        <div class="container">
+          <div class="section-heading"><div><div class="section-kicker"><span>02</span><span>WHAT WE FOCUS ON</span></div><h2>Capability, connected.</h2></div><p>Security challenges rarely exist in isolation. Our areas of focus connect intelligence, technical understanding and practical engineering.</p></div>
+          <div class="capability-grid">${capabilities.map(c=>`<article class="capability-card reveal"><div class="card-top"><span class="card-number">${c.n}</span><span class="card-icon">${icon(c.icon)}</span></div><h3>${c.title}</h3><p>${c.text}</p><span class="card-arrow">${icon("arrowUp")}</span></article>`).join("")}</div>
+        </div>
+      </section>
+
+      <section class="approach section-mid" id="approach">
+        <div class="container approach-grid">
+          <div class="approach-heading"><div class="section-kicker"><span>03</span><span>HOW WE WORK</span></div><h2>From signal<br>to <em>confidence.</em></h2><p>Good security work follows a clear line of reasoning. We favour deliberate assessment, transparent decisions and improvements that can be verified.</p><a class="text-link light-link" href="#principles">Our operating principles <span>↘</span></a></div>
+          <div class="approach-steps">
+            <div class="approach-line"></div>
+            <article class="step reveal"><span class="step-no">01</span><div><h3>Understand the environment</h3><p>Establish context, critical assets, dependencies, objectives and the constraints that shape the problem.</p></div><span class="step-icon">${icon("compass")}</span></article>
+            <article class="step reveal"><span class="step-no">02</span><div><h3>Assess what matters</h3><p>Examine evidence, identify exposure and distinguish material risk from background noise.</p></div><span class="step-icon">${icon("scan")}</span></article>
+            <article class="step reveal"><span class="step-no">03</span><div><h3>Engineer the response</h3><p>Develop proportionate controls, clear priorities and practical plans for strengthening resilience.</p></div><span class="step-icon">${icon("layers")}</span></article>
+            <article class="step reveal"><span class="step-no">04</span><div><h3>Verify and improve</h3><p>Measure whether changes work, preserve the evidence and adapt as the environment evolves.</p></div><span class="step-icon">${icon("check")}</span></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="sectors section-light" id="sectors">
+        <div class="container">
+          <div class="section-heading sector-heading"><div><div class="section-kicker dark-kicker"><span>04</span><span>WHERE WE LOOK</span></div><h2>Built around what<br><em>must endure.</em></h2></div><p>Our intended focus spans organisations whose people, information and infrastructure depend on trustworthy digital systems.</p></div>
+          <div class="sector-list">
+            <div class="sector-row"><span>01</span><strong>Critical infrastructure</strong><span>Resilience across essential systems and dependencies</span><b>↗</b></div>
+            <div class="sector-row"><span>02</span><strong>Public sector & institutions</strong><span>Security, assurance and accountable operations</span><b>↗</b></div>
+            <div class="sector-row"><span>03</span><strong>Defence & security ecosystems</strong><span>Trusted technology, intelligence and assurance</span><b>↗</b></div>
+            <div class="sector-row"><span>04</span><strong>Enterprise & technology</strong><span>Digital risk, secure engineering and continuity</span><b>↗</b></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="principles section-dark" id="principles">
+        <div class="container principles-grid">
+          <div class="principles-intro"><div class="section-kicker"><span>05</span><span>WHAT GUIDES US</span></div><h2>Principles<br>over <em>promises.</em></h2><p>Trust is earned through the quality of the work, the honesty of the assessment and the discipline to show what has — and has not — been established.</p></div>
+          <div class="principle-list">${principles.map(p=>`<article class="principle reveal"><span>${p[0]}</span><div><h3>${p[1]}</h3><p>${p[2]}</p></div><b>+</b></article>`).join("")}</div>
+        </div>
+      </section>
+
+      <section class="contact section-light" id="contact">
+        <div class="container contact-inner">
+          <div class="section-kicker dark-kicker"><span>06</span><span>THE NEXT STEP</span></div>
+          <div class="contact-content"><h2>Make the next<br>decision a <em>stronger one.</em></h2><p>LANEVANT SYSTEMS is establishing its public presence. Our formal enquiry channels and service information will be published as they are confirmed.</p><a class="button button-dark" href="https://github.com/fortisoma/lanevant-systems" target="_blank" rel="noreferrer">Follow our development ${icon("arrowUp")}</a></div>
+          <div class="contact-mark"><div class="brand-mark large-mark"><span></span><span></span><span></span></div><span>LV / SYSTEMS</span></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-top"><a class="brand footer-brand" href="#top"><span class="brand-mark"><span></span><span></span><span></span></span><span class="brand-word">LANEVANT<span>SYSTEMS</span></span></a><p>Precision. Intelligence. Resilience.</p><a href="#top" class="back-top">BACK TO TOP ↑</a></div>
+      <div class="container footer-bottom"><span>© <span id="year"></span> LANEVANT SYSTEMS. ALL RIGHTS RESERVED.</span><span>CYBERSECURITY / INTELLIGENCE / RESILIENCE</span><a href="https://github.com/fortisoma/lanevant-systems" target="_blank" rel="noreferrer">GITHUB ${icon("arrowUp")}</a></div>
+    </footer>
+  </div>
+`;
+
+const menuToggle = document.querySelector(".menu-toggle");
+const nav = document.querySelector(".nav");
+
+menuToggle?.addEventListener("click", () => {
+  const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+  menuToggle.setAttribute("aria-expanded", String(!isOpen));
+  menuToggle.setAttribute("aria-label", isOpen ? "Open navigation" : "Close navigation");
+  menuToggle.innerHTML = icon(isOpen ? "menu" : "close");
+  nav.classList.toggle("nav-open", !isOpen);
+  document.body.classList.toggle("menu-open", !isOpen);
+});
+
+nav?.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
+  nav.classList.remove("nav-open");
+  document.body.classList.remove("menu-open");
+  menuToggle?.setAttribute("aria-expanded", "false");
+  menuToggle?.setAttribute("aria-label", "Open navigation");
+  if (menuToggle) menuToggle.innerHTML = icon("menu");
+}));
+
+document.querySelector("#year").textContent = new Date().getFullYear();
+
+const revealObserver = new IntersectionObserver((entries, observer) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("is-visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
