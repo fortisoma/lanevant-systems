@@ -1,10 +1,10 @@
-# LANEVANT SYSTEMS
+# LANEVANT
 
 **Precision. Intelligence. Resilience.**
 
-LANEVANT SYSTEMS is an emerging cybersecurity, security engineering and intelligence organisation focused on helping protect digital environments, strengthen resilience and improve the quality of security decisions.
+LANEVANT is an emerging cybersecurity, security engineering and intelligence organisation focused on helping protect digital environments, strengthen resilience and improve the quality of security decisions.
 
-This repository contains the public-facing LANEVANT SYSTEMS website.
+This repository contains the public-facing LANEVANT website.
 
 ## Website
 
@@ -38,7 +38,9 @@ The website is an initial public-facing foundation. Service descriptions communi
 
 ## Brand
 
-**LANEVANT SYSTEMS**  
+**LANEVANT**  
+
+Formal organisational name: LANEVANT SYSTEMS  
 *Precision. Intelligence. Resilience.*
 
 ---
