@@ -85,3 +85,207 @@
 .perspective-card small{margin-top:auto;padding-top:15px;border-top:1px solid var(--line);color:#78969e;font-size:7px}
 .perspectives-status{margin:20px 0 0;color:#829ba2;font-size:10px;line-height:1.8}
 @media(max-width:720px){.sector-row{grid-template-columns:28px 1fr auto;gap:10px}.sector-row>span:nth-of-type(2){grid-column:2;grid-row:2}.sector-detail{grid-column:3;grid-row:1/3}.sector-detail p{right:0}.perspectives{padding:78px 0}.perspective-grid{grid-template-columns:1fr}.perspective-card{min-height:210px;border-right:0;border-bottom:1px solid var(--line)}.perspective-card:last-child{border-bottom:0}.perspective-card h3{margin-top:28px}}
+
+
+/* LANEVANT art direction refinement — architectural security engineering */
+:root {
+  --ink: #09131b;
+  --ink-2: #101e27;
+  --ink-3: #162832;
+  --paper: #e9ece7;
+  --teal: #78d7c9;
+  --teal-2: #b4eee3;
+  --signal: #d7ad72;
+  --line: rgba(210, 229, 226, .15);
+  --dark-line: rgba(9, 19, 27, .18);
+  font-family: "Space Grotesk", "Manrope", Arial, sans-serif;
+}
+body { background: var(--ink); }
+.topline { background: #111f28; }
+.status-mark { background: var(--signal); box-shadow: 0 0 10px rgba(215,173,114,.45); }
+.topline-right { color: #a68d6c; }
+.header { background: rgba(9,19,27,.97); border-bottom-color: rgba(215,173,114,.18); }
+.brand-mark span { background: var(--signal); transform: skew(-16deg); }
+.brand-word { letter-spacing: .22em; }
+.nav>a:not(.nav-cta) { letter-spacing: .015em; }
+.nav-cta { border-color: rgba(215,173,114,.55); }
+.nav-cta:hover { background: var(--signal); color: #111820; }
+.hero {
+  min-height: 720px;
+  background:
+    linear-gradient(118deg, rgba(9,19,27,.99) 0%, rgba(13,29,39,.98) 58%, rgba(17,36,45,.96) 100%);
+}
+.hero-grid {
+  opacity: .24;
+  background-image:
+    linear-gradient(rgba(166,190,188,.13) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(166,190,188,.13) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 42%, #000 100%);
+}
+.hero-orbit { border-radius: 0; border-color: rgba(215,173,114,.12); transform: rotate(28deg); }
+.orbit-one { width: 590px; height: 590px; right: -90px; top: 5px; }
+.orbit-two { width: 430px; height: 430px; right: -10px; top: 85px; }
+.hero-inner { grid-template-columns: 1.08fr .92fr; gap: 54px; }
+.eyebrow-line { background: var(--signal); }
+.hero h1 { font-weight: 600; letter-spacing: -.082em; }
+.hero h1 em, .section-heading h2 em, .approach h2 em, .sectors h2 em, .principles h2 em, .contact h2 em {
+  color: var(--signal);
+}
+.hero-lede { max-width: 490px; color: #b0bec1; }
+.button-primary { background: var(--signal); color: #101820; }
+.button-primary:hover { background: #edc995; }
+.text-link span, .hero-foot b { color: var(--signal); }
+.hero-proof { color: #8a9ca0; }
+.proof-rule { background: var(--signal); }
+.proof-dot { color: var(--signal); }
+
+/* The hero instrument becomes an engineering drawing, not a generic radar badge. */
+.hero-visual { min-height: 470px; }
+.visual-label { color: #b29b78; letter-spacing: .16em; font-size: 8px; }
+.radar-frame {
+  width: min(420px, 84vw);
+  border-radius: 2px;
+  border: 1px solid rgba(120,215,201,.34);
+  background:
+    linear-gradient(rgba(120,215,201,.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120,215,201,.075) 1px, transparent 1px),
+    linear-gradient(145deg, rgba(19,43,53,.92), rgba(8,20,28,.78));
+  background-size: 24px 24px, 24px 24px, auto;
+  box-shadow: 0 24px 70px rgba(0,0,0,.24), inset 0 0 55px rgba(120,215,201,.045);
+}
+.radar-frame::before, .radar-frame::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border: 1px solid rgba(215,173,114,.6);
+}
+.radar-frame::before { inset: -9px 18px 18px -9px; border-right: 0; border-bottom: 0; }
+.radar-frame::after { inset: 18px -9px -9px 18px; border-left: 0; border-top: 0; }
+.radar-ring { border-radius: 0; border-color: rgba(120,215,201,.2); transform: rotate(45deg); }
+.ring-a { inset: 13%; }
+.ring-b { inset: 27%; transform: rotate(0deg); border-style: dashed; }
+.ring-c { inset: 40%; transform: rotate(45deg); }
+.radar-cross { background: rgba(120,215,201,.2); }
+.radar-sweep { display: none; }
+.radar-core { width: 8px; height: 8px; border-radius: 0; background: var(--signal); box-shadow: 0 0 18px rgba(215,173,114,.75); }
+.radar-center { font-size: 38px; letter-spacing: -.16em; }
+.radar-center span { color: var(--signal); }
+.radar-point { border-radius: 0; background: var(--signal); box-shadow: 0 0 10px rgba(215,173,114,.65); }
+.radar-coordinate { color: #9ab9b4; font-size: 8px; }
+.visual-index { color: var(--signal); }
+.label-bottom i { border-radius: 0; background: var(--signal); }
+.hero-foot { border-top-color: rgba(215,173,114,.22); color: #8b9da1; }
+
+/* More editorial whitespace and a warmer technical-neutral surface. */
+.section-light { background: var(--paper); }
+.intro { padding-top: 128px; padding-bottom: 132px; }
+.statement { max-width: 760px; font-size: clamp(29px,3.5vw,46px); }
+.statement em { color: #9b7042; }
+.dark-kicker span:first-child, .aside-rule { color: #9b7042; background-color: #9b7042; }
+.intro-aside { border-left-color: rgba(155,112,66,.35); }
+.section-dark { background: #0a1720; }
+.section-mid { background: #11232d; }
+.section-kicker { letter-spacing: .18em; }
+.section-kicker span:first-child { color: var(--signal); }
+.section-heading { margin-bottom: 62px; }
+.section-heading h2, .approach h2, .sectors h2, .principles h2, .contact h2 { letter-spacing: -.078em; }
+.section-heading>p { color: #a0b0b2; }
+
+/* Capability tiles become a more deliberate engineering index. */
+.capability-grid {
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  border-top: 1px solid rgba(120,215,201,.35);
+  border-left: 0;
+}
+.capability-card {
+  min-height: 218px;
+  padding: 27px 34px 34px 24px;
+  border-right: 0;
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 58px minmax(0,1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: 22px;
+  align-content: start;
+}
+.capability-card:nth-child(odd) { border-right: 1px solid var(--line); }
+.card-top {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 22px;
+  margin: 0;
+}
+.card-number { color: var(--signal); font-size: 11px; }
+.card-icon { color: var(--teal); }
+.card-icon svg { width: 25px; height: 25px; }
+.capability-card .capability-title { grid-column: 2; align-self: end; font-size: 19px; margin: 0 0 10px; }
+.capability-card .capability-summary { grid-column: 2; max-width: 390px; font-size: 12px; color: #a0b2b5; }
+.card-arrow { right: 25px; bottom: 22px; color: var(--signal); }
+.capability-card:hover { background: linear-gradient(105deg, rgba(120,215,201,.07), rgba(215,173,114,.035)); }
+.capability-card:hover .capability-title { color: #f2d7ae; }
+.capability-card:focus-visible { outline-color: var(--signal); }
+
+/* Replace soft circular process motifs with crisp technical markers. */
+.step-no { border-radius: 2px; border-color: rgba(215,173,114,.55); color: var(--signal); }
+.approach-line { background: linear-gradient(var(--signal), rgba(215,173,114,.08)); }
+.step-icon { color: #9eb6b1; }
+.model-visual {
+  background:
+    linear-gradient(rgba(120,215,201,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120,215,201,.045) 1px, transparent 1px),
+    radial-gradient(ellipse at center, rgba(120,215,201,.11), transparent 62%);
+  background-size: 32px 32px, 32px 32px, auto;
+  border-top-color: rgba(215,173,114,.25);
+  border-bottom-color: rgba(215,173,114,.25);
+}
+.model-orbit { border-radius: 2px; border-color: rgba(215,173,114,.23); transform: rotate(45deg); }
+.model-orbit-inner { border-color: rgba(120,215,201,.25); }
+.model-core { border-radius: 2px; border-color: rgba(215,173,114,.7); }
+.model-core span { color: var(--signal); }
+.model-node { border-radius: 0; background: #142a35; border-color: rgba(120,215,201,.28); }
+.model-node-index { color: var(--signal); }
+.model-caption { color: #a58e6d; }
+.model-foot { color: #a0b1b2; }
+
+/* Sharper borders and understated signal colour across the rest of the site. */
+.sector-row:hover { background: rgba(155,112,66,.055); }
+.sector-row>span:first-child, .sector-detail summary { color: #987044; }
+.sector-detail p { border-color: rgba(155,112,66,.28); }
+.principle>span, .principle>b { color: var(--signal); }
+.engagement-number, .engagement-output { color: var(--signal); }
+.engagement-grid, .perspective-grid { border-color: rgba(215,173,114,.22); }
+.engagement-card, .perspective-card { border-color: rgba(215,173,114,.18); }
+.perspective-card>span, .perspective-card small { color: var(--signal); }
+.questions h2 em { color: #9b7042; }
+.question-item summary::after { color: #9b7042; }
+.question-item summary:focus-visible { outline-color: #9b7042; }
+.button-dark { background: #101e27; }
+.contact-mark .brand-mark span { background: #9b7042; }
+.footer { background: #050c12; }
+.footer .brand-mark span { background: var(--signal); }
+.footer-bottom>a { color: var(--signal); }
+.skip-link { background: var(--signal); color: #101820; }
+.nav a:focus-visible, .button:focus-visible, .text-link:focus-visible, .menu-toggle:focus-visible, .back-top:focus-visible { outline-color: var(--signal); }
+
+@media (max-width: 980px) {
+  .hero-inner { grid-template-columns: 1fr .86fr; gap: 22px; }
+  .capability-card { padding-inline: 22px; column-gap: 16px; grid-template-columns: 48px minmax(0,1fr); }
+}
+@media (max-width: 720px) {
+  .hero { background: linear-gradient(145deg,#09131b,#102530); }
+  .hero-inner { display: flex; }
+  .hero-visual { min-height: 350px; }
+  .radar-frame { width: min(340px,82vw); }
+  .capability-grid { grid-template-columns: 1fr; }
+  .capability-card, .capability-card:nth-child(odd) { min-height: 190px; border-right: 0; padding: 23px 18px; grid-template-columns: 44px minmax(0,1fr); column-gap: 16px; }
+  .capability-card .capability-title { font-size: 17px; }
+  .capability-card .capability-summary { font-size: 11px; }
+  .model-orbit-outer { transform: rotate(45deg); }
+  .model-orbit-inner { transform: rotate(45deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .radar-sweep { animation: none; }
+}
