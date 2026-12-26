@@ -250,7 +250,7 @@ menuToggle?.addEventListener("click", () => {
 });
 
 nav?.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
-  setNavigationOpen(false);
+  setNavigationOpen(false, { restoreFocus: mobileNavigation.matches });
 }));
 
 mobileNavigation.addEventListener("change", ({ matches }) => {
