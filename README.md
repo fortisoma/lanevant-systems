@@ -71,3 +71,10 @@ The six capability cards open accessible, native-dialog detail panels. Each pane
 The website includes an engagement-philosophy section and a short FAQ. These explain the intended reasoning process without promising availability, deliverables, emergency response, certifications or service levels. The enquiry status is deliberately explicit: the current website does not accept or transmit enquiries. A live contact path must not be added until an authorised destination, privacy notice and handling process are configured.
 
 The FAQ uses native HTML disclosure controls to remain functional without JavaScript.
+
+
+## Sector context and research framework
+
+The sector section now provides short contextual notes to help visitors understand the kinds of dependencies and assurance questions that can differ by environment. These notes are illustrative context, not claims of sector-specific delivery experience or approved service availability.
+
+A Research & Perspectives section establishes three future editorial themes: threat landscape, secure systems, and operational resilience. It is explicitly marked as in development; no reports, intelligence products, research output or publication cadence are claimed until material is actually produced and reviewed.
