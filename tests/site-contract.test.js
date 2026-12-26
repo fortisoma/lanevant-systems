@@ -71,3 +71,10 @@ test("closed mobile navigation is removed from keyboard interaction", () => {
   assert.match(main, /setNavigationOpen\(false, \{ restoreFocus: true \}\)/);
   assert.match(main, /if \(open\) nav\.querySelector\("a"\)\?\.focus\(\)/);
 });
+
+
+test("capability card typography targets the actual rendered title and summary elements", () => {
+  assert.match(styles, /\.capability-card \.capability-title\{display:block/);
+  assert.match(styles, /\.capability-card \.capability-summary\{display:block/);
+  assert.doesNotMatch(styles, /\.capability-card h3|\.capability-card p/);
+});
