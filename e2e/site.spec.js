@@ -134,3 +134,16 @@ test("landmarks, headings and interactive controls have accessible names", async
   }).map((element) => element.outerHTML.slice(0, 160)));
   expect(unnamed).toEqual([]);
 });
+
+test("audience and engagement pathways explain intended customer journeys without overstating availability", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#who-we-help")).toContainText("AI-enabled product teams");
+  await expect(page.locator("#who-we-help")).toContainText("Digital-first organisations");
+  await expect(page.locator("#who-we-help")).toContainText("Leaders & security teams");
+  await expect(page.locator("#engagement")).toContainText("Establish exposure.");
+  await expect(page.locator("#engagement")).toContainText("Secure systems and AI.");
+  await expect(page.locator("#engagement")).toContainText("Strengthen resilience.");
+  await expect(page.locator("#engagement")).toContainText("not a published service catalogue");
+  await page.getByRole("link", { name: /Review intended engagement pathways/ }).click();
+  await expect(page).toHaveURL(/#engagement$/);
+});
