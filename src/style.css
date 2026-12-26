@@ -359,3 +359,9 @@ body { background: var(--ink); }
   .nav-cta{margin-top:22px;justify-content:space-between;padding:16px}
 }
 @media(max-width:720px){.nav{inset:106px 0 0}}
+
+
+/* Maintain WCAG AA contrast for small amber labels on light surfaces. */
+.dark-kicker span:first-child,.sector-row>span:first-child,.sector-detail summary,
+.readiness-question legend span,.note-mark,.result-label,.question-item summary::after{color:#805b35}
+.readiness-disclaimer{color:#53676e}
