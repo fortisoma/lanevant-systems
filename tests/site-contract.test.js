@@ -46,7 +46,7 @@ test("research status does not imply unpublished work exists", () => {
 
 test("contact status does not imply an operational enquiry channel", () => {
   assert.match(main, /Formal enquiries opening soon/);
-  assert.match(main, /does not accept or transmit enquiries|does not accept\/transmit enquiries/i);
+  assert.match(main, /does not currently accept or transmit enquiries/i);
   assert.doesNotMatch(main, /<form\b/i);
 });
 
