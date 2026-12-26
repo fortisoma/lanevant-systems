@@ -14,3 +14,24 @@
 .model-foot{display:flex;justify-content:space-between;gap:20px;padding-top:19px;color:#7e999f;font:8px var(--mono);letter-spacing:.13em}.contact-status{cursor:default;opacity:.9}
 @media(max-width:720px){.system-model{padding:78px 0}.model-visual{height:520px}.model-orbit-outer{width:270px}.model-orbit-inner{width:170px}.model-node{min-width:0;width:190px;padding:14px}.model-node-intel{top:18px;left:calc(50% - 95px)}.model-node-engineer{right:0;bottom:28px}.model-node-resilience{left:0;bottom:28px}.model-caption-a{left:4%;top:48%}.model-caption-b{right:4%;top:48%}.model-caption-c{bottom:41%}.model-foot{flex-direction:column;gap:9px}}
 @media(max-width:420px){.model-node{width:158px;padding:12px}.model-node strong{font-size:14px}.model-node small{font-size:8px}.model-orbit-outer{width:225px}.model-orbit-inner{width:145px}.model-visual{height:480px}}
+
+/* Capability detail interaction */
+.capability-card{display:block;appearance:none;text-align:left;font:inherit;color:inherit;width:100%;cursor:pointer;background:transparent;border-top:0;border-left:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.capability-card:focus-visible{outline:2px solid var(--teal);outline-offset:-5px}
+.capability-title{display:block;font-size:17px;font-weight:700;letter-spacing:-.04em;margin:0 0 12px}
+.capability-summary{display:block;max-width:300px;color:#8da0a8;font-size:11px;line-height:1.85}
+.capability-card:hover .capability-title{color:var(--teal-2)}
+.capability-dialog{width:min(620px,calc(100% - 32px));max-height:min(82vh,760px);padding:0;border:1px solid rgba(101,225,208,.32);background:#0b1b28;color:#edf3f4;box-shadow:0 30px 100px rgba(0,0,0,.55)}
+.capability-dialog::backdrop{background:rgba(2,8,13,.78);backdrop-filter:blur(5px)}
+.dialog-topline{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--line);font:9px var(--mono);letter-spacing:.14em;color:#91a9b0}
+.dialog-close{border:1px solid var(--line);background:transparent;color:var(--teal);padding:9px 12px;cursor:pointer;font:9px var(--mono);letter-spacing:.1em}
+.dialog-content{padding:34px 36px 38px}
+.dialog-index{font:9px var(--mono);letter-spacing:.14em;color:var(--teal)}
+.dialog-content h2{font-size:clamp(30px,5vw,44px);line-height:1.08;letter-spacing:-.06em;margin:16px 0}
+.dialog-description{font-size:13px;line-height:1.9;color:#b2c1c5;max-width:500px}
+.dialog-content h3{font-size:12px;margin:30px 0 12px}
+.dialog-content ul{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.dialog-content li{position:relative;padding:13px 0 13px 22px;border-bottom:1px solid var(--line);font-size:11px;line-height:1.7;color:#a5b7bc}
+.dialog-content li::before{content:"";position:absolute;left:2px;top:21px;width:6px;height:6px;background:var(--teal);border-radius:50%}
+.dialog-caveat{margin:24px 0 0;padding:13px 15px;border-left:2px solid var(--teal);background:rgba(101,225,208,.06);font-size:10px;line-height:1.8;color:#8ea5ab}
+@media(max-width:520px){.dialog-content{padding:27px 22px 30px}.capability-title{font-size:15px}}

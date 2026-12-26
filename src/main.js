@@ -20,12 +20,12 @@ const icon = (name) => {
 };
 
 const capabilities = [
-  { n:"01", icon:"shield", title:"Cybersecurity strategy", text:"Turn security priorities into a coherent programme grounded in business context, risk and measurable outcomes." },
-  { n:"02", icon:"radar", title:"Threat intelligence", text:"Develop a clearer picture of relevant threats, adversary behaviour and the signals that matter to decisions." },
-  { n:"03", icon:"scan", title:"Security assessment", text:"Identify weaknesses, test assumptions and establish a defensible view of exposure across digital environments." },
-  { n:"04", icon:"lock", title:"Security engineering", text:"Design practical safeguards, secure architectures and controls that support resilient operations." },
-  { n:"05", icon:"network", title:"Infrastructure resilience", text:"Strengthen the systems, dependencies and recovery practices that keep essential services dependable." },
-  { n:"06", icon:"layers", title:"Security operations", text:"Improve the workflows, coordination and evidence behind detection, response and continuous improvement." }
+  { n:"01", icon:"shield", title:"Cybersecurity strategy", text:"Turn security priorities into a coherent programme grounded in business context, risk and measurable outcomes." , detail:"A clear security direction begins with the organisation: what it depends on, what it needs to protect and which risks deserve attention first.", questions:["Which business services and assets are most important?","Where do security priorities, ownership and investment need greater clarity?","How should progress and residual risk be made visible?"] },
+  { n:"02", icon:"radar", title:"Threat intelligence", text:"Develop a clearer picture of relevant threats, adversary behaviour and the signals that matter to decisions." , detail:"Intelligence is useful when it is relevant to a decision. This discipline connects external signals and threat context to the systems, people and objectives an organisation needs to protect.", questions:["Which threat developments are relevant to this environment?","What evidence distinguishes a meaningful signal from background noise?","How should intelligence inform defensive priorities?"] },
+  { n:"03", icon:"scan", title:"Security assessment", text:"Identify weaknesses, test assumptions and establish a defensible view of exposure across digital environments." , detail:"A useful assessment makes its scope, evidence and limitations clear. It should help decision-makers understand exposure without overstating certainty.", questions:["What is in scope, and what remains outside the assessment?","Which weaknesses or control gaps are material to the organisation?","What evidence is needed to validate findings and priorities?"] },
+  { n:"04", icon:"lock", title:"Security engineering", text:"Design practical safeguards, secure architectures and controls that support resilient operations." , detail:"Security engineering considers protection throughout the design and operation of digital systems, balancing technical safeguards with usability and operational needs.", questions:["Where should security requirements enter the design lifecycle?","How should identity, access, data and system boundaries be protected?","How can controls be tested and maintained over time?"] },
+  { n:"05", icon:"network", title:"Infrastructure resilience", text:"Strengthen the systems, dependencies and recovery practices that keep essential services dependable." , detail:"Resilience depends on understanding dependencies and preparing for disruption. The focus is on continuity, recoverability and the ability to learn from tests and incidents.", questions:["Which dependencies could interrupt important services?","Are recovery assumptions realistic and testable?","How are lessons translated into stronger continuity?"] },
+  { n:"06", icon:"layers", title:"Security operations", text:"Improve the workflows, coordination and evidence behind detection, response and continuous improvement.", detail:"Security operations connect people, processes and technology. Clear workflows and decision rights help teams respond consistently and improve from evidence.", questions:["Are responsibilities and escalation paths understood?","Can important events be detected, investigated and recorded?","How are operational lessons fed back into security improvements?"] },
 ];
 
 const principles = [
@@ -113,8 +113,8 @@ app.innerHTML = `
 
       <section class="capabilities section-dark" id="capabilities">
         <div class="container">
-          <div class="section-heading"><div><div class="section-kicker"><span>02</span><span>WHAT WE FOCUS ON</span></div><h2>Capability, connected.</h2></div><p>Security challenges rarely exist in isolation. Our areas of focus connect intelligence, technical understanding and practical engineering.</p></div>
-          <div class="capability-grid">${capabilities.map(c=>`<article class="capability-card reveal"><div class="card-top"><span class="card-number">${c.n}</span><span class="card-icon">${icon(c.icon)}</span></div><h3>${c.title}</h3><p>${c.text}</p><span class="card-arrow">${icon("arrowUp")}</span></article>`).join("")}</div>
+          <div class="section-heading"><div><div class="section-kicker"><span>03</span><span>WHAT WE FOCUS ON</span></div><h2>Capability, connected.</h2></div><p>Security challenges rarely exist in isolation. Our areas of focus connect intelligence, technical understanding and practical engineering.</p></div>
+          <div class="capability-grid">${capabilities.map(c=>`<button class="capability-card reveal" type="button" data-capability="${c.n}" aria-haspopup="dialog" aria-controls="capability-dialog"><span class="card-top"><span class="card-number">${c.n}</span><span class="card-icon">${icon(c.icon)}</span></span><span class="capability-title">${c.title}</span><span class="capability-summary">${c.text}</span><span class="card-arrow">${icon("arrowUp")}</span></button>`).join("")}</div>
         </div>
       </section>
 
@@ -159,12 +159,28 @@ app.innerHTML = `
       </section>
     </main>
 
+    <dialog class="capability-dialog" id="capability-dialog" aria-labelledby="capability-dialog-title"><div class="dialog-topline"><span>LANEVANT / CAPABILITY NOTE</span><button class="dialog-close" type="button" aria-label="Close capability details">CLOSE</button></div><div class="dialog-content"></div></dialog>
+
     <footer class="footer">
       <div class="container footer-top"><a class="brand footer-brand" href="#top"><span class="brand-mark"><span></span><span></span><span></span></span><span class="brand-word">LANEVANT<span>SYSTEMS</span></span></a><p>Precision. Intelligence. Resilience.</p><a href="#top" class="back-top">BACK TO TOP ↑</a></div>
       <div class="container footer-bottom"><span>© <span id="year"></span> LANEVANT SYSTEMS. ALL RIGHTS RESERVED.</span><span>CYBERSECURITY / INTELLIGENCE / RESILIENCE</span><span>INDEPENDENT SECURITY ORGANISATION</span></div>
     </footer>
   </div>
 `;
+
+const capabilityDialog = document.querySelector("#capability-dialog");
+const capabilityDialogContent = capabilityDialog?.querySelector(".dialog-content");
+const capabilityDialogClose = capabilityDialog?.querySelector(".dialog-close");
+document.querySelectorAll("[data-capability]").forEach((trigger) => {
+  trigger.addEventListener("click", () => {
+    const capability = capabilities.find((item) => item.n === trigger.dataset.capability);
+    if (!capability || !capabilityDialog || !capabilityDialogContent) return;
+    capabilityDialogContent.innerHTML = `<span class="dialog-index">${capability.n} / AREA OF FOCUS</span><h2 id="capability-dialog-title">${capability.title}</h2><p class="dialog-description">${capability.detail}</p><h3>Questions this discipline helps frame</h3><ul>${capability.questions.map((question) => `<li>${question}</li>`).join("")}</ul><p class="dialog-caveat">These are areas of focus, not a representation that a particular service, certification or operational capability is currently available.</p>`;
+    capabilityDialog.showModal();
+  });
+});
+capabilityDialogClose?.addEventListener("click", () => capabilityDialog.close());
+capabilityDialog?.addEventListener("click", (event) => { if (event.target === capabilityDialog) capabilityDialog.close(); });
 
 const menuToggle = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".nav");
