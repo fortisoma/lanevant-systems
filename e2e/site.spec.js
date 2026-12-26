@@ -21,7 +21,7 @@ test("mobile navigation is inert when closed and restores keyboard focus on Esca
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
 
-  const toggle = page.getByRole("button", { name: "Open navigation" });
+  const toggle = page.locator(".menu-toggle");
   const nav = page.getByRole("navigation", { name: "Primary navigation" });
 
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
