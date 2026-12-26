@@ -35,3 +35,25 @@
   .closing-mark{width:160px;height:160px}
   .closing-mark>span{font-size:42px}
 }
+
+
+/* Evidence standard: a distinctive, legible decision framework rather than implied proof. */
+.assurance-section{padding:clamp(85px,9vw,132px) clamp(24px,8.5vw,136px);background:#e8e9e4;color:#111a28}
+.assurance-section .section-head h2{color:#111a28}
+.assurance-section .section-head h2 em{color:#526da9}
+.assurance-section .section-intro{color:#596779}
+.assurance-section .eyebrow{color:#536b9f}
+.assurance-layout{max-width:1440px;margin:auto;display:grid;grid-template-columns:minmax(240px,.7fr) minmax(0,1.3fr);gap:clamp(35px,7vw,110px);align-items:start}
+.assurance-lead{position:sticky;top:35px;padding:28px;background:#dfe2dc;border:1px solid rgba(17,26,40,.16)}
+.assurance-lead>span,.assurance-steps>li>b{font:8px var(--mono);letter-spacing:.12em;color:#526da9}
+.assurance-lead h3{font-size:clamp(25px,3vw,39px);line-height:1.13;letter-spacing:-.06em;margin:35px 0 18px}
+.assurance-lead p{font-size:12px;line-height:1.9;color:#596779;margin:0}
+.assurance-steps{list-style:none;margin:0;padding:0;border-top:1px solid rgba(17,26,40,.24)}
+.assurance-steps>li{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:18px;align-items:start;padding:23px 4px;border-bottom:1px solid rgba(17,26,40,.2)}
+.assurance-steps>li>span{font:9px var(--mono);color:#526da9;padding-top:4px}
+.assurance-steps h3{font-size:18px;letter-spacing:-.035em;margin:0 0 7px}
+.assurance-steps p{font-size:11px;line-height:1.8;color:#5f6d7e;margin:0;max-width:560px}
+.assurance-steps>li>b{font-weight:400;padding-top:5px;white-space:nowrap}
+.assurance-footnote{max-width:1440px;margin:22px auto 0;padding-top:16px;border-top:1px solid rgba(17,26,40,.18);font:7px/1.7 var(--mono);letter-spacing:.12em;color:#647286}
+@media(max-width:900px){.assurance-layout{grid-template-columns:1fr}.assurance-lead{position:static;max-width:none}.assurance-lead h3{margin:22px 0 14px}}
+@media(max-width:600px){.assurance-section{padding:78px 20px}.assurance-lead{padding:22px}.assurance-steps>li{grid-template-columns:28px minmax(0,1fr);gap:12px;padding:20px 2px}.assurance-steps>li>b{grid-column:2;padding:0;font-size:7px}.assurance-steps h3{font-size:16px}.assurance-steps p{font-size:10px}}
