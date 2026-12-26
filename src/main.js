@@ -250,7 +250,12 @@ menuToggle?.addEventListener("click", () => {
 });
 
 nav?.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
-  setNavigationOpen(false, { restoreFocus: mobileNavigation.matches });
+  const destination = link.hash ? document.querySelector(link.hash) : null;
+  setNavigationOpen(false);
+  if (mobileNavigation.matches && destination) {
+    if (!destination.hasAttribute("tabindex")) destination.setAttribute("tabindex", "-1");
+    requestAnimationFrame(() => destination.focus({ preventScroll: true }));
+  }
 }));
 
 mobileNavigation.addEventListener("change", ({ matches }) => {
