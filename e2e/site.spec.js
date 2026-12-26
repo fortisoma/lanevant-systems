@@ -164,6 +164,7 @@ test("all seven architecture boxes open their own accessible popup and restore f
   for (const [id, label, heading] of nodes) {
     const node = page.locator(`[data-topology-node="${id}"]`);
     await expect(node).toHaveAttribute("aria-haspopup", "dialog");
+    await expect(node).not.toHaveAttribute("aria-pressed");
     await node.click();
     const popup = page.getByRole("dialog");
     await expect(popup).toBeVisible();
