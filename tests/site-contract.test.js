@@ -93,9 +93,9 @@ test("contact navigation uses status language while enquiries are not live", () 
 
 test("interactive architecture explorer is discoverable and keyboard-operable", () => {
   assert.match(main, /id="architecture"/);
-  assert.match(main, /data-system-node="intelligence" aria-pressed="true"/);
-  assert.match(main, /data-system-node="engineering" aria-pressed="false"/);
-  assert.match(main, /data-system-node="resilience" aria-pressed="false"/);
+  assert.match(main, /data-system-node="intelligence"[^>]*aria-pressed="true"/);
+  assert.match(main, /data-system-node="engineering"[^>]*aria-pressed="false"/);
+  assert.match(main, /data-system-node="resilience"[^>]*aria-pressed="false"/);
   assert.match(architecture, /addEventListener\("click"/);
   assert.match(architecture, /setAttribute\("aria-pressed"/);
 });
