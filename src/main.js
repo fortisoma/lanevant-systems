@@ -143,6 +143,21 @@ app.innerHTML = `
         </div>
       </section>
 
+      <section class="perspectives section-dark" id="perspectives">
+        <div class="container">
+          <div class="section-heading perspectives-heading">
+            <div><div class="section-kicker"><span>06</span><span>RESEARCH & PERSPECTIVES</span></div><h2>Understand the<br><em>changing terrain.</em></h2></div>
+            <p>Security decisions improve when technical developments are examined in context. This is the editorial framework for future LANEVANT research and analysis.</p>
+          </div>
+          <div class="perspective-grid">
+            <article class="perspective-card"><span>01 / THREAT LANDSCAPE</span><h3>Signals, actors & exposure</h3><p>Examine relevant threat developments, adversary behaviour and the conditions that shape organisational exposure.</p><small>INTELLIGENCE / CONTEXT / RISK</small></article>
+            <article class="perspective-card"><span>02 / SECURE SYSTEMS</span><h3>Architecture & assurance</h3><p>Explore the engineering choices, design principles and assurance questions behind trustworthy digital environments.</p><small>ENGINEERING / DESIGN / CONTROL</small></article>
+            <article class="perspective-card"><span>03 / OPERATIONAL RESILIENCE</span><h3>Continuity & recovery</h3><p>Consider dependencies, operational readiness and the evidence needed to understand whether resilience assumptions hold.</p><small>DEPENDENCIES / CONTINUITY / RECOVERY</small></article>
+          </div>
+          <p class="perspectives-status">Editorial framework in development. No research papers or intelligence products are currently published in this section.</p>
+        </div>
+      </section>
+
       <section class="principles section-dark" id="principles">
         <div class="container principles-grid">
           <div class="principles-intro"><div class="section-kicker"><span>07</span><span>WHAT GUIDES US</span></div><h2>Principles<br>over <em>promises.</em></h2><p>Trust is earned through the quality of the work, the honesty of the assessment and the discipline to show what has — and has not — been established.</p></div>
@@ -178,20 +193,7 @@ app.innerHTML = `
       </section>
 
 
-      <section class="perspectives section-dark" id="perspectives">
-        <div class="container">
-          <div class="section-heading perspectives-heading">
-            <div><div class="section-kicker"><span>06</span><span>RESEARCH & PERSPECTIVES</span></div><h2>Understand the<br><em>changing terrain.</em></h2></div>
-            <p>Security decisions improve when technical developments are examined in context. This is the editorial framework for future LANEVANT research and analysis.</p>
-          </div>
-          <div class="perspective-grid">
-            <article class="perspective-card"><span>01 / THREAT LANDSCAPE</span><h3>Signals, actors & exposure</h3><p>Examine relevant threat developments, adversary behaviour and the conditions that shape organisational exposure.</p><small>INTELLIGENCE / CONTEXT / RISK</small></article>
-            <article class="perspective-card"><span>02 / SECURE SYSTEMS</span><h3>Architecture & assurance</h3><p>Explore the engineering choices, design principles and assurance questions behind trustworthy digital environments.</p><small>ENGINEERING / DESIGN / CONTROL</small></article>
-            <article class="perspective-card"><span>03 / OPERATIONAL RESILIENCE</span><h3>Continuity & recovery</h3><p>Consider dependencies, operational readiness and the evidence needed to understand whether resilience assumptions hold.</p><small>DEPENDENCIES / CONTINUITY / RECOVERY</small></article>
-          </div>
-          <p class="perspectives-status">Editorial framework in development. No research papers or intelligence products are currently published in this section.</p>
-        </div>
-      </section>
+
       <section class="contact section-light" id="contact">
         <div class="container contact-inner">
           <div class="section-kicker dark-kicker"><span>10</span><span>THE NEXT STEP</span></div>
