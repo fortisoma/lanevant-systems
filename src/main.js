@@ -125,8 +125,8 @@ app.innerHTML = `
           <div class="map-crosshair" aria-hidden="true"></div>
           <svg class="discipline-lines" viewBox="0 0 700 500" aria-hidden="true"><path d="M350 75 140 390H560Z"/><path d="M350 75V250M140 390 350 250 560 390"/><circle cx="350" cy="250" r="112"/></svg>
           <button class="discipline-node intelligence-node is-active" type="button" data-system-node="intelligence" aria-controls="explorer-detail" aria-pressed="true"><span>01 / UNDERSTAND</span><strong>Intelligence</strong><small>Threat intelligence · Exposure · Risk</small></button>
-          <button class="discipline-node engineering-node" type="button" data-system-node="engineering" aria-controls="explorer-detail"><span>02 / STRENGTHEN</span><strong>Engineering</strong><small>Zero trust · Secure design · Hardening</small></button>
-          <button class="discipline-node resilience-node" type="button" data-system-node="resilience" aria-controls="explorer-detail"><span>03 / ENDURE</span><strong>Resilience</strong><small>Detection · Incident response · Recovery</small></button>
+          <button class="discipline-node engineering-node" type="button" data-system-node="engineering" aria-controls="explorer-detail" aria-pressed="false"><span>02 / STRENGTHEN</span><strong>Engineering</strong><small>Zero trust · Secure design · Hardening</small></button>
+          <button class="discipline-node resilience-node" type="button" data-system-node="resilience" aria-controls="explorer-detail" aria-pressed="false"><span>03 / ENDURE</span><strong>Resilience</strong><small>Detection · Incident response · Recovery</small></button>
           <div class="architecture-core"><span>LV</span><small>CYBER<br>DEFENCE<br>+ AI SECURITY</small></div>
           <div class="map-annotation annotation-a">OBSERVE</div><div class="map-annotation annotation-b">INTERPRET</div><div class="map-annotation annotation-c">VERIFY</div>
           <div class="map-coordinates">CONCEPTUAL MODEL / 001</div>
