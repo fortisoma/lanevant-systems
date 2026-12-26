@@ -19,12 +19,12 @@ const disciplines = [
 ];
 
 const focusAreas = [
-  ["01","Cybersecurity strategy","Connect security priorities to business context, critical services and decisions."],
-  ["02","Threat intelligence","Interpret relevant threat activity and translate signals into decision-useful context."],
-  ["03","Security assessment","Examine exposure, test assumptions and make evidence and limitations explicit."],
-  ["04","Security engineering","Design proportionate safeguards, secure architectures and maintainable controls."],
-  ["05","Infrastructure resilience","Understand dependencies and strengthen continuity, response and recovery."],
-  ["06","Security operations","Improve the workflows, coordination and evidence behind security operations."]
+  ["01","Threat intelligence &amp; analysis","Interpret threat actors, tactics, techniques and indicators in context; connect credible intelligence to relevant organisational exposure."],
+  ["02","Attack surface &amp; vulnerability management","Identify internet-facing assets, weaknesses, misconfigurations and changing exposure; prioritise remediation by context and risk."],
+  ["03","Security architecture &amp; zero trust","Design identity-aware access, least privilege, trust boundaries, segmentation and secure-by-design system patterns."],
+  ["04","Security assessment &amp; assurance","Examine security controls, configurations, processes and assumptions; document evidence, limitations and actionable findings."],
+  ["05","Detection &amp; incident response","Consider security telemetry, detection logic, alert triage, incident coordination, containment and lessons learned."],
+  ["06","Cyber resilience &amp; infrastructure protection","Strengthen critical dependencies, endpoint and network protection, continuity planning, backup integrity and recovery readiness."]
 ];
 
 const app = document.querySelector("#app");
@@ -50,60 +50,64 @@ app.innerHTML = `
       <div class="opening-meta"><span>LV—001 / INTELLIGENCE ARCHITECTURE</span><span>PRECISION · INTELLIGENCE · RESILIENCE</span></div>
       <div class="opening-layout">
         <div class="opening-copy">
-          <p class="eyebrow"><span>INDEPENDENT SECURITY THINKING</span><b>01—03</b></p>
-          <h1 id="opening-title">See the system.<br><em>Secure what matters.</em></h1>
-          <p class="opening-lede">A clearer view of digital risk begins with understanding how systems, people, information and dependencies connect.</p>
+          <p class="eyebrow"><span>INDEPENDENT CYBERSECURITY</span><b>01—03</b></p>
+          <h1 id="opening-title">Cybersecurity<br><em>with the whole system in view.</em></h1>
+          <p class="opening-lede">LANEVANT SYSTEMS is an independent cybersecurity organisation focused on understanding digital exposure, engineering proportionate protection and strengthening resilience across the systems organisations depend on.</p>
           <div class="opening-actions"><a class="button-primary" href="#system">Explore the architecture <span>↘</span></a><a class="quiet-link" href="#method">Our point of view <span>↘</span></a></div>
           <div class="opening-footnote"><span class="footnote-rule"></span><span>CONTEXT BEFORE CONTROL</span><span>·</span><span>EVIDENCE BEFORE ASSERTION</span></div>
         </div>
-        <div class="opening-art" role="img" aria-label="Abstract architectural map showing connected digital systems and trust boundaries">
-          <div class="art-topline"><span>FIG. 001</span><span>ILLUSTRATIVE SYSTEM TOPOLOGY</span><span>NOT TO SCALE</span></div>
+        <div class="opening-art" role="img" aria-label="Conceptual cybersecurity architecture showing threat sources, exposed assets, identity controls, security monitoring and response across trust boundaries">
+          <div class="art-topline"><span>FIG. 001</span><span>CYBERSECURITY ARCHITECTURE / CONCEPTUAL</span><span>NOT TO SCALE</span></div>
           <svg class="topology" viewBox="0 0 660 560" role="img" aria-labelledby="topology-title topology-desc">
-            <title id="topology-title">Connected systems topology</title>
-            <desc id="topology-desc">An original conceptual diagram of digital services, identity, data, infrastructure and external dependencies connected through trust boundaries.</desc>
+            <title id="topology-title">Conceptual cybersecurity architecture</title>
+            <desc id="topology-desc">A conceptual security model connecting external threat activity and exposed attack surfaces with identity controls, protected applications and data, security monitoring, incident response and recovery. It is illustrative, not a deployed environment.</desc>
             <defs>
               <pattern id="microgrid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width=".7"/></pattern>
               <linearGradient id="route" x1="0" x2="1"><stop stop-color="#b5c8ff" stop-opacity=".25"/><stop offset=".5" stop-color="#91a9ff"/><stop offset="1" stop-color="#70d8cb" stop-opacity=".3"/></linearGradient>
             </defs>
             <rect x="1" y="1" width="658" height="558" fill="url(#microgrid)" stroke="currentColor" stroke-opacity=".2"/>
-            <path class="boundary" d="M115 92H545V457H115Z"/><path class="boundary boundary-inner" d="M185 151H475V397H185Z"/>
-            <text x="130" y="78" class="svg-label">EXTERNAL TRUST BOUNDARY</text><text x="200" y="138" class="svg-label">CORE DIGITAL ENVIRONMENT</text>
-            <g class="route-lines"><path d="M330 94V190M330 270V332M185 274H255M405 274H475M255 230 185 190M405 230 475 190M255 332 185 397M405 332 475 397"/><path d="M330 190 255 230 330 274 405 230Z" class="route-highlight"/></g>
-            <g class="topo-node node-edge"><rect x="264" y="38" width="132" height="56"/><text x="330" y="61" text-anchor="middle">EXTERNAL</text><text x="330" y="77" text-anchor="middle" class="svg-small">SUPPLIERS / INTERNET</text></g>
-            <g class="topo-node"><rect x="264" y="190" width="132" height="80"/><text x="330" y="223" text-anchor="middle">IDENTITY</text><text x="330" y="242" text-anchor="middle" class="svg-small">ACCESS / TRUST</text></g>
-            <g class="topo-node"><rect x="119" y="230" width="136" height="70"/><text x="187" y="258" text-anchor="middle">APPLICATIONS</text><text x="187" y="277" text-anchor="middle" class="svg-small">SERVICES / LOGIC</text></g>
-            <g class="topo-node"><rect x="405" y="230" width="136" height="70"/><text x="473" y="258" text-anchor="middle">INFORMATION</text><text x="473" y="277" text-anchor="middle" class="svg-small">DATA / FLOWS</text></g>
-            <g class="topo-node node-foundation"><rect x="264" y="332" width="132" height="66"/><text x="330" y="358" text-anchor="middle">FOUNDATION</text><text x="330" y="377" text-anchor="middle" class="svg-small">PLATFORM / NETWORK</text></g>
-            <g class="topo-node node-side"><rect x="119" y="397" width="136" height="48"/><text x="187" y="426" text-anchor="middle">OPERATIONS</text></g>
-            <g class="topo-node node-side"><rect x="405" y="397" width="136" height="48"/><text x="473" y="426" text-anchor="middle">RECOVERY</text></g>
-            <g class="signal-point"><circle cx="330" cy="190" r="4"/><circle cx="255" cy="230" r="4"/><circle cx="405" cy="230" r="4"/><circle cx="330" cy="332" r="4"/></g>
-            <text x="30" y="525" class="svg-coord">RELATIONSHIPS / DEPENDENCIES / CONTROL POINTS</text><text x="630" y="525" text-anchor="end" class="svg-coord">LV—SYS—001</text>
+            <path class="boundary" d="M92 105H568V466H92Z"/><path class="boundary boundary-inner" d="M160 165H500V405H160Z"/>
+            <text x="108" y="88" class="svg-label">EXTERNAL / UNTRUSTED ZONE</text><text x="176" y="150" class="svg-label">PROTECTED DIGITAL ENVIRONMENT</text>
+            <g class="route-lines">
+              <path d="M330 105V178M330 260V315M160 235H238M422 235H500M238 235 270 220M390 220 422 235M270 315H160M390 315H500"/>
+              <path d="M330 178 270 220 330 260 390 220Z" class="route-highlight"/>
+              <path d="M270 315 330 350 390 315" class="route-highlight"/>
+            </g>
+            <g class="topo-node node-edge"><rect x="264" y="42" width="132" height="63"/><text x="330" y="66" text-anchor="middle">THREAT ACTIVITY</text><text x="330" y="84" text-anchor="middle" class="svg-small">ACTORS / CAMPAIGNS</text></g>
+            <g class="topo-node"><rect x="264" y="178" width="132" height="82"/><text x="330" y="211" text-anchor="middle">IDENTITY</text><text x="330" y="230" text-anchor="middle" class="svg-small">AUTHENTICATION</text><text x="330" y="244" text-anchor="middle" class="svg-small">PRIVILEGE / TRUST</text></g>
+            <g class="topo-node"><rect x="94" y="202" width="144" height="66"/><text x="166" y="229" text-anchor="middle">ATTACK SURFACE</text><text x="166" y="247" text-anchor="middle" class="svg-small">EXPOSURE / ENTRY</text></g>
+            <g class="topo-node"><rect x="422" y="202" width="144" height="66"/><text x="494" y="229" text-anchor="middle">SECURITY CONTROLS</text><text x="494" y="247" text-anchor="middle" class="svg-small">POLICY / SEGMENTATION</text></g>
+            <g class="topo-node node-foundation"><rect x="264" y="315" width="132" height="70"/><text x="330" y="342" text-anchor="middle">PROTECTED ASSETS</text><text x="330" y="361" text-anchor="middle" class="svg-small">APPLICATIONS / DATA</text></g>
+            <g class="topo-node node-side"><rect x="94" y="405" width="144" height="54"/><text x="166" y="428" text-anchor="middle">DETECTION</text><text x="166" y="444" text-anchor="middle" class="svg-small">LOGS / TELEMETRY</text></g>
+            <g class="topo-node node-side"><rect x="422" y="405" width="144" height="54"/><text x="494" y="428" text-anchor="middle">RESPONSE &amp; RECOVERY</text><text x="494" y="444" text-anchor="middle" class="svg-small">CONTAIN / RESTORE</text></g>
+            <g class="signal-point"><circle cx="330" cy="178" r="4"/><circle cx="238" cy="235" r="4"/><circle cx="422" cy="235" r="4"/><circle cx="330" cy="315" r="4"/><circle cx="238" cy="405" r="4"/><circle cx="422" cy="405" r="4"/></g>
+            <text x="30" y="525" class="svg-coord">THREATS / EXPOSURE / CONTROLS / DETECTION / RECOVERY</text><text x="630" y="525" text-anchor="end" class="svg-coord">LV—SEC—001</text>
           </svg>
-          <div class="art-bottomline"><span>01 / MAP THE ENVIRONMENT</span><span>02 / UNDERSTAND THE RELATIONSHIPS</span><span>03 / ENGINEER WITH INTENT</span></div>
+          <div class="art-bottomline"><span>01 / IDENTIFY EXPOSURE</span><span>02 / APPLY DEFENSIVE CONTROLS</span><span>03 / DETECT, RESPOND, RECOVER</span></div>
         </div>
       </div>
-      <div class="opening-baseline"><span>INDEPENDENT THINKING. ENGINEERED RESILIENCE.</span><a href="#system">SCROLL TO EXPLORE ↓</a></div>
+      <div class="opening-baseline"><span>CYBERSECURITY / SECURITY ENGINEERING / RESILIENCE</span><a href="#system">SCROLL TO EXPLORE ↓</a></div>
     </section>
 
     <section class="thesis" id="system">
       <div class="section-rail"><span>01</span><span>THE CENTRAL IDEA</span></div>
-      <div class="thesis-content"><p class="thesis-statement">Security is not a collection of disconnected controls. It is an understanding of <em>the whole system</em> — and the relationships that make it dependable.</p><p class="thesis-aside">LANEVANT is an emerging cybersecurity and security-intelligence organisation. Its point of view is architectural: understand the environment, interpret what matters, and engineer protection around the systems people depend on.</p></div>
+      <div class="thesis-content"><p class="thesis-statement">Cybersecurity is the discipline of understanding, reducing and managing <em>digital risk</em> — from exposed attack surfaces and compromised identities to the protection, detection and recovery of critical systems.</p><p class="thesis-aside">LANEVANT is an emerging independent cybersecurity organisation. Its architectural approach connects threat intelligence, security assessment, defensive engineering and cyber resilience. The objective is not a collection of isolated tools, but protection shaped around the real environment and the people who depend on it.</p></div>
       <div class="thesis-index"><span>01—</span><b>WHOLE-SYSTEM THINKING</b><span>02—</span><b>DECISION-USEFUL INTELLIGENCE</b><span>03—</span><b>ENGINEERED RESILIENCE</b></div>
     </section>
 
     <section class="architecture-section" id="disciplines">
       <div class="section-head">
         <div><p class="eyebrow"><span>02 / THE LANEVANT ARCHITECTURE</span></p><h2>Three disciplines.<br><em>One connected picture.</em></h2></div>
-        <p class="section-intro">Select a discipline. Explore the role it plays, the questions it helps answer and how it connects to the wider security picture.</p>
+        <p class="section-intro">Explore the three connected disciplines behind a coherent cybersecurity posture: understand threats and exposure, engineer effective controls, and prepare to detect, respond and recover.</p>
       </div>
       <div class="architecture-stage">
         <div class="architecture-map">
           <div class="map-crosshair" aria-hidden="true"></div>
           <svg class="discipline-lines" viewBox="0 0 700 500" aria-hidden="true"><path d="M350 75 140 390H560Z"/><path d="M350 75V250M140 390 350 250 560 390"/><circle cx="350" cy="250" r="112"/></svg>
-          <button class="discipline-node intelligence-node is-active" type="button" data-system-node="intelligence" aria-controls="explorer-detail" aria-pressed="true"><span>01 / UNDERSTAND</span><strong>Intelligence</strong><small>Signals · Threats · Context</small></button>
-          <button class="discipline-node engineering-node" type="button" data-system-node="engineering" aria-controls="explorer-detail" aria-pressed="false"><span>02 / STRENGTHEN</span><strong>Engineering</strong><small>Architecture · Controls · Assurance</small></button>
-          <button class="discipline-node resilience-node" type="button" data-system-node="resilience" aria-controls="explorer-detail" aria-pressed="false"><span>03 / ENDURE</span><strong>Resilience</strong><small>Continuity · Response · Recovery</small></button>
-          <div class="architecture-core"><span>LV</span><small>SHARED<br>SECURITY CONTEXT</small></div>
+          <button class="discipline-node intelligence-node is-active" type="button" data-system-node="intelligence" aria-controls="explorer-detail" aria-pressed="true"><span>01 / UNDERSTAND</span><strong>Intelligence</strong><small>Threat intelligence · Exposure · Risk</small></button>
+          <button class="discipline-node engineering-node" type="button" data-system-node="engineering" aria-controls="explorer-detail" aria-pressed="false"><span>02 / STRENGTHEN</span><strong>Engineering</strong><small>Zero trust · Secure design · Hardening</small></button>
+          <button class="discipline-node resilience-node" type="button" data-system-node="resilience" aria-controls="explorer-detail" aria-pressed="false"><span>03 / ENDURE</span><strong>Resilience</strong><small>Detection · Incident response · Recovery</small></button>
+          <div class="architecture-core"><span>LV</span><small>CYBER<br>DEFENCE</small></div>
           <div class="map-annotation annotation-a">OBSERVE</div><div class="map-annotation annotation-b">INTERPRET</div><div class="map-annotation annotation-c">VERIFY</div>
           <div class="map-coordinates">CONCEPTUAL MODEL / 001</div>
         </div>
@@ -117,7 +121,7 @@ app.innerHTML = `
     <section class="capability-section" id="capabilities">
       <div class="section-head">
         <div><p class="eyebrow"><span>03 / AREAS OF FOCUS</span></p><h2>Capability follows<br><em>understanding.</em></h2></div>
-        <p class="section-intro">Six connected areas of focus. Each is a different lens on the same challenge: making important digital environments more understandable, defensible and resilient.</p>
+        <p class="section-intro">Six cybersecurity domains spanning intelligence, exposure management, secure architecture, defensive controls and operational resilience. These describe LANEVANT’s intended areas of focus; scope and availability require confirmation.</p>
       </div>
       <div class="capability-ledger">
         ${focusAreas.map(([n,title,description])=>`<details class="capability-entry"><summary><span class="capability-number">${n}</span><span class="capability-name">${title}</span><span class="capability-description">${description}</span><span class="capability-toggle" aria-hidden="true">+</span></summary><div class="capability-expanded"><p>${description}</p><span>AREA OF FOCUS / SCOPE AND AVAILABILITY REQUIRE CONFIRMATION</span></div></details>`).join("")}
@@ -125,12 +129,12 @@ app.innerHTML = `
     </section>
 
     <section class="method-section" id="method">
-      <div class="method-intro"><p class="eyebrow"><span>04 / THE METHOD</span></p><h2>From signal<br>to <em>stronger systems.</em></h2><p>Good security work follows a clear line of reasoning. We favour deliberate assessment, transparent decisions and improvements that can be verified.</p></div>
+      <div class="method-intro"><p class="eyebrow"><span>04 / THE METHOD</span></p><h2>From signal<br>to <em>stronger systems.</em></h2><p>Cybersecurity requires more than identifying a weakness. A disciplined approach connects asset discovery and threat context to risk-based priorities, engineered controls, monitoring and tested recovery. The sequence below describes the intended method, not a claim of currently operating services.</p></div>
       <div class="method-sequence">
-        <article><span>01</span><div><small>ESTABLISH CONTEXT</small><h3>Observe</h3><p>Understand assets, objectives, people, dependencies and the environment in which systems operate.</p></div></article>
-        <article><span>02</span><div><small>MAKE MEANING</small><h3>Interpret</h3><p>Examine evidence, distinguish signal from noise and make uncertainty and assumptions explicit.</p></div></article>
-        <article><span>03</span><div><small>DESIGN THE RESPONSE</small><h3>Engineer</h3><p>Develop proportionate architectures, safeguards and priorities that fit the actual context.</p></div></article>
-        <article><span>04</span><div><small>TEST THE OUTCOME</small><h3>Verify</h3><p>Check whether changes work, preserve evidence and improve as the environment evolves.</p></div></article>
+        <article><span>01</span><div><small>ESTABLISH CONTEXT</small><h3>Observe</h3><p>Establish critical assets, internet-facing exposure, identities, attack paths, business dependencies and relevant threat context.</p></div></article>
+        <article><span>02</span><div><small>MAKE MEANING</small><h3>Interpret</h3><p>Assess vulnerabilities, configuration weaknesses, control coverage and likely impact; separate verified findings from assumptions.</p></div></article>
+        <article><span>03</span><div><small>DESIGN THE RESPONSE</small><h3>Engineer</h3><p>Shape least-privilege access, segmentation, secure configuration, protective controls and risk-based remediation priorities.</p></div></article>
+        <article><span>04</span><div><small>TEST THE OUTCOME</small><h3>Verify</h3><p>Validate control effectiveness, review detection and response assumptions, and exercise continuity and recovery arrangements.</p></div></article>
       </div>
     </section>
 
@@ -140,9 +144,9 @@ app.innerHTML = `
         <p class="section-intro">A considered security perspective is built by examining technology, threats and operational realities in context. These are the editorial territories LANEVANT intends to develop.</p>
       </div>
       <div class="perspective-list">
-        <article><span>01 / THREAT CONTEXT</span><h3>Signals, actors<br>&amp; exposure</h3><p>Threat developments, adversary behaviour and the conditions that shape organisational exposure.</p><b>INTELLIGENCE / CONTEXT / RISK</b></article>
-        <article><span>02 / SECURE SYSTEMS</span><h3>Architecture<br>&amp; assurance</h3><p>Engineering choices, design principles and assurance questions behind trustworthy digital environments.</p><b>ENGINEERING / DESIGN / CONTROL</b></article>
-        <article><span>03 / OPERATIONAL RESILIENCE</span><h3>Dependencies<br>&amp; recovery</h3><p>Continuity, operational readiness and the evidence needed to test resilience assumptions.</p><b>DEPENDENCIES / CONTINUITY / RECOVERY</b></article>
+        <article><span>01 / THREAT CONTEXT</span><h3>Signals, actors<br>&amp; exposure</h3><p>Threat actor behaviour, attack techniques, indicators, exploited vulnerabilities and the changing exposure of digital assets.</p><b>INTELLIGENCE / CONTEXT / RISK</b></article>
+        <article><span>02 / SECURE SYSTEMS</span><h3>Architecture<br>&amp; assurance</h3><p>Identity and access management, zero-trust principles, network segmentation, secure configuration and control assurance.</p><b>ENGINEERING / DESIGN / CONTROL</b></article>
+        <article><span>03 / OPERATIONAL RESILIENCE</span><h3>Dependencies<br>&amp; recovery</h3><p>Security monitoring, incident response, containment, backup integrity, continuity planning and recovery readiness.</p><b>DEPENDENCIES / CONTINUITY / RECOVERY</b></article>
       </div>
       <p class="editorial-status"><span></span> EDITORIAL FRAMEWORK IN DEVELOPMENT — NO RESEARCH PAPERS OR INTELLIGENCE PRODUCTS ARE CURRENTLY PUBLISHED HERE.</p>
     </section>
