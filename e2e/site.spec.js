@@ -4,11 +4,14 @@ test("desktop page presents the independent LANEVANT intelligence architecture",
   await page.goto("/");
   await expect(page).toHaveTitle(/LANEVANT SYSTEMS — Cybersecurity for an AI-shaped world/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Cybersecurity");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("AI-shaped world");\n  await expect(page.locator("#ai-security")).toContainText("Security for AI systems.");\n  await expect(page.locator("#ai-security")).toContainText("Intelligence-led cyber defence.");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("AI-shaped world");
+  await expect(page.locator("#ai-security")).toContainText("Security for AI systems.");
+  await expect(page.locator("#ai-security")).toContainText("Intelligence-led cyber defence.");
   await expect(page.locator(".wordmark").first()).toContainText("LANEVANT");
   await expect(page.locator("body")).not.toContainText("FORTISOMA");
   await expect(page.getByText("CYBERSECURITY ARCHITECTURE / CONCEPTUAL")).toBeVisible();
-  await expect(page.locator("#assurance")).toContainText("AN ILLUSTRATIVE DECISION FRAMEWORK");\n  await expect(page.locator("#ai-security")).toContainText("AI-assisted cybersecurity is not the same as AI systems security.");
+  await expect(page.locator("#assurance")).toContainText("AN ILLUSTRATIVE DECISION FRAMEWORK");
+  await expect(page.locator("#ai-security")).toContainText("AI-assisted cybersecurity is not the same as AI systems security.");
   const nav = page.getByRole("navigation", { name: "Primary navigation" });
   for (const link of await nav.getByRole("link").all()) {
     const href = await link.getAttribute("href");
