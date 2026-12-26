@@ -175,3 +175,19 @@
  .audience-card p,.engagement-card p{font-size:11px}
  .engagement-boundary p{font-size:10px}
 }
+
+
+/* Illustrative threat signal: visual attention cue, never a live detection claim. */
+.threat-alert-link{fill:none;stroke:rgba(232,170,104,.72);stroke-width:1.4}
+.threat-alert-halo{fill:rgba(218,132,79,.12);filter:drop-shadow(0 0 7px rgba(239,145,83,.58));transform-box:fill-box;transform-origin:center;animation:threat-halo-pulse 3.6s ease-in-out infinite}
+.threat-alert-ring{fill:#251d20;stroke:#e6a36c;stroke-width:1.2;filter:drop-shadow(0 0 5px rgba(239,145,83,.7))}
+.threat-alert-icon{fill:rgba(235,164,104,.22);stroke:#f2b77e;stroke-width:1.1;stroke-linejoin:round}
+.threat-alert-mark{fill:none;stroke:#ffe0b8;stroke-width:1.1;stroke-linecap:round}
+.threat-alert-label{font:7px var(--mono);letter-spacing:.8px;fill:#f0c08f}
+.threat-alert-note{font:5.5px var(--mono);letter-spacing:.7px;fill:#9d8b7e}
+.opening-scroll-cue{display:inline-flex;align-items:center;gap:9px;transition:color .2s ease}
+.opening-scroll-cue span{display:inline-block;color:var(--teal);font-size:15px;animation:scroll-cue-drift 1.8s ease-in-out infinite}
+.opening-scroll-cue:hover{color:#dce5f8}
+@keyframes threat-halo-pulse{0%,100%{opacity:.48;transform:scale(.88)}50%{opacity:1;transform:scale(1.18)}}
+@keyframes scroll-cue-drift{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+@media(prefers-reduced-motion:reduce){.threat-alert-halo,.opening-scroll-cue span{animation:none}}
