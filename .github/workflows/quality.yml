@@ -24,5 +24,9 @@ jobs:
         run: npm install
       - name: Run website contract tests
         run: npm test
+      - name: Install Chromium for browser tests
+        run: npx playwright install --with-deps chromium
+      - name: Run browser interaction and responsive tests
+        run: npm run test:e2e
       - name: Build website
         run: npm run build
