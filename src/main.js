@@ -197,7 +197,7 @@ app.innerHTML = `
       <section class="contact section-light" id="contact">
         <div class="container contact-inner">
           <div class="section-kicker dark-kicker"><span>10</span><span>THE NEXT STEP</span></div>
-          <div class="contact-content"><h2>Make the next<br>decision a <em>stronger one.</em></h2><p>LANEVANT is establishing its public presence. Our formal enquiry channels and service information will be published as they are confirmed.</p><span class="button button-dark contact-status" role="status">Formal enquiries opening soon</span></div>
+          <div class="contact-content"><h2>Make the next<br>decision a <em>stronger one.</em></h2><p>LANEVANT is establishing its public presence. Our formal enquiry channels and service information will be published as they are confirmed. This website does not currently accept or transmit enquiries.</p><span class="button button-dark contact-status" role="status">Formal enquiries opening soon</span></div>
           <div class="contact-mark"><div class="brand-mark large-mark"><span></span><span></span><span></span></div><span>LV / SYSTEMS</span></div>
         </div>
       </section>
