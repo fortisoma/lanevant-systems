@@ -31,7 +31,6 @@ export function initArchitectureExplorer() {
   const resetTopologyState = () => {
     topologyNodes.forEach((node) => {
       node.classList.remove("is-selected");
-      node.setAttribute("aria-pressed", "false");
       node.setAttribute("aria-expanded", "false");
     });
     const previous = activeTopologyNode;
@@ -49,7 +48,6 @@ export function initArchitectureExplorer() {
     topologyNodes.forEach((item) => {
       const selected = item === node;
       item.classList.toggle("is-selected", selected);
-      item.setAttribute("aria-pressed", String(selected));
       item.setAttribute("aria-expanded", String(selected));
     });
     activeTopologyNode = node;
