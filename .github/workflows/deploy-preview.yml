@@ -20,7 +20,7 @@ jobs:
   deploy-preview:
     name: Build and publish preview
     environment:
-      name: github-pages
+      name: lanevant-preview
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
