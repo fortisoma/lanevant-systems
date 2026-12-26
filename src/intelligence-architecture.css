@@ -191,3 +191,28 @@
 @keyframes threat-halo-pulse{0%,100%{opacity:.48;transform:scale(.88)}50%{opacity:1;transform:scale(1.18)}}
 @keyframes scroll-cue-drift{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
 @media(prefers-reduced-motion:reduce){.threat-alert-halo,.opening-scroll-cue span{animation:none}}
+
+
+/* Selectable topology components: restrained line icons and accessible detail popups. */
+.topology-interactive{cursor:pointer;outline:none}
+.topology-interactive rect{transition:stroke .2s ease,fill .2s ease,stroke-width .2s ease}
+.topology-interactive:hover rect,.topology-interactive.is-selected rect{stroke:#9aafff;stroke-opacity:1;stroke-width:1.8;fill:#1a2b43}
+.topology-interactive:focus-visible rect{stroke:#7ce0d2;stroke-opacity:1;stroke-width:2.4}
+.topology-icon{fill:none;stroke:#8fded3;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round;opacity:.95;pointer-events:none}
+.topology-interactive:hover .topology-icon,.topology-interactive.is-selected .topology-icon{stroke:#c2ceff}
+.topology-interactive text{pointer-events:none}
+.topology-detail{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:start;margin:12px 0 2px;padding:20px 22px;border:1px solid rgba(154,175,255,.38);background:linear-gradient(120deg,rgba(25,43,67,.98),rgba(12,25,41,.98));box-shadow:0 14px 36px rgba(0,0,0,.2);animation:topology-detail-in .2s ease-out}
+.topology-detail[hidden]{display:none}
+.topology-detail-kicker{font:7px var(--mono);letter-spacing:.14em;color:var(--teal)}
+.topology-detail h3{font-size:clamp(18px,2vw,23px);letter-spacing:-.045em;font-weight:500;margin:9px 0 7px;color:#edf2fb}
+.topology-detail p{font-size:11px;line-height:1.8;color:#aebbd0;margin:0;max-width:900px}
+.topology-detail-close{width:32px;height:32px;display:grid;place-items:center;border:1px solid rgba(188,204,230,.25);background:transparent;color:#c2ceff;font-size:23px;line-height:1;cursor:pointer;transition:background .2s,border-color .2s}
+.topology-detail-close:hover{background:rgba(154,175,255,.12);border-color:#9aafff}
+.topology-detail-close:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+@keyframes topology-detail-in{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){
+ .topology-detail{padding:16px;gap:12px}
+ .topology-detail p{font-size:10px}
+ .topology-detail-kicker{font-size:6px}
+}
+@media(prefers-reduced-motion:reduce){.topology-detail{animation:none}}
