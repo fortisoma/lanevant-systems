@@ -50,7 +50,7 @@ app.innerHTML = `
         <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav">${icon("menu")}</button>
         <nav class="nav" id="primary-nav" aria-label="Primary navigation">
           <a href="#capabilities">Capabilities</a><a href="#model">Our model</a><a href="#approach">Approach</a><a href="#sectors">Sectors</a><a href="#perspectives">Perspectives</a><a href="#engagement">Engagement</a>
-          <a class="nav-cta" href="#contact">Start a conversation ${icon("arrowUp")}</a>
+          <a class="nav-cta" href="#contact">Enquiry status ${icon("arrowUp")}</a>
         </nav>
       </div>
     </header>
