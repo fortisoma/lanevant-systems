@@ -24,7 +24,9 @@ const focusAreas = [
   ["03","Security architecture &amp; zero trust","Design identity-aware access, least privilege, trust boundaries, segmentation and secure-by-design system patterns."],
   ["04","Security assessment &amp; assurance","Examine security controls, configurations, processes and assumptions; document evidence, limitations and actionable findings."],
   ["05","Detection &amp; incident response","Consider security telemetry, detection logic, alert triage, incident coordination, containment and lessons learned."],
-  ["06","Cyber resilience &amp; infrastructure protection","Strengthen critical dependencies, endpoint and network protection, continuity planning, backup integrity and recovery readiness."],\n  ["07","AI systems security &amp; assurance","Examine the security of AI applications, models, agents, data pipelines, retrieval systems, APIs and connected tools across their lifecycle."],\n  ["08","AI-enabled threat intelligence &amp; defence","Consider AI-assisted threat analysis, vulnerability prioritisation and defensive workflows alongside adversarial AI use, automation and emerging attack patterns."]
+  ["06","Cyber resilience &amp; infrastructure protection","Strengthen critical dependencies, endpoint and network protection, continuity planning, backup integrity and recovery readiness."],
+  ["07","AI systems security &amp; assurance","Examine the security of AI applications, models, agents, data pipelines, retrieval systems, APIs and connected tools across their lifecycle."],
+  ["08","AI-enabled threat intelligence &amp; defence","Consider AI-assisted threat analysis, vulnerability prioritisation and defensive workflows alongside adversarial AI use, automation and emerging attack patterns."]
 ];
 
 const app = document.querySelector("#app");
@@ -50,9 +52,9 @@ app.innerHTML = `
       <div class="opening-meta"><span>LV—001 / INTELLIGENCE ARCHITECTURE</span><span>PRECISION · INTELLIGENCE · RESILIENCE</span></div>
       <div class="opening-layout">
         <div class="opening-copy">
-          <p class="eyebrow"><span>INDEPENDENT CYBERSECURITY</span><b>01—03</b></p>
-          <h1 id="opening-title">Cybersecurity<br><em>with the whole system in view.</em></h1>
-          <p class="opening-lede">LANEVANT SYSTEMS is an independent cybersecurity organisation focused on understanding digital exposure, engineering proportionate protection and strengthening resilience across the systems organisations depend on.</p>
+          <p class="eyebrow"><span>INDEPENDENT CYBERSECURITY / AI SECURITY</span><b>01—04</b></p>
+          <h1 id="opening-title">Cybersecurity<br><em>for an AI-shaped world.</em></h1>
+          <p class="opening-lede">LANEVANT SYSTEMS is an independent cybersecurity organisation focused on securing the systems organisations depend on—including increasingly intelligent and autonomous technologies—and applying intelligence-led thinking to digital exposure, defensive engineering and resilience.</p>
           <div class="opening-actions"><a class="button-primary" href="#system">Explore the architecture <span>↘</span></a><a class="quiet-link" href="#method">Our point of view <span>↘</span></a></div>
           <div class="opening-footnote"><span class="footnote-rule"></span><span>CONTEXT BEFORE CONTROL</span><span>·</span><span>EVIDENCE BEFORE ASSERTION</span></div>
         </div>
