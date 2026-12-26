@@ -75,7 +75,7 @@ app.innerHTML = `
               <path d="M330 178 270 220 330 260 390 220Z" class="route-highlight"/>
               <path d="M270 315 330 350 390 315" class="route-highlight"/>
             </g>
-            <g class="topo-node node-edge topology-interactive" role="button" tabindex="0" data-topology-node="threat" aria-label="Explore threat activity"><rect x="264" y="42" width="132" height="63"/><g class="topology-icon" transform="translate(276 60)"><path d="M0 13 7 0l7 13Z"/><path d="M7 4v4M7 10v.5"/></g><text x="294" y="66">THREAT ACTIVITY</text><text x="294" y="84" class="svg-small">ACTORS / CAMPAIGNS</text></g>
+            <g class="topo-node node-edge topology-interactive" role="button" tabindex="0" data-topology-node="threat" aria-label="Explore threat activity"><rect x="264" y="42" width="132" height="63"/><text x="294" y="66">THREAT ACTIVITY</text><text x="294" y="84" class="svg-small">ACTORS / CAMPAIGNS</text></g>
             <g class="threat-alert" role="img" aria-label="Illustrative threat signal, not a live security alert">
               <path class="threat-alert-link" d="M396 73H416"/>
               <circle class="threat-alert-halo" cx="428" cy="73" r="13"/>
