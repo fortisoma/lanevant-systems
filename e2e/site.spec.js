@@ -181,3 +181,13 @@ test("capability cards render their title and summary as distinct readable block
   await expect(summary).toHaveCSS("display", "block");
   await expect(title).toHaveCSS("font-size", "17px");
 });
+
+
+test("primary contact call to action does not imply a live enquiry channel", async ({ page }) => {
+  await page.goto("/");
+  const cta = page.getByRole("link", { name: /Enquiry status/ });
+  await expect(cta).toHaveAttribute("href", "#contact");
+  await cta.click();
+  await expect(page.getByRole("status")).toHaveText("Formal enquiries opening soon");
+  await expect(page.locator("#contact")).toContainText("does not currently accept or transmit enquiries");
+});
