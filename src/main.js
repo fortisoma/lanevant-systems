@@ -171,7 +171,7 @@ app.innerHTML = `
     </section>
 
     <section class="principles-section">
-      <div class="section-rail"><span>06</span><span>OPERATING PRINCIPLES</span></div>
+      <div class="section-rail"><span>07</span><span>OPERATING PRINCIPLES</span></div>
       <div class="principles-heading"><h2>Principles over<br><em>promises.</em></h2><p>Trust is earned through the quality of the work, the honesty of the assessment and the discipline to show what has — and has not — been established.</p></div>
       <div class="principle-grid"><div><span>01</span><h3>Evidence before assertion</h3><p>Trace conclusions to observations, validated information and clearly stated assumptions.</p></div><div><span>02</span><h3>Security by design</h3><p>Build resilience into systems and processes rather than treating it as an afterthought.</p></div><div><span>03</span><h3>Proportionate action</h3><p>Address meaningful risk while respecting operational realities and constraints.</p></div><div><span>04</span><h3>Human accountability</h3><p>Keep responsibility, authority and consequential decisions explicit.</p></div></div>
     </section>
