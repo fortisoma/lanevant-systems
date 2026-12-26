@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 
 test("desktop page exposes the standalone LANEVANT experience", async ({ page }) => {
   await page.goto("/");
-  await expect(page).toHaveTitle(/LANEVANT — Precision\\. Intelligence\\. Resilience\\./);
+  await expect(page).toHaveTitle(/LANEVANT — Precision\. Intelligence\. Resilience\./);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Clarity in the");
   await expect(page.locator(".brand-word").first()).toContainText("LANEVANT");
   await expect(page.locator("body")).not.toContainText("FORTISOMA");
