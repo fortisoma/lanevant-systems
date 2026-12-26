@@ -194,3 +194,47 @@ test("primary contact call to action does not imply a live enquiry channel", asy
   await expect(page.getByRole("status")).toHaveText("Formal enquiries opening soon");
   await expect(page.locator("#contact")).toContainText("does not currently accept or transmit enquiries");
 });
+
+
+test("light-surface text meets WCAG AA contrast thresholds", async ({ page }) => {
+  await page.goto("/");
+  const selectors = [
+    [".dark-kicker", 4.5],
+    [".dark-kicker span:first-child", 4.5],
+    [".intro-note", 4.5],
+    [".intro-aside > span", 4.5],
+    [".statement em", 3],
+    ["#sectors .sector-row > span:nth-of-type(2)", 4.5],
+    ["#sectors .sector-detail summary", 4.5],
+    ["#questions .questions-intro", 4.5],
+    ["#questions .question-item p", 4.5],
+    ["#contact .contact-content > p", 4.5],
+  ];
+
+  const results = await page.evaluate((checks) => {
+    const luminance = (color) => {
+      const [r, g, b] = color.match(/[\\d.]+/g).slice(0, 3).map(Number).map((value) => {
+        const channel = value / 255;
+        return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+      });
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+
+    return checks.flatMap(([selector, minimum]) =>
+      [...document.querySelectorAll(selector)].map((element) => {
+        const surface = element.closest(".section-light");
+        const foreground = getComputedStyle(element).color;
+        const background = getComputedStyle(surface).backgroundColor;
+        const values = [luminance(foreground), luminance(background)].sort((a, b) => b - a);
+        const contrast = (values[0] + 0.05) / (values[1] + 0.05);
+        return { selector, foreground, background, contrast, minimum };
+      })
+    );
+  }, selectors);
+
+  expect(results.length).toBeGreaterThan(0);
+  for (const result of results) {
+    expect(result.contrast, `${result.selector}: ${result.foreground} on ${result.background}`)
+      .toBeGreaterThanOrEqual(result.minimum);
+  }
+});
