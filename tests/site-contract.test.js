@@ -44,7 +44,9 @@ test("cybersecurity identity and technical domains are explicit", () => {
   assert.match(main, /AN ILLUSTRATIVE DECISION FRAMEWORK/);
   assert.match(main, /NO CUSTOMER DATA, FINDINGS OR PERFORMANCE CLAIMS ARE REPRESENTED/);
   assert.match(main, /independent cybersecurity organisation/i);
-  for (const term of [/Threat intelligence/, /Attack surface/, /vulnerability management/i, /zero trust/i, /incident response/i, /cyber resilience/i, /AI systems security/i, /prompt injection/i, /agent identity/i, /AI-assisted threat/i]) assert.match(main + architecture, term);\n  assert.match(main, /AI-assisted cybersecurity is not the same as AI systems security/i);\n  assert.match(main, /human oversight/i);
+  for (const term of [/Threat intelligence/, /Attack surface/, /vulnerability management/i, /zero trust/i, /incident response/i, /cyber resilience/i, /AI systems security/i, /prompt injection/i, /agent identity/i, /AI-assisted threat/i]) assert.match(main + architecture, term);
+  assert.match(main, /AI-assisted cybersecurity is not the same as AI systems security/i);
+  assert.match(main, /human oversight/i);
   assert.match(main, /not a deployed environment/i);
   assert.match(main, /not a sample client report, completed assessment or currently available LANEVANT deliverable/i);
 });
