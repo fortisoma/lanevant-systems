@@ -83,3 +83,95 @@
 .ai-security-principle p{font-size:14px;line-height:1.8;color:#d6dee8;margin:0;max-width:850px}
 .ai-security-caveat{margin:22px 0 0;color:#8294aa}
 @media(max-width:760px){.ai-security-section{padding:78px 20px}.ai-security-grid{grid-template-columns:1fr;margin-top:30px}.ai-security-card{min-height:0;padding:24px}.ai-security-card h3{margin-top:28px}.ai-security-principle{grid-template-columns:1fr;gap:12px;padding:22px 0}}
+
+/* LANEVANT independent hero composition: editorial thesis above a full-width system drawing. */
+.opening{min-height:0}
+.opening-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:38px;align-items:start;min-height:0;padding:clamp(38px,5vw,76px) 0 52px}
+.opening-copy{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);column-gap:clamp(30px,6vw,96px);row-gap:0;align-items:end;padding:0}
+.opening-copy>.eyebrow{grid-column:1/-1;grid-row:1;margin-bottom:26px}
+.opening h1{grid-column:1;grid-row:2 / span 3;align-self:center;font-size:clamp(58px,7.2vw,108px);max-width:850px}
+.opening-lede{grid-column:2;grid-row:2;margin:0 0 22px;max-width:520px}
+.opening-actions{grid-column:2;grid-row:3;align-self:start;flex-wrap:wrap}
+.opening-footnote{grid-column:2;grid-row:4;margin-top:30px;flex-wrap:wrap}
+.opening-art{width:100%;max-width:1120px;margin:0 auto;padding:18px 20px 16px;border:1px solid rgba(152,177,225,.22);background:linear-gradient(145deg,rgba(18,32,51,.92),rgba(8,15,25,.72));}
+.topology{width:100%;height:min(58vw,520px);max-height:520px;object-fit:contain;box-shadow:none;border:0;background:transparent}
+.art-topline,.art-bottomline{font-size:8px;letter-spacing:.12em}
+.opening-baseline{margin-top:0}
+@media(max-width:900px){
+ .opening-layout{gap:30px;padding:42px 0 38px}
+ .opening-copy{grid-template-columns:minmax(0,1.05fr) minmax(250px,.95fr);column-gap:28px}
+ .opening h1{font-size:clamp(52px,7vw,76px)}
+ .opening-art{max-width:100%}
+}
+@media(max-width:760px){
+ .opening-layout{display:flex;flex-direction:column;gap:30px;padding:48px 0 34px}
+ .opening-copy{display:flex;flex-direction:column;align-items:stretch;gap:0;width:100%}
+ .opening-copy>.eyebrow{margin-bottom:25px}
+ .opening h1{font-size:clamp(48px,11vw,76px);margin:0}
+ .opening-lede{margin:23px 0 24px;max-width:620px}
+ .opening-actions{align-items:flex-start;gap:17px}
+ .opening-footnote{margin-top:30px}
+ .opening-art{padding:12px 10px}
+ .topology{height:auto;max-height:none}
+ .art-topline,.art-bottomline{font-size:6px}
+}
+@media(max-width:390px){
+ .opening h1{font-size:clamp(43px,11vw,58px)}
+ .opening-art{padding:9px 7px}
+ .art-topline span:last-child,.art-bottomline span:last-child{display:none}
+}
+
+/* Audience architecture: three distinct decision contexts, not generic service tiles. */
+.audience-section{padding:clamp(82px,9vw,128px) clamp(24px,8.5vw,136px);background:#e8e9e4;color:#111a28}
+.audience-section .section-head{margin-bottom:48px}
+.audience-section .section-head h2{color:#172334}
+.audience-section .section-head h2 em{color:#526da9}
+.audience-section .section-intro{color:#596779}
+.audience-section .eyebrow{color:#526da9}
+.audience-grid{max-width:1440px;margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(17,26,40,.24);border-bottom:1px solid rgba(17,26,40,.24)}
+.audience-card{min-height:290px;padding:26px 26px 24px 0;display:flex;flex-direction:column;border-right:1px solid rgba(17,26,40,.18)}
+.audience-card+.audience-card{padding-left:26px}
+.audience-card:last-child{border-right:0}
+.audience-card>span,.audience-card>small,.audience-caveat{font:8px/1.7 var(--mono);letter-spacing:.11em;color:#526da9}
+.audience-card h3{font-size:clamp(21px,2.2vw,30px);line-height:1.12;letter-spacing:-.055em;margin:38px 0 14px;color:#182334}
+.audience-card p{font-size:12px;line-height:1.85;color:#596779;margin:0 0 24px}
+.audience-card>small{margin-top:auto;padding-top:15px;border-top:1px solid rgba(17,26,40,.16);color:#68778b;font-size:7px}
+.audience-caveat{max-width:1440px;margin:18px auto 0;color:#657286;font-size:7px}
+
+/* Engagement pathways use a distinct editorial index and decision-question structure. */
+.engagement-section{padding:clamp(84px,9vw,132px) clamp(24px,8.5vw,136px);background:#0d1928;color:#f1f3f7}
+.engagement-section .section-head{margin-bottom:48px}
+.engagement-section .section-head h2{color:#f1f3f7}
+.engagement-section .section-head h2 em{color:#9aafff}
+.engagement-section .section-intro{color:#a5b2c5}
+.engagement-grid{max-width:1440px;margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(154,175,255,.34);border-bottom:1px solid rgba(154,175,255,.24)}
+.engagement-card{min-height:420px;padding:27px 25px 24px 0;display:flex;flex-direction:column;border-right:1px solid rgba(154,175,255,.2)}
+.engagement-card+.engagement-card{padding-left:25px}
+.engagement-card:last-child{border-right:0}
+.engagement-card>span,.engagement-card>small,.engagement-boundary>span{font:8px/1.7 var(--mono);letter-spacing:.12em;color:#9aafff}
+.engagement-card h3{font-size:clamp(25px,2.8vw,36px);letter-spacing:-.06em;line-height:1.08;margin:42px 0 14px}
+.engagement-card p{font-size:12px;line-height:1.85;color:#b0bdd0}
+.engagement-card ul{list-style:none;padding:0;margin:15px 0 25px;display:grid;gap:12px}
+.engagement-card li{font-size:11px;line-height:1.65;color:#d4dcea;padding-left:17px;position:relative}
+.engagement-card li:before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border:1px solid var(--teal);transform:rotate(45deg)}
+.engagement-card>small{margin-top:auto;padding-top:16px;border-top:1px solid rgba(210,224,245,.16);color:#8294aa;font-size:7px}
+.engagement-boundary{max-width:1440px;margin:22px auto 0;display:grid;grid-template-columns:180px minmax(0,1fr) auto;gap:22px;align-items:start;padding-top:20px;border-top:1px solid rgba(210,224,245,.17)}
+.engagement-boundary>span{color:#7ce0d2}
+.engagement-boundary p{margin:0;color:#91a1b7;font-size:10px;line-height:1.8;max-width:760px}
+.engagement-boundary a,.closing-action{color:#c2ceff;font-size:10px;line-height:1.7;text-decoration:underline;text-decoration-color:rgba(194,206,255,.45);text-underline-offset:4px}
+.engagement-boundary a span,.closing-action span{color:#7ce0d2;margin-left:5px}
+.closing-action{display:inline-flex;align-items:center;margin:26px 0 18px;font-size:11px}
+@media(max-width:900px){
+ .audience-grid,.engagement-grid{grid-template-columns:1fr}
+ .audience-card,.audience-card+.audience-card,.engagement-card,.engagement-card+.engagement-card{min-height:0;padding:24px 0;border-right:0;border-bottom:1px solid rgba(17,26,40,.16)}
+ .engagement-card,.engagement-card+.engagement-card{border-bottom-color:rgba(210,224,245,.16)}
+ .audience-card:last-child,.engagement-card:last-child{border-bottom:0}
+ .audience-card h3,.engagement-card h3{margin:23px 0 12px}
+ .engagement-card ul{margin-bottom:20px}
+ .engagement-boundary{grid-template-columns:1fr;gap:10px}
+}
+@media(max-width:600px){
+ .audience-section,.engagement-section{padding:76px 20px}
+ .audience-card p,.engagement-card p{font-size:11px}
+ .engagement-boundary p{font-size:10px}
+}
