@@ -75,7 +75,7 @@ app.innerHTML = `
               <path d="M330 178 270 220 330 260 390 220Z" class="route-highlight"/>
               <path d="M270 315 330 350 390 315" class="route-highlight"/>
             </g>
-            <g class="topo-node node-edge topology-interactive" role="button" tabindex="0" data-topology-node="threat" aria-label="Explore threat activity"><rect x="264" y="42" width="132" height="63"/><text x="294" y="66">THREAT ACTIVITY</text><text x="294" y="84" class="svg-small">ACTORS / CAMPAIGNS</text></g>
+            <g class="topo-node node-edge topology-interactive" role="button" tabindex="0" data-topology-node="threat" aria-label="Explore threat activity" aria-haspopup="dialog" aria-controls="topology-detail" aria-expanded="false" aria-pressed="false"><rect x="264" y="42" width="132" height="63"/><text x="330" y="66" text-anchor="middle">THREAT ACTIVITY</text><text x="330" y="84" text-anchor="middle" class="svg-small">ACTORS / CAMPAIGNS</text></g>
             <g class="threat-alert" role="img" aria-label="Illustrative threat signal, not a live security alert">
               <path class="threat-alert-link" d="M396 73H416"/>
               <circle class="threat-alert-halo" cx="428" cy="73" r="13"/>
@@ -85,19 +85,24 @@ app.innerHTML = `
               <text class="threat-alert-label" x="444" y="71">THREAT SIGNAL</text>
               <text class="threat-alert-note" x="444" y="82">ILLUSTRATIVE</text>
             </g>
-            <g class="topo-node topology-interactive" role="button" tabindex="0" data-topology-node="identity" aria-label="Explore identity controls"><rect x="264" y="178" width="132" height="82"/><text x="330" y="211" text-anchor="middle">IDENTITY</text><text x="330" y="230" text-anchor="middle" class="svg-small">AUTHENTICATION</text><text x="330" y="244" text-anchor="middle" class="svg-small">PRIVILEGE / TRUST</text></g>
-            <g class="topo-node topology-interactive" role="button" tabindex="0" data-topology-node="surface" aria-label="Explore the attack surface"><rect x="94" y="202" width="144" height="66"/><text x="166" y="229" text-anchor="middle">ATTACK SURFACE</text><text x="166" y="247" text-anchor="middle" class="svg-small">EXPOSURE / ENTRY</text></g>
-            <g class="topo-node topology-interactive" role="button" tabindex="0" data-topology-node="controls" aria-label="Explore security controls"><rect x="422" y="202" width="144" height="66"/><text x="494" y="229" text-anchor="middle">SECURITY CONTROLS</text><text x="494" y="247" text-anchor="middle" class="svg-small">POLICY / SEGMENTATION</text></g>
-            <g class="topo-node node-foundation topology-interactive" role="button" tabindex="0" data-topology-node="assets" aria-label="Explore protected assets"><rect x="264" y="315" width="132" height="70"/><text x="330" y="342" text-anchor="middle">PROTECTED ASSETS</text><text x="330" y="361" text-anchor="middle" class="svg-small">APPLICATIONS / DATA</text></g>
-            <g class="topo-node node-side topology-interactive" role="button" tabindex="0" data-topology-node="detection" aria-label="Explore security detection"><rect x="94" y="405" width="144" height="54"/><text x="166" y="428" text-anchor="middle">DETECTION</text><text x="166" y="444" text-anchor="middle" class="svg-small">LOGS / TELEMETRY</text></g>
-            <g class="topo-node node-side topology-interactive" role="button" tabindex="0" data-topology-node="recovery" aria-label="Explore response and recovery"><rect x="422" y="405" width="144" height="54"/><text x="494" y="428" text-anchor="middle">RESPONSE &amp; RECOVERY</text><text x="494" y="444" text-anchor="middle" class="svg-small">CONTAIN / RESTORE</text></g>
+            <g class="topo-node topology-interactive" role="button" tabindex="0" data-topology-node="identity" aria-label="Explore identity controls" aria-haspopup="dialog" aria-controls="topology-detail" aria-expanded="false" aria-pressed="false"><rect x="264" y="178" width="132" height="82"/><text x="330" y="211" text-anchor="middle">IDENTITY</text><text x="330" y="230" text-anchor="middle" class="svg-small">AUTHENTICATION</text><text x="330" y="244" text-anchor="middle" class="svg-small">PRIVILEGE / TRUST</text></g>
+            <g class="topo-node topology-interactive" role="button" tabindex="0" data-topology-node="surface" aria-label="Explore the attack surface" aria-haspopup="dialog" aria-controls="topology-detail" aria-expanded="false" aria-pressed="false"><rect x="94" y="202" width="144" height="66"/><text x="166" y="229" text-anchor="middle">ATTACK SURFACE</text><text x="166" y="247" text-anchor="middle" class="svg-small">EXPOSURE / ENTRY</text></g>
+            <g class="topo-node topology-interactive" role="button" tabindex="0" data-topology-node="controls" aria-label="Explore security controls" aria-haspopup="dialog" aria-controls="topology-detail" aria-expanded="false" aria-pressed="false"><rect x="422" y="202" width="144" height="66"/><text x="494" y="229" text-anchor="middle">SECURITY CONTROLS</text><text x="494" y="247" text-anchor="middle" class="svg-small">POLICY / SEGMENTATION</text></g>
+            <g class="topo-node node-foundation topology-interactive" role="button" tabindex="0" data-topology-node="assets" aria-label="Explore protected assets" aria-haspopup="dialog" aria-controls="topology-detail" aria-expanded="false" aria-pressed="false"><rect x="264" y="315" width="132" height="70"/><text x="330" y="342" text-anchor="middle">PROTECTED ASSETS</text><text x="330" y="361" text-anchor="middle" class="svg-small">APPLICATIONS / DATA</text></g>
+            <g class="topo-node node-side topology-interactive" role="button" tabindex="0" data-topology-node="detection" aria-label="Explore security detection" aria-haspopup="dialog" aria-controls="topology-detail" aria-expanded="false" aria-pressed="false"><rect x="94" y="405" width="144" height="54"/><text x="166" y="428" text-anchor="middle">DETECTION</text><text x="166" y="444" text-anchor="middle" class="svg-small">LOGS / TELEMETRY</text></g>
+            <g class="topo-node node-side topology-interactive" role="button" tabindex="0" data-topology-node="recovery" aria-label="Explore response and recovery" aria-haspopup="dialog" aria-controls="topology-detail" aria-expanded="false" aria-pressed="false"><rect x="422" y="405" width="144" height="54"/><text x="494" y="428" text-anchor="middle">RESPONSE &amp; RECOVERY</text><text x="494" y="444" text-anchor="middle" class="svg-small">CONTAIN / RESTORE</text></g>
             <g class="signal-point"><circle cx="330" cy="178" r="4"/><circle cx="238" cy="235" r="4"/><circle cx="422" cy="235" r="4"/><circle cx="330" cy="315" r="4"/><circle cx="238" cy="405" r="4"/><circle cx="422" cy="405" r="4"/></g>
             <text x="30" y="525" class="svg-coord">THREATS / EXPOSURE / CONTROLS / DETECTION / RECOVERY</text><text x="630" y="525" text-anchor="end" class="svg-coord">LV—SEC—001</text>
           </svg>
-          <section class="topology-detail" id="topology-detail" aria-live="polite" aria-atomic="true" hidden>
-            <div><span class="topology-detail-kicker">SYSTEM COMPONENT / EXPLORER</span><h3 id="topology-detail-title"></h3><p id="topology-detail-copy"></p></div>
-            <button class="topology-detail-close" type="button" aria-label="Close component details">×</button>
-          </section>
+          <dialog class="topology-dialog" id="topology-detail" aria-labelledby="topology-detail-title" aria-describedby="topology-detail-copy">
+            <div class="topology-dialog-content">
+              <span class="topology-dialog-kicker">ILLUSTRATIVE COMPONENT / EXPLORER</span>
+              <h3 id="topology-detail-title"></h3>
+              <p id="topology-detail-copy"></p>
+              <span class="topology-dialog-note">CONCEPTUAL MODEL / NOT A LIVE SECURITY SERVICE</span>
+            </div>
+            <button class="topology-dialog-close" type="button" aria-label="Close component details" autofocus>×</button>
+          </dialog>
           <div class="art-bottomline"><span>01 / IDENTIFY EXPOSURE</span><span>02 / APPLY DEFENSIVE CONTROLS</span><span>03 / DETECT, RESPOND, RECOVER</span></div>
         </div>
       </div>
