@@ -267,3 +267,16 @@ test("resilience self-check validates answers and calculates a local reflection"
   await page.getByRole("button", { name: "Review answers again" }).click();
   await expect(page.locator("#readiness-result")).toBeHidden();
 });
+
+
+test("tablet navigation uses the accessible menu before links become crowded", async ({ page }) => {
+  await page.setViewportSize({ width: 768, height: 900 });
+  await page.goto("/");
+  const toggle = page.locator(".menu-toggle");
+  const nav = page.getByRole("navigation", { name: "Primary navigation" });
+  await expect(toggle).toBeVisible();
+  await expect(nav).toHaveJSProperty("inert", true);
+  await toggle.click();
+  await expect(nav.getByRole("link", { name: "Architecture" })).toBeVisible();
+  await expect(nav.getByRole("link", { name: "Self-check" })).toBeVisible();
+});
