@@ -167,21 +167,35 @@ document.querySelector("#year").textContent = new Date().getFullYear();
 
 const menuToggle = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".primary-nav");
-menuToggle?.addEventListener("click", () => {
-  const open = menuToggle.getAttribute("aria-expanded") !== "true";
+const mobileNavigation = window.matchMedia("(max-width: 820px)");
+const setNavigationOpen = (open, { restoreFocus = false } = {}) => {
+  if (!menuToggle || !nav) return;
   menuToggle.setAttribute("aria-expanded", String(open));
   menuToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
   menuToggle.innerHTML = icon(open ? "close" : "menu");
-  nav?.classList.toggle("nav-open", open);
-  document.body.classList.toggle("nav-is-open", open);
-});
+  nav.classList.toggle("nav-open", open);
+  nav.inert = mobileNavigation.matches && !open;
+  document.body.classList.toggle("nav-is-open", mobileNavigation.matches && open);
+  if (open) nav.querySelector("a")?.focus();
+  else if (restoreFocus) menuToggle.focus();
+};
+if (nav) nav.inert = mobileNavigation.matches;
+menuToggle?.addEventListener("click", () => setNavigationOpen(menuToggle.getAttribute("aria-expanded") !== "true"));
 nav?.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
-  menuToggle?.setAttribute("aria-expanded", "false");
-  menuToggle?.setAttribute("aria-label", "Open navigation");
-  if (menuToggle) menuToggle.innerHTML = icon("menu");
-  nav.classList.remove("nav-open");
-  document.body.classList.remove("nav-is-open");
+  const target = link.getAttribute("href");
+  setNavigationOpen(false);
+  if (mobileNavigation.matches && target?.startsWith("#")) {
+    const section = document.querySelector(target);
+    if (section) { section.setAttribute("tabindex", "-1"); section.focus({ preventScroll: true }); }
+  }
 }));
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && menuToggle?.getAttribute("aria-expanded") === "true") setNavigationOpen(false, { restoreFocus: true });
+});
+mobileNavigation.addEventListener("change", () => {
+  setNavigationOpen(false);
+  if (nav) nav.inert = mobileNavigation.matches;
+});
 
 document.querySelectorAll(".capability-entry").forEach((entry) => {
   entry.addEventListener("toggle", () => {
