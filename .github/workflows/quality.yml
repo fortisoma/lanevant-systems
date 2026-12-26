@@ -2,7 +2,7 @@ name: Website quality
 
 on:
   push:
-    branches: [main]
+    branches: [main, engineering/website-foundation-v1]
   pull_request:
     branches: [main]
 
