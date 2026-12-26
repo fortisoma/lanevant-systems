@@ -96,3 +96,22 @@ test("document retains language, search and social metadata", () => {
   assert.match(html, /property="og:title"/);
   assert.match(html, /name="twitter:card" content="summary"/);
 });
+
+test("LANEVANT has its own audience and engagement architecture", () => {
+  assert.match(main, /id="who-we-help"/);
+  assert.match(main, /AI-ENABLED PRODUCT TEAMS/);
+  assert.match(main, /DIGITAL-FIRST ORGANISATIONS/);
+  assert.match(main, /LEADERS &amp; SECURITY TEAMS/);
+  assert.match(main, /id="engagement"/);
+  assert.match(main, /Establish exposure/);
+  assert.match(main, /Secure systems and AI/);
+  assert.match(main, /Strengthen resilience/);
+  assert.match(main, /not a published service catalogue/);
+  assert.match(main, /FORMAL ENQUIRIES NOT YET OPEN/);
+});
+
+test("LANEVANT uses an editorial, architecture-led hero composition distinct from a split marketing hero", () => {
+  assert.match(styles, /\.opening-layout\{display:grid;grid-template-columns:minmax\(0,1fr\)/);
+  assert.match(styles, /\.opening-copy\{display:grid;grid-template-columns:minmax\(0,1\.15fr\)/);
+  assert.match(styles, /\.opening-art\{width:100%;max-width:1120px/);
+});
