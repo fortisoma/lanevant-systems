@@ -61,6 +61,8 @@ test("document includes core search and language metadata", () => {
   assert.match(html, /<html lang="en-GB">/);
   assert.match(html, /name="description"/);
   assert.match(html, /property="og:title"/);
+  assert.match(html, /name="twitter:card" content="summary"/);
+  assert.doesNotMatch(html, /name="twitter:card" content="summary_large_image"/);
 });
 
 test("closed mobile navigation is removed from keyboard interaction", () => {
@@ -72,13 +74,11 @@ test("closed mobile navigation is removed from keyboard interaction", () => {
   assert.match(main, /if \(open\) nav\.querySelector\("a"\)\?\.focus\(\)/);
 });
 
-
 test("capability card typography targets the actual rendered title and summary elements", () => {
   assert.match(styles, /\.capability-card \.capability-title\{display:block/);
   assert.match(styles, /\.capability-card \.capability-summary\{display:block/);
   assert.doesNotMatch(styles, /\.capability-card h3|\.capability-card p/);
 });
-
 
 test("contact navigation uses status language while enquiries are not live", () => {
   assert.match(main, /Enquiry status/);
