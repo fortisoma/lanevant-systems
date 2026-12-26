@@ -189,3 +189,23 @@ test("architecture popup closes by its close control and backdrop", async ({ pag
   await page.mouse.click(5, 5);
   await expect(dialog).not.toBeVisible();
 });
+
+
+test("architecture popups work from the keyboard and move focus into the dialog", async ({ page }) => {
+  await page.goto("/");
+  const node = page.locator('[data-topology-node="threat"]');
+  const dialog = page.getByRole("dialog");
+  const close = dialog.getByRole("button", { name: "Close component details" });
+  await node.focus();
+  await page.keyboard.press("Enter");
+  await expect(dialog).toBeVisible();
+  await expect(close).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(dialog).not.toBeVisible();
+  await expect(node).toBeFocused();
+  await page.keyboard.press("Space");
+  await expect(dialog).toBeVisible();
+  await close.click();
+  await expect(dialog).not.toBeVisible();
+  await expect(node).toBeFocused();
+});
