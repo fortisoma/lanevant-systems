@@ -213,7 +213,7 @@ test("light-surface text meets WCAG AA contrast thresholds", async ({ page }) =>
 
   const results = await page.evaluate((checks) => {
     const luminance = (color) => {
-      const [r, g, b] = color.match(/[\\d.]+/g).slice(0, 3).map(Number).map((value) => {
+      const [r, g, b] = color.match(/[\d.]+/g).slice(0, 3).map(Number).map((value) => {
         const channel = value / 255;
         return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
       });
