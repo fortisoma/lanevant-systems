@@ -125,7 +125,7 @@ test("every architecture node has a centred label and a dedicated accessible pop
   assert.match(main, /<text x="330" y="66" text-anchor="middle">THREAT ACTIVITY<\/text>/);
   assert.match(main, /<dialog class="topology-dialog" id="topology-detail"/);
   assert.match(main, /<svg class="topology"[^>]*role="group"/);
-  assert.match(main, /data-topology-node="threat"[^>]*role="button"/);
+  assert.match(main, /role="button"[^>]*data-topology-node="threat"/);
   assert.match(main, /aria-labelledby="topology-detail-title"/);
   assert.match(architecture, /panel\.showModal\(\)/);
   assert.match(architecture, /panel\?\.addEventListener\("close", resetTopologyState\)/);
