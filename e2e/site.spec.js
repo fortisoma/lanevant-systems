@@ -168,3 +168,16 @@ test("landmarks, heading hierarchy and interactive controls have accessible name
   );
   expect(unnamedControls).toEqual([]);
 });
+
+
+test("capability cards render their title and summary as distinct readable blocks", async ({ page }) => {
+  await page.goto("/");
+  const card = page.getByRole("button", { name: /Cybersecurity strategy/ });
+  const title = card.locator(".capability-title");
+  const summary = card.locator(".capability-summary");
+  await expect(title).toBeVisible();
+  await expect(summary).toBeVisible();
+  await expect(title).toHaveCSS("display", "block");
+  await expect(summary).toHaveCSS("display", "block");
+  await expect(title).toHaveCSS("font-size", "17px");
+});
