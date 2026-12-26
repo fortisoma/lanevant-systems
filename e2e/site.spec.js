@@ -48,19 +48,20 @@ test("mobile navigation is inert when closed and restores keyboard focus on Esca
   await expect(toggle).toBeFocused();
 });
 
-test("mobile navigation closes after following a section link", async ({ page }) => {
+test("mobile navigation closes and moves focus to the section destination", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
 
   const toggle = page.locator(".menu-toggle");
   const nav = page.getByRole("navigation", { name: "Primary navigation" });
+  const destination = page.locator("#capabilities");
   await toggle.click();
   await nav.getByRole("link", { name: "Capabilities" }).click();
 
   await expect(page).toHaveURL(/#capabilities$/);
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
   await expect(nav).toHaveJSProperty("inert", true);
-  await expect(toggle).toBeFocused();
+  await expect(destination).toBeFocused();
 });
 
 test("navigation remains usable when viewport changes between mobile and desktop", async ({ page }) => {
