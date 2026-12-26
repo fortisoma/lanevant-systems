@@ -62,3 +62,12 @@ test("document includes core search and language metadata", () => {
   assert.match(html, /name="description"/);
   assert.match(html, /property="og:title"/);
 });
+
+test("closed mobile navigation is removed from keyboard interaction", () => {
+  assert.match(main, /const mobileNavigation = window\.matchMedia\("\(max-width: 720px\)"\)/);
+  assert.match(main, /nav\.inert = mobileNavigation\.matches && !open/);
+  assert.match(main, /if \(nav\) nav\.inert = mobileNavigation\.matches/);
+  assert.match(main, /mobileNavigation\.addEventListener\("change"/);
+  assert.match(main, /setNavigationOpen\(false, \{ restoreFocus: true \}\)/);
+  assert.match(main, /if \(open\) nav\.querySelector\("a"\)\?\.focus\(\)/);
+});
