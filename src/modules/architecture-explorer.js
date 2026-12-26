@@ -24,13 +24,11 @@ export function initArchitectureExplorer() {
   const panel = document.querySelector("#topology-detail");
   const title = document.querySelector("#topology-detail-title");
   const copy = document.querySelector("#topology-detail-copy");
-  const close = panel?.querySelector(".topology-detail-close");
+  const close = panel?.querySelector(".topology-dialog-close");
   const topologyNodes = [...document.querySelectorAll("[data-topology-node]")];
   let activeTopologyNode = null;
 
-  const closeTopologyDetail = () => {
-    if (!panel) return;
-    panel.hidden = true;
+  const resetTopologyState = () => {
     topologyNodes.forEach((node) => {
       node.classList.remove("is-selected");
       node.setAttribute("aria-pressed", "false");
@@ -41,37 +39,42 @@ export function initArchitectureExplorer() {
     previous?.focus();
   };
 
+  const closeTopologyDetail = () => {
+    if (panel?.open) panel.close();
+  };
+
   const openTopologyDetail = (node) => {
     const detail = topologyDetails[node.dataset.topologyNode];
-    if (!detail || !panel || !title || !copy) return;
+    if (!detail || !panel || !title || !copy || panel.open) return;
     topologyNodes.forEach((item) => {
       const selected = item === node;
       item.classList.toggle("is-selected", selected);
       item.setAttribute("aria-pressed", String(selected));
+      item.setAttribute("aria-expanded", String(selected));
     });
     activeTopologyNode = node;
     title.textContent = detail.title;
     copy.textContent = detail.copy;
-    panel.hidden = false;
+    panel.showModal();
   };
 
   topologyNodes.forEach((node) => {
     node.setAttribute("aria-pressed", "false");
     node.setAttribute("aria-expanded", "false");
+    node.setAttribute("aria-haspopup", "dialog");
     node.setAttribute("aria-controls", "topology-detail");
     node.addEventListener("click", () => openTopologyDetail(node));
     node.addEventListener("keydown", (event) => {
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
         openTopologyDetail(node);
-      } else if (event.key === "Escape" && !panel?.hidden) {
-        event.preventDefault();
-        closeTopologyDetail();
       }
     });
   });
+
   close?.addEventListener("click", closeTopologyDetail);
-  panel?.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") closeTopologyDetail();
+  panel?.addEventListener("close", resetTopologyState);
+  panel?.addEventListener("click", (event) => {
+    if (event.target === panel) closeTopologyDetail();
   });
 }
