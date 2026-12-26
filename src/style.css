@@ -35,3 +35,31 @@
 .dialog-content li::before{content:"";position:absolute;left:2px;top:21px;width:6px;height:6px;background:var(--teal);border-radius:50%}
 .dialog-caveat{margin:24px 0 0;padding:13px 15px;border-left:2px solid var(--teal);background:rgba(101,225,208,.06);font-size:10px;line-height:1.8;color:#8ea5ab}
 @media(max-width:520px){.dialog-content{padding:27px 22px 30px}.capability-title{font-size:15px}}
+
+/* Engagement and transparency sections */
+.engagement{padding:108px 0 92px}
+.engagement-heading{margin-bottom:42px}
+.engagement-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line)}
+.engagement-card{position:relative;min-height:300px;padding:27px 27px 24px;border-right:1px solid var(--line);display:flex;flex-direction:column}
+.engagement-card:last-child{border-right:0}
+.engagement-number,.engagement-output{font:8px var(--mono);letter-spacing:.13em;color:var(--teal)}
+.engagement-symbol{height:64px;display:flex;align-items:center;color:var(--teal);font-size:34px}
+.engagement-card h3{font-size:19px;letter-spacing:-.04em;margin:4px 0 12px}
+.engagement-card p{font-size:11px;line-height:1.9;color:#98acb2;margin:0 0 28px;max-width:320px}
+.engagement-output{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);color:#7f9ba2;font-size:7px}
+.engagement-note{font-size:10px;line-height:1.8;color:#81989f;margin:20px 0 0;max-width:850px}
+.questions{padding:105px 0 112px}
+.questions-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:100px}
+.questions h2{font-size:clamp(40px,5vw,58px);line-height:1.06;letter-spacing:-.07em;margin:20px 0}
+.questions h2 em{color:#168f86}
+.questions-intro{font-size:12px;line-height:1.9;color:#74858a;max-width:310px}
+.question-list{border-top:1px solid var(--dark-line)}
+.question-item{border-bottom:1px solid var(--dark-line)}
+.question-item summary{position:relative;list-style:none;padding:21px 38px 21px 0;font-size:13px;font-weight:700;letter-spacing:-.02em;cursor:pointer}
+.question-item summary::-webkit-details-marker{display:none}
+.question-item summary::after{content:"+";position:absolute;right:4px;top:17px;color:#168f86;font-size:22px;font-weight:400;transition:transform .2s}
+.question-item[open] summary::after{transform:rotate(45deg)}
+.question-item summary:focus-visible{outline:2px solid #168f86;outline-offset:4px}
+.question-item p{font-size:11px;line-height:1.9;color:#718187;margin:0;padding:0 32px 21px 0;max-width:600px}
+@media(max-width:980px){.questions-grid{gap:55px}}
+@media(max-width:720px){.engagement,.questions{padding:78px 0}.engagement-grid{grid-template-columns:1fr}.engagement-card{min-height:245px;border-right:0;border-bottom:1px solid var(--line)}.engagement-card:last-child{border-bottom:0}.questions-grid{grid-template-columns:1fr;gap:30px}.question-item summary{font-size:12px}.nav{overflow-y:auto}}

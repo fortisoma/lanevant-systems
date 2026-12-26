@@ -49,7 +49,7 @@ app.innerHTML = `
         </a>
         <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav">${icon("menu")}</button>
         <nav class="nav" id="primary-nav" aria-label="Primary navigation">
-          <a href="#capabilities">Capabilities</a><a href="#model">Our model</a><a href="#approach">Approach</a><a href="#sectors">Sectors</a>
+          <a href="#capabilities">Capabilities</a><a href="#model">Our model</a><a href="#approach">Approach</a><a href="#engagement">Engagement</a><a href="#sectors">Sectors</a>
           <a class="nav-cta" href="#contact">Start a conversation ${icon("arrowUp")}</a>
         </nav>
       </div>
@@ -133,7 +133,7 @@ app.innerHTML = `
 
       <section class="sectors section-light" id="sectors">
         <div class="container">
-          <div class="section-heading sector-heading"><div><div class="section-kicker dark-kicker"><span>05</span><span>WHERE WE LOOK</span></div><h2>Built around what<br><em>must endure.</em></h2></div><p>Our intended focus spans organisations whose people, information and infrastructure depend on trustworthy digital systems.</p></div>
+          <div class="section-heading sector-heading"><div><div class="section-kicker dark-kicker"><span>07</span><span>WHERE WE LOOK</span></div><h2>Built around what<br><em>must endure.</em></h2></div><p>Our intended focus spans organisations whose people, information and infrastructure depend on trustworthy digital systems.</p></div>
           <div class="sector-list">
             <div class="sector-row"><span>01</span><strong>Critical infrastructure</strong><span>Resilience across essential systems and dependencies</span><b>↗</b></div>
             <div class="sector-row"><span>02</span><strong>Public sector & institutions</strong><span>Security, assurance and accountable operations</span><b>↗</b></div>
@@ -145,14 +145,41 @@ app.innerHTML = `
 
       <section class="principles section-dark" id="principles">
         <div class="container principles-grid">
-          <div class="principles-intro"><div class="section-kicker"><span>06</span><span>WHAT GUIDES US</span></div><h2>Principles<br>over <em>promises.</em></h2><p>Trust is earned through the quality of the work, the honesty of the assessment and the discipline to show what has — and has not — been established.</p></div>
+          <div class="principles-intro"><div class="section-kicker"><span>08</span><span>WHAT GUIDES US</span></div><h2>Principles<br>over <em>promises.</em></h2><p>Trust is earned through the quality of the work, the honesty of the assessment and the discipline to show what has — and has not — been established.</p></div>
           <div class="principle-list">${principles.map(p=>`<article class="principle reveal"><span>${p[0]}</span><div><h3>${p[1]}</h3><p>${p[2]}</p></div><b>+</b></article>`).join("")}</div>
+        </div>
+      </section>
+
+      <section class="engagement section-mid" id="engagement">
+        <div class="container">
+          <div class="section-heading engagement-heading">
+            <div><div class="section-kicker"><span>05</span><span>HOW AN ENGAGEMENT TAKES SHAPE</span></div><h2>Start with the<br><em>right questions.</em></h2></div>
+            <p>Security work is most useful when the problem is understood before a solution is prescribed. A disciplined engagement begins with context and makes its assumptions visible.</p>
+          </div>
+          <div class="engagement-grid">
+            <article class="engagement-card reveal"><span class="engagement-number">01 / FRAME</span><div class="engagement-symbol"><span class="engagement-icon engagement-icon-compass">◎</span></div><h3>Define the question</h3><p>Clarify the organisation, the systems or decisions in scope, the concern to be examined and the constraints that matter.</p><span class="engagement-output">CONTEXT / SCOPE / OBJECTIVES</span></article>
+            <article class="engagement-card reveal"><span class="engagement-number">02 / EXAMINE</span><div class="engagement-symbol"><span class="engagement-icon engagement-icon-scan">⌖</span></div><h3>Establish the evidence</h3><p>Separate observations from assumptions, understand dependencies and identify what can — and cannot — be concluded.</p><span class="engagement-output">EVIDENCE / EXPOSURE / LIMITATIONS</span></article>
+            <article class="engagement-card reveal"><span class="engagement-number">03 / PRIORITISE</span><div class="engagement-symbol"><span class="engagement-icon engagement-icon-arrow">↗</span></div><h3>Determine the next move</h3><p>Frame proportionate options, explain trade-offs and identify how progress could be validated.</p><span class="engagement-output">OPTIONS / PRIORITIES / VALIDATION</span></article>
+          </div>
+          <p class="engagement-note">The sequence describes LANEVANT's intended working philosophy. Scope, availability, deliverables and responsibilities would be agreed explicitly before any engagement.</p>
+        </div>
+      </section>
+
+      <section class="questions section-light" id="questions">
+        <div class="container questions-grid">
+          <div><div class="section-kicker dark-kicker"><span>06</span><span>QUESTIONS & CLARITY</span></div><h2>Clear answers.<br><em>No assumptions.</em></h2><p class="questions-intro">A few important points about LANEVANT's current position and the way security work should be approached.</p></div>
+          <div class="question-list">
+            <details class="question-item"><summary>Is LANEVANT currently accepting formal engagements?</summary><p>Formal enquiry channels and confirmed service information are still being established. This website does not currently accept or transmit enquiries.</p></details>
+            <details class="question-item"><summary>Does LANEVANT provide emergency incident response?</summary><p>No emergency response availability or service-level commitment is being represented here. Organisations facing an active incident should use their established incident-response arrangements and appropriate emergency support channels.</p></details>
+            <details class="question-item"><summary>How are findings and recommendations treated?</summary><p>Our stated approach is evidence-led: scope, observations, assumptions, limitations and recommendations should be distinguishable, with uncertainty made explicit.</p></details>
+            <details class="question-item"><summary>Can LANEVANT work alongside an existing security team?</summary><p>Collaboration with internal teams is an intended working principle. Any specific role, access, responsibility and scope would need to be agreed before work begins.</p></details>
+          </div>
         </div>
       </section>
 
       <section class="contact section-light" id="contact">
         <div class="container contact-inner">
-          <div class="section-kicker dark-kicker"><span>07</span><span>THE NEXT STEP</span></div>
+          <div class="section-kicker dark-kicker"><span>09</span><span>THE NEXT STEP</span></div>
           <div class="contact-content"><h2>Make the next<br>decision a <em>stronger one.</em></h2><p>LANEVANT is establishing its public presence. Our formal enquiry channels and service information will be published as they are confirmed.</p><span class="button button-dark contact-status" role="status">Formal enquiries opening soon</span></div>
           <div class="contact-mark"><div class="brand-mark large-mark"><span></span><span></span><span></span></div><span>LV / SYSTEMS</span></div>
         </div>
