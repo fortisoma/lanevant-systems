@@ -39,7 +39,7 @@ app.innerHTML = `
     <div class="masthead-center"><span class="live-indicator"></span> INDEPENDENT CYBERSECURITY &amp; INTELLIGENCE</div>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">${icon("menu")}</button>
     <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
-      <a href="#system">System</a><a href="#disciplines">Disciplines</a><a href="#method">Method</a><a href="#perspectives">Perspectives</a>
+      <a href="#system">System</a><a href="#disciplines">Disciplines</a><a href="#method">Method</a><a href="#assurance">Evidence standard</a><a href="#perspectives">Perspectives</a>
       <a class="nav-contact" href="#contact">Current status ${icon("north")}</a>
     </nav>
   </header>
@@ -138,6 +138,25 @@ app.innerHTML = `
       </div>
     </section>
 
+    <section class="assurance-section" id="assurance">
+      <div class="section-head">
+        <div><p class="eyebrow"><span>05 / THE EVIDENCE STANDARD</span></p><h2>Make risk<br><em>decision-ready.</em></h2></div>
+        <p class="section-intro">Security language is easy to publish. Useful security understanding is harder. A sound assessment should help decision-makers see what is known, what matters, what remains uncertain and what action is proportionate.</p>
+      </div>
+      <div class="assurance-layout">
+        <div class="assurance-lead"><span>AN ILLUSTRATIVE DECISION FRAMEWORK</span><h3>From a technical observation to an accountable decision.</h3><p>The framework below describes the information a rigorous security decision should make visible. It is an explanatory model, not a sample client report, completed assessment or currently available LANEVANT deliverable.</p></div>
+        <ol class="assurance-steps">
+          <li><span>01</span><div><h3>Scope &amp; criticality</h3><p>Which assets, identities, services and dependencies are in scope—and why do they matter?</p></div><b>BOUNDARY</b></li>
+          <li><span>02</span><div><h3>Evidence &amp; exposure</h3><p>What was directly observed, how was it established, and what exposure does it create?</p></div><b>OBSERVATION</b></li>
+          <li><span>03</span><div><h3>Threat &amp; plausible impact</h3><p>Which credible threat scenarios or attack paths could make the exposure consequential?</p></div><b>CONTEXT</b></li>
+          <li><span>04</span><div><h3>Control effectiveness</h3><p>Which safeguards exist, what has been tested, and where are the limitations or gaps?</p></div><b>VALIDATION</b></li>
+          <li><span>05</span><div><h3>Prioritised action</h3><p>What should happen first, who owns the decision, and what trade-offs are involved?</p></div><b>DECISION</b></li>
+          <li><span>06</span><div><h3>Residual risk &amp; verification</h3><p>What remains after action, what needs acceptance, and how will improvement be verified?</p></div><b>ACCOUNTABILITY</b></li>
+        </ol>
+      </div>
+      <p class="assurance-footnote">ILLUSTRATIVE FRAMEWORK / NO CUSTOMER DATA, FINDINGS OR PERFORMANCE CLAIMS ARE REPRESENTED.</p>
+    </section>
+
     <section class="perspective-section" id="perspectives">
       <div class="section-head">
         <div><p class="eyebrow"><span>05 / RESEARCH & PERSPECTIVES</span></p><h2>Look beyond<br><em>the obvious.</em></h2></div>
@@ -159,7 +178,7 @@ app.innerHTML = `
 
     <section class="closing-section" id="contact">
       <div class="closing-grid" aria-hidden="true"></div>
-      <div class="closing-inner"><p class="eyebrow"><span>07 / CURRENT POSITION</span></p><h2>Clarity is where<br>stronger security <em>begins.</em></h2><p>LANEVANT is establishing its public presence. Formal enquiry channels and confirmed service information will be published when they are ready. This website does not currently accept or transmit enquiries.</p><span class="status-label">FORMAL ENQUIRIES NOT YET OPEN</span></div>
+      <div class="closing-inner"><p class="eyebrow"><span>08 / CURRENT POSITION</span></p><h2>Clarity is where<br>stronger security <em>begins.</em></h2><p>LANEVANT is establishing its public presence. Formal enquiry channels and confirmed service information will be published when they are ready. This website does not currently accept or transmit enquiries.</p><span class="status-label">FORMAL ENQUIRIES NOT YET OPEN</span></div>
       <div class="closing-mark"><span>LV</span><small>LANEVANT SYSTEMS<br>PRECISION / INTELLIGENCE / RESILIENCE</small></div>
     </section>
   </main>
