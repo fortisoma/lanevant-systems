@@ -13,8 +13,8 @@ const icon = (name) => {
 };
 
 const disciplines = [
-  { key:"intelligence", number:"01", name:"Intelligence", short:"Understand the environment", tag:"SIGNALS / THREATS / CONTEXT" },
-  { key:"engineering", number:"02", name:"Engineering", short:"Design protection into systems", tag:"ARCHITECTURE / CONTROLS / ASSURANCE" },
+  { key:"intelligence", number:"01", name:"Intelligence", short:"Understand the environment", tag:"THREATS / AI RISK / CONTEXT" },
+  { key:"engineering", number:"02", name:"Engineering", short:"Design protection into systems", tag:"SECURE SYSTEMS / AI ASSURANCE" },
   { key:"resilience", number:"03", name:"Resilience", short:"Prepare systems to endure", tag:"DEPENDENCIES / CONTINUITY / RECOVERY" }
 ];
 
@@ -24,7 +24,7 @@ const focusAreas = [
   ["03","Security architecture &amp; zero trust","Design identity-aware access, least privilege, trust boundaries, segmentation and secure-by-design system patterns."],
   ["04","Security assessment &amp; assurance","Examine security controls, configurations, processes and assumptions; document evidence, limitations and actionable findings."],
   ["05","Detection &amp; incident response","Consider security telemetry, detection logic, alert triage, incident coordination, containment and lessons learned."],
-  ["06","Cyber resilience &amp; infrastructure protection","Strengthen critical dependencies, endpoint and network protection, continuity planning, backup integrity and recovery readiness."]
+  ["06","Cyber resilience &amp; infrastructure protection","Strengthen critical dependencies, endpoint and network protection, continuity planning, backup integrity and recovery readiness."],\n  ["07","AI systems security &amp; assurance","Examine the security of AI applications, models, agents, data pipelines, retrieval systems, APIs and connected tools across their lifecycle."],\n  ["08","AI-enabled threat intelligence &amp; defence","Consider AI-assisted threat analysis, vulnerability prioritisation and defensive workflows alongside adversarial AI use, automation and emerging attack patterns."]
 ];
 
 const app = document.querySelector("#app");
@@ -39,7 +39,7 @@ app.innerHTML = `
     <div class="masthead-center"><span class="live-indicator"></span> INDEPENDENT CYBERSECURITY &amp; INTELLIGENCE</div>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">${icon("menu")}</button>
     <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
-      <a href="#system">System</a><a href="#disciplines">Disciplines</a><a href="#method">Method</a><a href="#assurance">Evidence standard</a><a href="#perspectives">Perspectives</a>
+      <a href="#system">System</a><a href="#disciplines">Disciplines</a><a href="#method">Method</a><a href="#ai-security">AI security</a><a href="#assurance">Evidence standard</a><a href="#perspectives">Perspectives</a>
       <a class="nav-contact" href="#contact">Current status ${icon("north")}</a>
     </nav>
   </header>
@@ -86,19 +86,19 @@ app.innerHTML = `
           <div class="art-bottomline"><span>01 / IDENTIFY EXPOSURE</span><span>02 / APPLY DEFENSIVE CONTROLS</span><span>03 / DETECT, RESPOND, RECOVER</span></div>
         </div>
       </div>
-      <div class="opening-baseline"><span>CYBERSECURITY / SECURITY ENGINEERING / RESILIENCE</span><a href="#system">SCROLL TO EXPLORE ↓</a></div>
+      <div class="opening-baseline"><span>CYBERSECURITY / AI SYSTEMS SECURITY / RESILIENCE</span><a href="#system">SCROLL TO EXPLORE ↓</a></div>
     </section>
 
     <section class="thesis" id="system">
       <div class="section-rail"><span>01</span><span>THE CENTRAL IDEA</span></div>
-      <div class="thesis-content"><p class="thesis-statement">Cybersecurity is the discipline of understanding, reducing and managing <em>digital risk</em> — from exposed attack surfaces and compromised identities to the protection, detection and recovery of critical systems.</p><p class="thesis-aside">LANEVANT is an emerging independent cybersecurity organisation. Its architectural approach connects threat intelligence, security assessment, defensive engineering and cyber resilience. The objective is not a collection of isolated tools, but protection shaped around the real environment and the people who depend on it.</p></div>
+      <div class="thesis-content"><p class="thesis-statement">Cybersecurity is the discipline of understanding, reducing and managing <em>digital risk</em> — now including the models, agents, data flows and machine-speed interactions reshaping how organisations operate.</p><p class="thesis-aside">LANEVANT is an emerging independent cybersecurity organisation. Its intended focus connects conventional cyber defence with the security of AI-enabled systems and the responsible use of AI in defensive workflows. The objective is not a collection of isolated tools, but protection shaped around the real environment, its human decision-makers and its increasingly autonomous components.</p></div>
       <div class="thesis-index"><span>01—</span><b>WHOLE-SYSTEM THINKING</b><span>02—</span><b>DECISION-USEFUL INTELLIGENCE</b><span>03—</span><b>ENGINEERED RESILIENCE</b></div>
     </section>
 
     <section class="architecture-section" id="disciplines">
       <div class="section-head">
         <div><p class="eyebrow"><span>02 / THE LANEVANT ARCHITECTURE</span></p><h2>Three disciplines.<br><em>One connected picture.</em></h2></div>
-        <p class="section-intro">Explore the three connected disciplines behind a coherent cybersecurity posture: understand threats and exposure, engineer effective controls, and prepare to detect, respond and recover.</p>
+        <p class="section-intro">Explore the connected disciplines behind a coherent cybersecurity posture: understand threats and exposure, engineer effective controls—including for AI systems—and prepare to detect, respond and recover.</p>
       </div>
       <div class="architecture-stage">
         <div class="architecture-map">
@@ -107,7 +107,7 @@ app.innerHTML = `
           <button class="discipline-node intelligence-node is-active" type="button" data-system-node="intelligence" aria-controls="explorer-detail" aria-pressed="true"><span>01 / UNDERSTAND</span><strong>Intelligence</strong><small>Threat intelligence · Exposure · Risk</small></button>
           <button class="discipline-node engineering-node" type="button" data-system-node="engineering" aria-controls="explorer-detail" aria-pressed="false"><span>02 / STRENGTHEN</span><strong>Engineering</strong><small>Zero trust · Secure design · Hardening</small></button>
           <button class="discipline-node resilience-node" type="button" data-system-node="resilience" aria-controls="explorer-detail" aria-pressed="false"><span>03 / ENDURE</span><strong>Resilience</strong><small>Detection · Incident response · Recovery</small></button>
-          <div class="architecture-core"><span>LV</span><small>CYBER<br>DEFENCE</small></div>
+          <div class="architecture-core"><span>LV</span><small>CYBER<br>DEFENCE<br>+ AI SECURITY</small></div>
           <div class="map-annotation annotation-a">OBSERVE</div><div class="map-annotation annotation-b">INTERPRET</div><div class="map-annotation annotation-c">VERIFY</div>
           <div class="map-coordinates">CONCEPTUAL MODEL / 001</div>
         </div>
@@ -121,11 +121,46 @@ app.innerHTML = `
     <section class="capability-section" id="capabilities">
       <div class="section-head">
         <div><p class="eyebrow"><span>03 / AREAS OF FOCUS</span></p><h2>Capability follows<br><em>understanding.</em></h2></div>
-        <p class="section-intro">Six cybersecurity domains spanning intelligence, exposure management, secure architecture, defensive controls and operational resilience. These describe LANEVANT’s intended areas of focus; scope and availability require confirmation.</p>
+        <p class="section-intro">Eight connected focus areas spanning cyber defence, AI system security, intelligence, engineering and operational resilience. These describe intended areas of focus; scope and availability require confirmation.</p>
       </div>
       <div class="capability-ledger">
         ${focusAreas.map(([n,title,description])=>`<details class="capability-entry"><summary><span class="capability-number">${n}</span><span class="capability-name">${title}</span><span class="capability-description">${description}</span><span class="capability-toggle" aria-hidden="true">+</span></summary><div class="capability-expanded"><p>${description}</p><span>AREA OF FOCUS / SCOPE AND AVAILABILITY REQUIRE CONFIRMATION</span></div></details>`).join("")}
       </div>
+    </section>
+
+    <section class="ai-security-section" id="ai-security">
+      <div class="section-head">
+        <div><p class="eyebrow"><span>04 / SECURITY IN THE AI ERA</span></p><h2>Secure the systems.<br><em>Understand the intelligence.</em></h2></div>
+        <p class="section-intro">AI changes both sides of cybersecurity: it creates new systems and trust relationships to protect, while changing how threats can be developed, scaled and detected. LANEVANT treats these as connected—but distinct—security disciplines.</p>
+      </div>
+      <div class="ai-security-grid">
+        <article class="ai-security-card ai-protect">
+          <span class="ai-card-index">A / PROTECT AI</span>
+          <h3>Security for AI systems.</h3>
+          <p>Assess the security boundaries around AI applications and autonomous workflows—from model and data supply chains to tools, identities and the actions an agent is permitted to take.</p>
+          <ul>
+            <li>Model, application and AI supply-chain security</li>
+            <li>Agent identity, permissions, tool access and execution boundaries</li>
+            <li>Prompt injection, unsafe outputs and retrieval / data leakage risks</li>
+            <li>API security, monitoring, evaluation and lifecycle assurance</li>
+          </ul>
+          <div class="ai-card-foot">MODELS / AGENTS / DATA / INTEGRATIONS</div>
+        </article>
+        <article class="ai-security-card ai-defend">
+          <span class="ai-card-index">B / APPLY AI RESPONSIBLY</span>
+          <h3>Intelligence-led cyber defence.</h3>
+          <p>Explore how AI-assisted analysis can support defenders without obscuring evidence, weakening controls or transferring consequential authority to an automated system.</p>
+          <ul>
+            <li>Threat research, signal correlation and analytical support</li>
+            <li>Exposure discovery and context-aware vulnerability prioritisation</li>
+            <li>Detection engineering and security-operations assistance</li>
+            <li>Human review, traceability, evaluation and controlled action</li>
+          </ul>
+          <div class="ai-card-foot">ANALYSIS / ASSISTANCE / HUMAN ACCOUNTABILITY</div>
+        </article>
+      </div>
+      <div class="ai-security-principle"><span>THE BOUNDARY THAT MATTERS</span><p>AI-assisted cybersecurity is not the same as AI systems security. One uses AI to support defensive work; the other protects AI technology itself. Both require clear authority, least privilege, evidence, monitoring and accountable human oversight.</p></div>
+      <p class="ai-security-caveat">AI SECURITY IS AN INTENDED AREA OF FOCUS. THIS SECTION DESCRIBES THE THREAT AND ENGINEERING LANDSCAPE, NOT A CLAIM THAT EVERY SPECIALIST SERVICE OR OPERATIONAL CAPABILITY IS CURRENTLY AVAILABLE.</p>
     </section>
 
     <section class="method-section" id="method">
@@ -159,13 +194,13 @@ app.innerHTML = `
 
     <section class="perspective-section" id="perspectives">
       <div class="section-head">
-        <div><p class="eyebrow"><span>05 / RESEARCH & PERSPECTIVES</span></p><h2>Look beyond<br><em>the obvious.</em></h2></div>
+        <div><p class="eyebrow"><span>06 / RESEARCH & PERSPECTIVES</span></p><h2>Look beyond<br><em>the obvious.</em></h2></div>
         <p class="section-intro">A considered security perspective is built by examining technology, threats and operational realities in context. These are the editorial territories LANEVANT intends to develop.</p>
       </div>
       <div class="perspective-list">
         <article><span>01 / THREAT CONTEXT</span><h3>Signals, actors<br>&amp; exposure</h3><p>Threat actor behaviour, attack techniques, indicators, exploited vulnerabilities and the changing exposure of digital assets.</p><b>INTELLIGENCE / CONTEXT / RISK</b></article>
         <article><span>02 / SECURE SYSTEMS</span><h3>Architecture<br>&amp; assurance</h3><p>Identity and access management, zero-trust principles, network segmentation, secure configuration and control assurance.</p><b>ENGINEERING / DESIGN / CONTROL</b></article>
-        <article><span>03 / OPERATIONAL RESILIENCE</span><h3>Dependencies<br>&amp; recovery</h3><p>Security monitoring, incident response, containment, backup integrity, continuity planning and recovery readiness.</p><b>DEPENDENCIES / CONTINUITY / RECOVERY</b></article>
+        <article><span>03 / AI &amp; AUTONOMOUS SYSTEMS</span><h3>Models, agents<br>&amp; trust boundaries</h3><p>AI application security, agent permissions, prompt-injection exposure, model and data supply chains, and human oversight of automated actions.</p><b>AI SECURITY / AGENTS / ASSURANCE</b></article><article><span>04 / OPERATIONAL RESILIENCE</span><h3>Dependencies<br>&amp; recovery</h3><p>Security monitoring, incident response, containment, backup integrity, continuity planning and recovery readiness.</p><b>DEPENDENCIES / CONTINUITY / RECOVERY</b></article>
       </div>
       <p class="editorial-status"><span></span> EDITORIAL FRAMEWORK IN DEVELOPMENT — NO RESEARCH PAPERS OR INTELLIGENCE PRODUCTS ARE CURRENTLY PUBLISHED HERE.</p>
     </section>
