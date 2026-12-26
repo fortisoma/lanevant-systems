@@ -24,15 +24,26 @@ test("navigation links resolve to real sections", () => {
 });
 
 test("new experience uses an original architectural system composition", () => {
-  assert.match(main, /ILLUSTRATIVE SYSTEM TOPOLOGY/);
-  assert.match(main, /EXTERNAL TRUST BOUNDARY/);
-  assert.match(main, /CORE DIGITAL ENVIRONMENT/);
+  assert.match(main, /CYBERSECURITY ARCHITECTURE \/ CONCEPTUAL/);
+  assert.match(main, /EXTERNAL \/ UNTRUSTED ZONE/);
+  assert.match(main, /PROTECTED DIGITAL ENVIRONMENT/);
+  assert.match(main, /THREAT ACTIVITY/);
+  assert.match(main, /ATTACK SURFACE/);
+  assert.match(main, /SECURITY CONTROLS/);
+  assert.match(main, /RESPONSE &amp; RECOVERY/);
   assert.match(main, /Three disciplines\.<br><em>One connected picture/);
   assert.match(main, /data-system-node="intelligence"/);
   assert.match(main, /data-system-node="engineering"/);
   assert.match(main, /data-system-node="resilience"/);
   assert.match(styles, /\.opening-layout\{[^}]*grid-template-columns/);
   assert.match(styles, /\.architecture-stage\{[^}]*display:grid/);
+});
+
+test("cybersecurity identity and technical domains are explicit", () => {
+  assert.match(main, /Cybersecurity<br><em>with the whole system in view/);
+  assert.match(main, /independent cybersecurity organisation/i);
+  for (const term of [/Threat intelligence/, /Attack surface/, /vulnerability management/i, /zero trust/i, /incident response/i, /cyber resilience/i]) assert.match(main, term);
+  assert.match(main, /not a deployed environment/i);
 });
 
 test("discipline explorer is interactive and exposes selected state", () => {
