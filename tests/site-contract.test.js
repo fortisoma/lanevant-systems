@@ -12,7 +12,7 @@ const [main, styles, html, architecture] = await Promise.all([
 test("LANEVANT remains an independent public brand", () => {
   assert.doesNotMatch([main, styles, html].join("\n"), /FORTISOMA/i);
   assert.match(main, /LANEVANT/);
-  assert.match(html, /LANEVANT SYSTEMS — See the system/);
+  assert.match(html, /LANEVANT SYSTEMS — Cybersecurity with the whole system/);
 });
 
 test("navigation links resolve to real sections", () => {
@@ -40,10 +40,10 @@ test("new experience uses an original architectural system composition", () => {
 });
 
 test("cybersecurity identity and technical domains are explicit", () => {
-  assert.match(main, /Cybersecurity<br><em>with the whole system in view/);
+  assert.match(main, /Cybersecurity<br><em>with the whole system in view/);\n  assert.match(main, /AN ILLUSTRATIVE DECISION FRAMEWORK/);\n  assert.match(main, /NO CUSTOMER DATA, FINDINGS OR PERFORMANCE CLAIMS ARE REPRESENTED/);
   assert.match(main, /independent cybersecurity organisation/i);
   for (const term of [/Threat intelligence/, /Attack surface/, /vulnerability management/i, /zero trust/i, /incident response/i, /cyber resilience/i]) assert.match(main, term);
-  assert.match(main, /not a deployed environment/i);
+  assert.match(main, /not a deployed environment/i);\n  assert.match(main, /not a sample client report, completed assessment or currently available LANEVANT deliverable/i);
 });
 
 test("discipline explorer is interactive and exposes selected state", () => {
