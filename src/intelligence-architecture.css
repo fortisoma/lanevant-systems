@@ -193,24 +193,27 @@
 @media(prefers-reduced-motion:reduce){.threat-alert-halo,.opening-scroll-cue span{animation:none}}
 
 
-/* Selectable topology components: restrained line icons and accessible detail popups. */
+/* Selectable topology components and native, keyboard-accessible detail dialogs. */
 .topology-interactive{cursor:pointer;outline:none}
 .topology-interactive rect{transition:stroke .2s ease,fill .2s ease,stroke-width .2s ease}
 .topology-interactive:hover rect,.topology-interactive.is-selected rect{stroke:#9aafff;stroke-opacity:1;stroke-width:1.8;fill:#1a2b43}
 .topology-interactive:focus-visible rect{stroke:#7ce0d2;stroke-opacity:1;stroke-width:2.4}
 .topology-interactive text{pointer-events:none}
-.topology-detail{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:start;margin:12px 0 2px;padding:20px 22px;border:1px solid rgba(154,175,255,.38);background:linear-gradient(120deg,rgba(25,43,67,.98),rgba(12,25,41,.98));box-shadow:0 14px 36px rgba(0,0,0,.2);animation:topology-detail-in .2s ease-out}
-.topology-detail[hidden]{display:none}
-.topology-detail-kicker{font:7px var(--mono);letter-spacing:.14em;color:var(--teal)}
-.topology-detail h3{font-size:clamp(18px,2vw,23px);letter-spacing:-.045em;font-weight:500;margin:9px 0 7px;color:#edf2fb}
-.topology-detail p{font-size:11px;line-height:1.8;color:#aebbd0;margin:0;max-width:900px}
-.topology-detail-close{width:32px;height:32px;display:grid;place-items:center;border:1px solid rgba(188,204,230,.25);background:transparent;color:#c2ceff;font-size:23px;line-height:1;cursor:pointer;transition:background .2s,border-color .2s}
-.topology-detail-close:hover{background:rgba(154,175,255,.12);border-color:#9aafff}
-.topology-detail-close:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
-@keyframes topology-detail-in{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+.topology-dialog{position:fixed;inset:0;margin:auto;width:min(620px,calc(100vw - 36px));max-width:none;max-height:min(76vh,460px);overflow:auto;padding:clamp(24px,4vw,38px);border:1px solid rgba(154,175,255,.52);background:linear-gradient(135deg,#172b43 0%,#0c1929 100%);color:#edf2fb;box-shadow:0 28px 90px rgba(0,0,0,.48);grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:start}
+.topology-dialog[open]{display:grid;animation:topology-dialog-in .2s ease-out}
+.topology-dialog::backdrop{background:rgba(3,8,15,.78);backdrop-filter:blur(5px)}
+.topology-dialog-content{min-width:0}
+.topology-dialog-kicker{display:block;font:8px var(--mono);letter-spacing:.14em;color:var(--teal)}
+.topology-dialog h3{font-size:clamp(23px,3vw,32px);letter-spacing:-.05em;font-weight:500;line-height:1.12;margin:18px 0 12px;color:#f1f4fb}
+.topology-dialog p{font-size:13px;line-height:1.9;color:#b8c5d8;margin:0;max-width:900px}
+.topology-dialog-note{display:block;margin-top:28px;padding-top:15px;border-top:1px solid rgba(210,224,245,.17);font:7px/1.7 var(--mono);letter-spacing:.12em;color:#8298b7}
+.topology-dialog-close{width:36px;height:36px;display:grid;place-items:center;border:1px solid rgba(188,204,230,.3);background:transparent;color:#c2ceff;font-size:25px;line-height:1;cursor:pointer;transition:background .2s,border-color .2s}
+.topology-dialog-close:hover{background:rgba(154,175,255,.12);border-color:#9aafff}
+.topology-dialog-close:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+@keyframes topology-dialog-in{from{opacity:0;transform:translateY(7px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:600px){
- .topology-detail{padding:16px;gap:12px}
- .topology-detail p{font-size:10px}
- .topology-detail-kicker{font-size:6px}
+ .topology-dialog{width:calc(100vw - 28px);max-height:82vh;padding:22px 18px;gap:12px}
+ .topology-dialog p{font-size:12px}
+ .topology-dialog-kicker,.topology-dialog-note{font-size:7px}
 }
-@media(prefers-reduced-motion:reduce){.topology-detail{animation:none}}
+@media(prefers-reduced-motion:reduce){.topology-dialog[open]{animation:none}}
