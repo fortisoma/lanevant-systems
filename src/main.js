@@ -1,4 +1,5 @@
 import "./style.css";
+import "./intelligence-architecture.css";
 import { initArchitectureExplorer } from "./modules/architecture-explorer.js";
 import { initReadinessCheck } from "./modules/readiness-check.js";
 
@@ -42,7 +43,7 @@ const app = document.querySelector("#app");
 app.innerHTML = `
   <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="site-shell">
-    <div class="topline"><div class="container topline-inner"><span class="status-mark"></span><span>INDEPENDENT SECURITY ENGINEERING & INTELLIGENCE</span><span class="topline-right">PRECISION / INTELLIGENCE / RESILIENCE</span></div></div>
+    <div class="topline"><div class="container topline-inner"><span class="status-mark"></span><span>INDEPENDENT CYBERSECURITY & SECURITY INTELLIGENCE</span><span class="topline-right">PRECISION / INTELLIGENCE / RESILIENCE</span></div></div>
     <header class="header" id="top">
       <div class="container nav-wrap">
         <a class="brand" href="#top" aria-label="LANEVANT home">
@@ -62,23 +63,23 @@ app.innerHTML = `
         <div class="hero-grid"></div><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
         <div class="container hero-inner">
           <div class="hero-copy">
-            <div class="eyebrow"><span class="eyebrow-line"></span> SECURITY FOR A COMPLEX WORLD</div>
-            <h1>Clarity in the<br><em>face of complexity.</em></h1>
-            <p class="hero-lede">We bring together cybersecurity, security engineering and intelligence to help organisations understand risk, strengthen resilience and make better security decisions.</p>
+            <div class="eyebrow"><span class="eyebrow-line"></span> INTELLIGENCE-LED SECURITY ARCHITECTURE</div>
+            <h1>See the system.<br><em>Secure what matters.</em></h1>
+            <p class="hero-lede">LANEVANT connects cyber threat intelligence, security architecture and resilience engineering to help organisations understand their exposure, make better security decisions and protect the systems they depend on.</p>
             <div class="hero-actions"><a class="button button-primary" href="#capabilities">Explore our capabilities ${icon("arrow")}</a><a class="text-link" href="#approach">How we think <span>↘</span></a></div>
             <div class="hero-proof"><span class="proof-rule"></span><span>DISCIPLINED BY EVIDENCE</span><span class="proof-dot">·</span><span>BUILT FOR RESILIENCE</span></div>
           </div>
           <div class="hero-visual" aria-label="Abstract security systems visual" role="img">
-            <div class="visual-label label-top"><span>LV / 001</span><span>OPERATIONAL PICTURE</span></div>
+            <div class="visual-label label-top"><span>LV / 001</span><span>CONNECTED SYSTEMS</span></div>
             <div class="radar-frame">
               <div class="radar-ring ring-a"></div><div class="radar-ring ring-b"></div><div class="radar-ring ring-c"></div>
               <div class="radar-cross cross-h"></div><div class="radar-cross cross-v"></div>
               <div class="radar-sweep"></div><div class="radar-core"></div>
               <span class="radar-point point-a"></span><span class="radar-point point-b"></span><span class="radar-point point-c"></span>
-              <span class="radar-coordinate coord-a">SECURITY SIGNAL</span><span class="radar-coordinate coord-b">DIGITAL SYSTEMS</span>
+              <span class="radar-coordinate coord-a">THREAT CONTEXT</span><span class="radar-coordinate coord-b">TRUST BOUNDARIES</span>
               <div class="radar-center">L<span>V</span></div>
             </div>
-            <div class="visual-label label-bottom"><span>ASSESS</span><i></i><span>UNDERSTAND</span><i></i><span>STRENGTHEN</span></div>
+            <div class="visual-label label-bottom"><span>OBSERVE</span><i></i><span>INTERPRET</span><i></i><span>ENGINEER</span></div>
             <div class="visual-index">01 <span>/</span> 04</div>
           </div>
         </div>
