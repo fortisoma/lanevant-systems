@@ -28,18 +28,18 @@ Use clear, measured language. Explain technical subjects without unnecessary jar
 
 ### Core direction
 
-Architectural security engineering: disciplined geometry, technical drawing conventions, precise information hierarchy and restrained signal accents.
+Intelligence architecture: a distinct editorial and technical language built from original system topology, trust boundaries, precise labels, measured asymmetry, layered grids and clear information hierarchy. The website must feel like an authored security-intelligence environment rather than a generic cybersecurity services template.
 
 ### Palette
 
-Use the existing website palette as the starting point:
-- Deep ink / navy for primary technical environments.
-- Restrained teal for active signals, emphasis and navigational cues.
-- Muted warm amber for limited secondary warnings or points of attention.
-- Warm technical paper and neutral grey for editorial and explanatory surfaces.
-- High-contrast text and functional states must remain accessible.
+The current website direction establishes:
+- Deep graphite / midnight navy for the primary technical environment.
+- Blueprint blue for primary signals, selected states and editorial emphasis.
+- Restrained teal for connected-system indicators and secondary active states.
+- Cool technical paper and neutral grey for explanatory and editorial surfaces.
+- High-contrast text, clear focus indicators and accessible functional states.
 
-Exact production tokens should be centralised and documented in the design system before broader rollout. Do not introduce arbitrary accent colours per campaign.
+Use warm amber only where a future semantic warning or attention state genuinely requires it; it is not a co-equal brand accent. Exact production tokens should be centralised before broader rollout. Do not introduce arbitrary accent colours per campaign.
 
 ### Typography
 
@@ -66,7 +66,7 @@ Suitable LANEVANT visual forms include:
 
 Every diagram should answer a real explanatory question. Include meaningful labels, a clear reading order, a legend where needed, accessible text alternatives and a mobile-responsive treatment. Verify technical accuracy and avoid presenting illustrative models as actual customer environments or deployed LANEVANT systems.
 
-The current connected-disciplines model and architectural hero visual are the initial visual references, not mandatory templates for every future graphic.
+The current original connected-systems topology and interactive three-discipline architecture are the initial visual references, not mandatory templates for every future graphic. The opening topology should explain relationships among identity, applications, information, infrastructure, operations, recovery and trust boundaries; it is illustrative, not a customer environment or deployed LANEVANT system.
 
 ## 5. Motion and interaction
 
