@@ -76,6 +76,15 @@ app.innerHTML = `
               <path d="M270 315 330 350 390 315" class="route-highlight"/>
             </g>
             <g class="topo-node node-edge"><rect x="264" y="42" width="132" height="63"/><text x="330" y="66" text-anchor="middle">THREAT ACTIVITY</text><text x="330" y="84" text-anchor="middle" class="svg-small">ACTORS / CAMPAIGNS</text></g>
+            <g class="threat-alert" role="img" aria-label="Illustrative threat signal, not a live security alert">
+              <path class="threat-alert-link" d="M396 73H416"/>
+              <circle class="threat-alert-halo" cx="428" cy="73" r="13"/>
+              <circle class="threat-alert-ring" cx="428" cy="73" r="8"/>
+              <path class="threat-alert-icon" d="M428 67.5 434 78H422Z"/>
+              <path class="threat-alert-mark" d="M428 71V74M428 76.2V76.4"/>
+              <text class="threat-alert-label" x="444" y="71">THREAT SIGNAL</text>
+              <text class="threat-alert-note" x="444" y="82">ILLUSTRATIVE</text>
+            </g>
             <g class="topo-node"><rect x="264" y="178" width="132" height="82"/><text x="330" y="211" text-anchor="middle">IDENTITY</text><text x="330" y="230" text-anchor="middle" class="svg-small">AUTHENTICATION</text><text x="330" y="244" text-anchor="middle" class="svg-small">PRIVILEGE / TRUST</text></g>
             <g class="topo-node"><rect x="94" y="202" width="144" height="66"/><text x="166" y="229" text-anchor="middle">ATTACK SURFACE</text><text x="166" y="247" text-anchor="middle" class="svg-small">EXPOSURE / ENTRY</text></g>
             <g class="topo-node"><rect x="422" y="202" width="144" height="66"/><text x="494" y="229" text-anchor="middle">SECURITY CONTROLS</text><text x="494" y="247" text-anchor="middle" class="svg-small">POLICY / SEGMENTATION</text></g>
@@ -88,7 +97,7 @@ app.innerHTML = `
           <div class="art-bottomline"><span>01 / IDENTIFY EXPOSURE</span><span>02 / APPLY DEFENSIVE CONTROLS</span><span>03 / DETECT, RESPOND, RECOVER</span></div>
         </div>
       </div>
-      <div class="opening-baseline"><span>CYBERSECURITY / AI SYSTEMS SECURITY / RESILIENCE</span><a href="#system">SCROLL TO EXPLORE ↓</a></div>
+      <div class="opening-baseline"><span>CYBERSECURITY / AI SYSTEMS SECURITY / RESILIENCE</span><a class="opening-scroll-cue" href="#system">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a></div>
     </section>
 
     <section class="thesis" id="system">
