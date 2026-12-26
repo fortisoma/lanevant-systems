@@ -43,10 +43,11 @@ The website is an initial public-facing foundation. Service descriptions communi
 Formal organisational name: LANEVANT SYSTEMS  
 *Precision. Intelligence. Resilience.*
 
+The proposed brand and cross-channel media standard is documented in [docs/brand-and-media-system.md](docs/brand-and-media-system.md). It defines LANEVANT's visual and verbal identity, original diagram principles, motion, editorial pillars, social and YouTube expression, asset governance and publication safeguards. It is a proposed operating standard, not evidence that social channels or publishing operations have launched.
+
 ---
 
 © LANEVANT SYSTEMS. All rights reserved.
-
 
 ## Engineering direction
 
@@ -60,18 +61,15 @@ The public website is a standalone LANEVANT experience. Public pages must not ex
 
 A production release requires a successful CI build, responsive browser testing, accessibility review, metadata/link checks, and confirmation that all public claims and contact routes are accurate.
 
-
 ## Interactive capability journeys
 
 The six capability cards open accessible, native-dialog detail panels. Each panel explains the relevant area of focus and the questions it helps an organisation frame. The content is intentionally descriptive rather than a claim that a service, certification or operational capability is currently available. The dialog can be dismissed with its close control, the native Escape behaviour, or a backdrop click.
-
 
 ## Engagement and public transparency
 
 The website includes an engagement-philosophy section and a short FAQ. These explain the intended reasoning process without promising availability, deliverables, emergency response, certifications or service levels. The enquiry status is deliberately explicit: the current website does not accept or transmit enquiries. A live contact path must not be added until an authorised destination, privacy notice and handling process are configured.
 
 The FAQ uses native HTML disclosure controls to remain functional without JavaScript.
-
 
 ## Sector context and research framework
 
