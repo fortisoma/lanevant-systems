@@ -115,3 +115,18 @@ test("LANEVANT uses an editorial, architecture-led hero composition distinct fro
   assert.match(styles, /\.opening-copy\{display:grid;grid-template-columns:minmax\(0,1\.15fr\)/);
   assert.match(styles, /\.opening-art\{width:100%;max-width:1120px/);
 });
+
+
+test("every architecture node has a centred label and a dedicated accessible popup", () => {
+  const nodeIds = ["threat", "identity", "surface", "controls", "assets", "detection", "recovery"];
+  for (const id of nodeIds) {
+    assert.match(main, new RegExp('data-topology-node="' + id + '"'));
+  }
+  assert.match(main, /<text x="330" y="66" text-anchor="middle">THREAT ACTIVITY<\/text>/);
+  assert.match(main, /<dialog class="topology-dialog" id="topology-detail"/);
+  assert.match(main, /aria-labelledby="topology-detail-title"/);
+  assert.match(architecture, /panel\.showModal\(\)/);
+  assert.match(architecture, /panel\.addEventListener\("close", resetTopologyState\)/);
+  assert.match(architecture, /event\.key === "Enter" \|\| event\.key === " "/);
+  assert.match(styles, /\.topology-dialog::backdrop/);
+});
