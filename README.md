@@ -81,13 +81,13 @@ A Research & Perspectives section establishes three future editorial themes: thr
 
 ## Browser assurance
 
-Playwright browser tests exercise the public experience in Chromium, including primary navigation targets, the mobile menu's keyboard and inert behaviour, capability-dialog focus restoration, reduced-motion handling, and horizontal overflow at representative viewport widths.
+Playwright browser tests exercise the public experience in Chromium, Firefox and WebKit, including primary navigation targets, the mobile menu's keyboard and inert behaviour, capability-dialog focus restoration, reduced-motion handling, and horizontal overflow at representative viewport widths.
 
 Run the browser suite locally with:
 
 ```bash
-npx playwright install chromium
+npx playwright install chromium firefox webkit
 npm run test:e2e
 ```
 
-The website quality workflow installs Chromium and runs the browser suite alongside the static contract tests and production build. Passing automated browser tests is not a substitute for manual screen-reader testing, cross-browser review, or a final visual/content review.
+The website quality workflow installs all three browser engines and runs the cross-browser suite alongside the static contract tests and production build. Passing automated browser tests is not a substitute for manual screen-reader testing or a final visual/content review.
