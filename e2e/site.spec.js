@@ -182,7 +182,7 @@ test("capability cards render their title and summary as distinct readable block
   await expect(summary).toBeVisible();
   await expect(title).toHaveCSS("display", "block");
   await expect(summary).toHaveCSS("display", "block");
-  await expect(title).toHaveCSS("font-size", "17px");
+  await expect(title).toHaveCSS("font-size", "19px");
 });
 
 
