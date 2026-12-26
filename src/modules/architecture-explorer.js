@@ -57,7 +57,6 @@ export function initArchitectureExplorer() {
   };
 
   topologyNodes.forEach((node) => {
-    node.setAttribute("aria-pressed", "false");
     node.setAttribute("aria-expanded", "false");
     node.setAttribute("aria-haspopup", "dialog");
     node.setAttribute("aria-controls", "topology-detail");
