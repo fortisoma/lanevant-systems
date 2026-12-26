@@ -13,7 +13,7 @@ The site is built with Vite and vanilla JavaScript, HTML and CSS. It is intentio
 ### Local development
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
