@@ -49,9 +49,9 @@ test("research status does not imply unpublished work exists", () => {
 test("contact status does not imply an operational enquiry channel", () => {
   assert.match(main, /Formal enquiries opening soon/);
   assert.match(main, /does not currently accept or transmit enquiries/i);
-  const contact = main.match(/<section class="contact[\\s\\S]*?<\\/section>/)?.[0];
+  const contact = main.match(/<section class="contact[\s\S]*?<\/section>/)?.[0];
   assert.ok(contact, "contact section should exist");
-  assert.doesNotMatch(contact, /<form\\b/i, "contact section must not imply a live enquiry form");
+  assert.doesNotMatch(contact, /<form\b/i, "contact section must not imply a live enquiry form");
 });
 
 test("research section follows sectors and precedes operating principles", () => {
