@@ -41,7 +41,7 @@ app.innerHTML = `
     <div class="masthead-center"><span class="live-indicator"></span> INDEPENDENT CYBERSECURITY &amp; INTELLIGENCE</div>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">${icon("menu")}</button>
     <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
-      <a href="#system">System</a><a href="#disciplines">Disciplines</a><a href="#method">Method</a><a href="#ai-security">AI security</a><a href="#assurance">Evidence standard</a><a href="#perspectives">Perspectives</a>
+      <a href="#system">System</a><a href="#disciplines">Disciplines</a><a href="#method">Method</a><a href="#ai-security">AI security</a><a href="#who-we-help">Who it is for</a><a href="#engagement">Engagements</a><a href="#perspectives">Perspectives</a>
       <a class="nav-contact" href="#contact">Current status ${icon("north")}</a>
     </nav>
   </header>
@@ -55,7 +55,7 @@ app.innerHTML = `
           <p class="eyebrow"><span>INDEPENDENT CYBERSECURITY / AI SECURITY</span><b>01—04</b></p>
           <h1 id="opening-title">Cybersecurity<br><em>for an AI-shaped world.</em></h1>
           <p class="opening-lede">LANEVANT SYSTEMS is an independent cybersecurity organisation focused on securing the systems organisations depend on—including increasingly intelligent and autonomous technologies—and applying intelligence-led thinking to digital exposure, defensive engineering and resilience.</p>
-          <div class="opening-actions"><a class="button-primary" href="#system">Explore the architecture <span>↘</span></a><a class="quiet-link" href="#method">Our point of view <span>↘</span></a></div>
+          <div class="opening-actions"><a class="button-primary" href="#engagement">Explore security pathways <span>↘</span></a><a class="quiet-link" href="#disciplines">Explore the architecture <span>↘</span></a></div>
           <div class="opening-footnote"><span class="footnote-rule"></span><span>CONTEXT BEFORE CONTROL</span><span>·</span><span>EVIDENCE BEFORE ASSERTION</span></div>
         </div>
         <div class="opening-art" role="img" aria-label="Conceptual cybersecurity architecture showing threat sources, exposed assets, identity controls, security monitoring and response across trust boundaries">
@@ -166,8 +166,34 @@ app.innerHTML = `
       <p class="ai-security-caveat">AI SECURITY IS AN INTENDED AREA OF FOCUS. THIS SECTION DESCRIBES THE THREAT AND ENGINEERING LANDSCAPE, NOT A CLAIM THAT EVERY SPECIALIST SERVICE OR OPERATIONAL CAPABILITY IS CURRENTLY AVAILABLE.</p>
     </section>
 
+    <section class="audience-section" id="who-we-help">
+      <div class="section-head">
+        <div><p class="eyebrow"><span>05 / WHO THIS IS FOR</span></p><h2>Security decisions for <em>complex digital environments.</em></h2></div>
+        <p class="section-intro">LANEVANT's intended focus is relevant where digital systems, AI-enabled workflows and operational dependencies create security questions that need clear context and accountable decisions.</p>
+      </div>
+      <div class="audience-grid">
+        <article class="audience-card"><span>01 / AI-ENABLED PRODUCT TEAMS</span><h3>Models, agents &amp; connected applications.</h3><p>Teams building or adopting AI-enabled products, assistants and workflows that connect models to data, APIs, retrieval systems and external tools.</p><small>QUESTIONS / MODEL BOUNDARIES · AGENT IDENTITY · DATA FLOWS</small></article>
+        <article class="audience-card"><span>02 / DIGITAL-FIRST ORGANISATIONS</span><h3>Infrastructure, identity &amp; exposure.</h3><p>Organisations whose operations depend on cloud services, networks, applications, identities, suppliers and an expanding external attack surface.</p><small>QUESTIONS / ASSET CONTEXT · ACCESS · CONTROL DESIGN</small></article>
+        <article class="audience-card"><span>03 / LEADERS &amp; SECURITY TEAMS</span><h3>Risk, assurance &amp; resilience.</h3><p>Decision-makers who need to understand what is known, which risks matter, what should happen first and how recovery assumptions are tested.</p><small>QUESTIONS / EVIDENCE · PRIORITY · ACCOUNTABILITY</small></article>
+      </div>
+      <p class="audience-caveat">INTENDED AUDIENCES AND PROBLEM CONTEXTS — NOT CLAIMS OF EXISTING CLIENT WORK OR CONFIRMED SERVICE AVAILABILITY.</p>
+    </section>
+
+    <section class="engagement-section" id="engagement">
+      <div class="section-head">
+        <div><p class="eyebrow"><span>06 / INTENDED ENGAGEMENT PATHWAYS</span></p><h2>Start with the question.<br><em>Follow the evidence.</em></h2></div>
+        <p class="section-intro">A useful starting point is the security decision an organisation needs to make. These pathways organise the kinds of questions a future engagement may address; scope and availability must be confirmed before any work is agreed.</p>
+      </div>
+      <div class="engagement-grid">
+        <article class="engagement-card"><span>PATHWAY 01 / UNDERSTAND</span><h3>Establish exposure.</h3><p>Build a clearer picture of relevant assets, external exposure, vulnerabilities, threat context and the dependencies that shape risk.</p><ul><li>What is exposed, and why does it matter?</li><li>Which observations are verified?</li><li>What deserves attention first?</li></ul><small>INTELLIGENCE / EXPOSURE / PRIORITISATION</small></article>
+        <article class="engagement-card"><span>PATHWAY 02 / STRENGTHEN</span><h3>Secure systems and AI.</h3><p>Examine architecture, identity, permissions, trust boundaries and the controls around applications, models, agents and data.</p><ul><li>Where should trust begin and end?</li><li>Can identities and tools act only within intended permissions?</li><li>How are controls evaluated?</li></ul><small>ARCHITECTURE / AI SECURITY / ASSURANCE</small></article>
+        <article class="engagement-card"><span>PATHWAY 03 / ENDURE</span><h3>Strengthen resilience.</h3><p>Consider detection, incident coordination, continuity, backup integrity and recovery assumptions across critical dependencies.</p><ul><li>How would a security event be recognised?</li><li>Who owns consequential decisions?</li><li>What has actually been tested?</li></ul><small>DETECTION / RESPONSE / RECOVERY</small></article>
+      </div>
+      <div class="engagement-boundary"><span>ENGAGEMENT BOUNDARY</span><p>These are proposed pathways for explaining LANEVANT's intended focus. They are not a published service catalogue, emergency-response promise, certification or statement that delivery capacity is currently operational.</p><a href="#contact">Review current engagement status <span>↘</span></a></div>
+    </section>
+
     <section class="method-section" id="method">
-      <div class="method-intro"><p class="eyebrow"><span>05 / THE METHOD</span></p><h2>From signal<br>to <em>stronger systems.</em></h2><p>Cybersecurity requires more than identifying a weakness. A disciplined approach connects asset discovery and threat context to risk-based priorities, engineered controls, monitoring and tested recovery. The sequence below describes the intended method, not a claim of currently operating services.</p></div>
+      <div class="method-intro"><p class="eyebrow"><span>07 / THE METHOD</span></p><h2>From signal<br>to <em>stronger systems.</em></h2><p>Cybersecurity requires more than identifying a weakness. A disciplined approach connects asset discovery and threat context to risk-based priorities, engineered controls, monitoring and tested recovery. The sequence below describes the intended method, not a claim of currently operating services.</p></div>
       <div class="method-sequence">
         <article><span>01</span><div><small>ESTABLISH CONTEXT</small><h3>Observe</h3><p>Establish critical assets, internet-facing exposure, identities, attack paths, business dependencies and relevant threat context.</p></div></article>
         <article><span>02</span><div><small>MAKE MEANING</small><h3>Interpret</h3><p>Assess vulnerabilities, configuration weaknesses, control coverage and likely impact; separate verified findings from assumptions.</p></div></article>
@@ -178,7 +204,7 @@ app.innerHTML = `
 
     <section class="assurance-section" id="assurance">
       <div class="section-head">
-        <div><p class="eyebrow"><span>06 / THE EVIDENCE STANDARD</span></p><h2>Make risk<br><em>decision-ready.</em></h2></div>
+        <div><p class="eyebrow"><span>08 / THE EVIDENCE STANDARD</span></p><h2>Make risk<br><em>decision-ready.</em></h2></div>
         <p class="section-intro">Security language is easy to publish. Useful security understanding is harder. A sound assessment should help decision-makers see what is known, what matters, what remains uncertain and what action is proportionate.</p>
       </div>
       <div class="assurance-layout">
@@ -197,7 +223,7 @@ app.innerHTML = `
 
     <section class="perspective-section" id="perspectives">
       <div class="section-head">
-        <div><p class="eyebrow"><span>07 / RESEARCH & PERSPECTIVES</span></p><h2>Look beyond<br><em>the obvious.</em></h2></div>
+        <div><p class="eyebrow"><span>09 / RESEARCH & PERSPECTIVES</span></p><h2>Look beyond<br><em>the obvious.</em></h2></div>
         <p class="section-intro">A considered security perspective is built by examining technology, threats and operational realities in context. These are the editorial territories LANEVANT intends to develop.</p>
       </div>
       <div class="perspective-list">
@@ -209,14 +235,14 @@ app.innerHTML = `
     </section>
 
     <section class="principles-section">
-      <div class="section-rail"><span>08</span><span>OPERATING PRINCIPLES</span></div>
+      <div class="section-rail"><span>10</span><span>OPERATING PRINCIPLES</span></div>
       <div class="principles-heading"><h2>Principles over<br><em>promises.</em></h2><p>Trust is earned through the quality of the work, the honesty of the assessment and the discipline to show what has — and has not — been established.</p></div>
       <div class="principle-grid"><div><span>01</span><h3>Evidence before assertion</h3><p>Trace conclusions to observations, validated information and clearly stated assumptions.</p></div><div><span>02</span><h3>Security by design</h3><p>Build resilience into systems and processes rather than treating it as an afterthought.</p></div><div><span>03</span><h3>Proportionate action</h3><p>Address meaningful risk while respecting operational realities and constraints.</p></div><div><span>04</span><h3>Human accountability</h3><p>Keep responsibility, authority and consequential decisions explicit.</p></div></div>
     </section>
 
     <section class="closing-section" id="contact">
       <div class="closing-grid" aria-hidden="true"></div>
-      <div class="closing-inner"><p class="eyebrow"><span>09 / CURRENT POSITION</span></p><h2>Clarity is where<br>stronger security <em>begins.</em></h2><p>LANEVANT is establishing its public presence. Formal enquiry channels and confirmed service information will be published when they are ready. This website does not currently accept or transmit enquiries.</p><span class="status-label">FORMAL ENQUIRIES NOT YET OPEN</span></div>
+      <div class="closing-inner"><p class="eyebrow"><span>11 / CURRENT POSITION</span></p><h2>Clarity is where<br>stronger security <em>begins.</em></h2><p>LANEVANT is establishing its public presence. Formal enquiry channels and confirmed service information will be published when they are ready. This website does not currently accept or transmit enquiries.</p><a class="closing-action" href="#engagement">Review intended engagement pathways <span>↗</span></a><span class="status-label">FORMAL ENQUIRIES NOT YET OPEN</span></div>
       <div class="closing-mark"><span>LV</span><small>LANEVANT SYSTEMS<br>PRECISION / INTELLIGENCE / RESILIENCE</small></div>
     </section>
   </main>
