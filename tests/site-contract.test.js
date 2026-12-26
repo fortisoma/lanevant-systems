@@ -2,10 +2,12 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
-const [main, styles, html] = await Promise.all([
+const [main, styles, html, architecture, readiness] = await Promise.all([
   readFile(new URL("../src/main.js", import.meta.url), "utf8"),
   readFile(new URL("../src/style.css", import.meta.url), "utf8"),
   readFile(new URL("../index.html", import.meta.url), "utf8"),
+  readFile(new URL("../src/modules/architecture-explorer.js", import.meta.url), "utf8"),
+  readFile(new URL("../src/modules/readiness-check.js", import.meta.url), "utf8"),
 ]);
 
 test("public brand remains independent of parent-group branding", () => {
@@ -47,7 +49,9 @@ test("research status does not imply unpublished work exists", () => {
 test("contact status does not imply an operational enquiry channel", () => {
   assert.match(main, /Formal enquiries opening soon/);
   assert.match(main, /does not currently accept or transmit enquiries/i);
-  assert.doesNotMatch(main, /<form\b/i);
+  const contact = main.match(/<section class="contact[\\s\\S]*?<\\/section>/)?.[0];
+  assert.ok(contact, "contact section should exist");
+  assert.doesNotMatch(contact, /<form\\b/i, "contact section must not imply a live enquiry form");
 });
 
 test("research section follows sectors and precedes operating principles", () => {
@@ -84,4 +88,30 @@ test("contact navigation uses status language while enquiries are not live", () 
   assert.match(main, /Enquiry status/);
   assert.doesNotMatch(main, /Start a conversation/);
   assert.match(main, /does not currently accept or transmit enquiries/);
+});
+
+
+test("interactive architecture explorer is discoverable and keyboard-operable", () => {
+  assert.match(main, /id="architecture"/);
+  assert.match(main, /data-system-node="intelligence" aria-pressed="true"/);
+  assert.match(main, /data-system-node="engineering" aria-pressed="false"/);
+  assert.match(main, /data-system-node="resilience" aria-pressed="false"/);
+  assert.match(architecture, /addEventListener\("click"/);
+  assert.match(architecture, /setAttribute\("aria-pressed"/);
+});
+
+test("resilience reflection is local-only and clearly not a formal assessment", () => {
+  assert.match(main, /id="readiness-form"/);
+  assert.match(main, /Nothing is submitted, stored or transmitted/);
+  assert.match(main, /not a security assessment, audit, certification/);
+  assert.match(readiness, /new FormData\(readinessForm\)/);
+  assert.doesNotMatch(readiness, /fetch\(|localStorage|sessionStorage|XMLHttpRequest/);
+  assert.match(readiness, /NOT A SECURITY RATING/);
+});
+
+test("feature initialisers are separated into dedicated modules", () => {
+  assert.match(main, /from "\.\/modules\/architecture-explorer\.js"/);
+  assert.match(main, /from "\.\/modules\/readiness-check\.js"/);
+  assert.match(main, /initArchitectureExplorer\(\)/);
+  assert.match(main, /initReadinessCheck\(\)/);
 });
