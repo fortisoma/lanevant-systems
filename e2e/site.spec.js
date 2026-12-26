@@ -238,3 +238,31 @@ test("light-surface text meets WCAG AA contrast thresholds", async ({ page }) =>
       .toBeGreaterThanOrEqual(result.minimum);
   }
 });
+
+
+test("interactive architecture explorer updates its explanation and selected state", async ({ page }) => {
+  await page.goto("/");
+  const engineering = page.getByRole("button", { name: /02 \/ STRENGTHEN Engineering/ });
+  await engineering.click();
+  await expect(engineering).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".explorer-node-intelligence")).toHaveAttribute("aria-pressed", "false");
+  await expect(page.locator(".explorer-detail")).toContainText("Design protection into the system.");
+  await page.getByRole("button", { name: /03 \/ ENDURE Resilience/ }).click();
+  await expect(page.locator(".explorer-detail")).toContainText("Prepare systems to endure.");
+});
+
+test("resilience self-check validates answers and calculates a local reflection", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Review my responses" }).click();
+  await expect(page.locator("#readiness-form")).toHaveJSProperty("checkValidity", expect.any(Function));
+  await expect(page.locator("#readiness-form")).toContainText("Can you identify the systems and services");
+  await page.locator('input[name="visibility"][value="2"]').check();
+  await page.locator('input[name="access"][value="2"]').check();
+  await page.locator('input[name="recovery"][value="2"]').check();
+  await page.locator('input[name="assurance"][value="2"]').check();
+  await page.getByRole("button", { name: /Review my responses/ }).click();
+  await expect(page.locator("#readiness-result")).toBeVisible();
+  await expect(page.locator("#readiness-result")).toContainText("Established practices to keep testing");
+  await page.getByRole("button", { name: "Review answers again" }).click();
+  await expect(page.locator("#readiness-result")).toBeHidden();
+});
