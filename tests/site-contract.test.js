@@ -126,7 +126,7 @@ test("every architecture node has a centred label and a dedicated accessible pop
   assert.match(main, /<dialog class="topology-dialog" id="topology-detail"/);
   assert.match(main, /aria-labelledby="topology-detail-title"/);
   assert.match(architecture, /panel\.showModal\(\)/);
-  assert.match(architecture, /panel\.addEventListener\("close", resetTopologyState\)/);
+  assert.match(architecture, /panel\?\.addEventListener\("close", resetTopologyState\)/);
   assert.match(architecture, /event\.key === "Enter" \|\| event\.key === " "/);
   assert.match(styles, /\.topology-dialog::backdrop/);
 });
