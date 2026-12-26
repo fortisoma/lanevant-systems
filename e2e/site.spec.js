@@ -74,6 +74,7 @@ test("navigation remains usable when viewport changes between mobile and desktop
   await page.setViewportSize({ width: 1024, height: 900 });
   await expect(nav).toHaveJSProperty("inert", false);
   await expect(nav.getByRole("link", { name: "Capabilities" })).toBeVisible();
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
 
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
