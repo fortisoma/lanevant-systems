@@ -276,11 +276,6 @@ document.querySelectorAll(".reveal").forEach((element) => { if (revealObserver) 
 
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && menuToggle?.getAttribute("aria-expanded") === "true") {
-    nav.classList.remove("nav-open");
-    document.body.classList.remove("menu-open");
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute("aria-label", "Open navigation");
-    menuToggle.innerHTML = icon("menu");
-    menuToggle.focus();
+    setNavigationOpen(false, { restoreFocus: true });
   }
 });
