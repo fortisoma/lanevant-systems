@@ -59,3 +59,8 @@ The public website is a standalone LANEVANT experience. Public pages must not ex
 - Contact features must not imply that an enquiry channel is live until a real destination and handling process are configured.
 
 A production release requires a successful CI build, responsive browser testing, accessibility review, metadata/link checks, and confirmation that all public claims and contact routes are accurate.
+
+
+## Interactive capability journeys
+
+The six capability cards open accessible, native-dialog detail panels. Each panel explains the relevant area of focus and the questions it helps an organisation frame. The content is intentionally descriptive rather than a claim that a service, certification or operational capability is currently available. The dialog can be dismissed with its close control, the native Escape behaviour, or a backdrop click.

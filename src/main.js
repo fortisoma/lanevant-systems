@@ -73,7 +73,7 @@ app.innerHTML = `
               <div class="radar-cross cross-h"></div><div class="radar-cross cross-v"></div>
               <div class="radar-sweep"></div><div class="radar-core"></div>
               <span class="radar-point point-a"></span><span class="radar-point point-b"></span><span class="radar-point point-c"></span>
-              <span class="radar-coordinate coord-a">51°30' N</span><span class="radar-coordinate coord-b">00°07' W</span>
+              <span class="radar-coordinate coord-a">SECURITY SIGNAL</span><span class="radar-coordinate coord-b">DIGITAL SYSTEMS</span>
               <div class="radar-center">L<span>V</span></div>
             </div>
             <div class="visual-label label-bottom"><span>ASSESS</span><i></i><span>UNDERSTAND</span><i></i><span>STRENGTHEN</span></div>
@@ -120,7 +120,7 @@ app.innerHTML = `
 
       <section class="approach section-mid" id="approach">
         <div class="container approach-grid">
-          <div class="approach-heading"><div class="section-kicker"><span>03</span><span>HOW WE WORK</span></div><h2>From signal<br>to <em>confidence.</em></h2><p>Good security work follows a clear line of reasoning. We favour deliberate assessment, transparent decisions and improvements that can be verified.</p><a class="text-link light-link" href="#principles">Our operating principles <span>↘</span></a></div>
+          <div class="approach-heading"><div class="section-kicker"><span>04</span><span>HOW WE WORK</span></div><h2>From signal<br>to <em>confidence.</em></h2><p>Good security work follows a clear line of reasoning. We favour deliberate assessment, transparent decisions and improvements that can be verified.</p><a class="text-link light-link" href="#principles">Our operating principles <span>↘</span></a></div>
           <div class="approach-steps">
             <div class="approach-line"></div>
             <article class="step reveal"><span class="step-no">01</span><div><h3>Understand the environment</h3><p>Establish context, critical assets, dependencies, objectives and the constraints that shape the problem.</p></div><span class="step-icon">${icon("compass")}</span></article>
@@ -133,7 +133,7 @@ app.innerHTML = `
 
       <section class="sectors section-light" id="sectors">
         <div class="container">
-          <div class="section-heading sector-heading"><div><div class="section-kicker dark-kicker"><span>04</span><span>WHERE WE LOOK</span></div><h2>Built around what<br><em>must endure.</em></h2></div><p>Our intended focus spans organisations whose people, information and infrastructure depend on trustworthy digital systems.</p></div>
+          <div class="section-heading sector-heading"><div><div class="section-kicker dark-kicker"><span>05</span><span>WHERE WE LOOK</span></div><h2>Built around what<br><em>must endure.</em></h2></div><p>Our intended focus spans organisations whose people, information and infrastructure depend on trustworthy digital systems.</p></div>
           <div class="sector-list">
             <div class="sector-row"><span>01</span><strong>Critical infrastructure</strong><span>Resilience across essential systems and dependencies</span><b>↗</b></div>
             <div class="sector-row"><span>02</span><strong>Public sector & institutions</strong><span>Security, assurance and accountable operations</span><b>↗</b></div>
@@ -145,14 +145,14 @@ app.innerHTML = `
 
       <section class="principles section-dark" id="principles">
         <div class="container principles-grid">
-          <div class="principles-intro"><div class="section-kicker"><span>05</span><span>WHAT GUIDES US</span></div><h2>Principles<br>over <em>promises.</em></h2><p>Trust is earned through the quality of the work, the honesty of the assessment and the discipline to show what has — and has not — been established.</p></div>
+          <div class="principles-intro"><div class="section-kicker"><span>06</span><span>WHAT GUIDES US</span></div><h2>Principles<br>over <em>promises.</em></h2><p>Trust is earned through the quality of the work, the honesty of the assessment and the discipline to show what has — and has not — been established.</p></div>
           <div class="principle-list">${principles.map(p=>`<article class="principle reveal"><span>${p[0]}</span><div><h3>${p[1]}</h3><p>${p[2]}</p></div><b>+</b></article>`).join("")}</div>
         </div>
       </section>
 
       <section class="contact section-light" id="contact">
         <div class="container contact-inner">
-          <div class="section-kicker dark-kicker"><span>06</span><span>THE NEXT STEP</span></div>
+          <div class="section-kicker dark-kicker"><span>07</span><span>THE NEXT STEP</span></div>
           <div class="contact-content"><h2>Make the next<br>decision a <em>stronger one.</em></h2><p>LANEVANT is establishing its public presence. Our formal enquiry channels and service information will be published as they are confirmed.</p><span class="button button-dark contact-status" role="status">Formal enquiries opening soon</span></div>
           <div class="contact-mark"><div class="brand-mark large-mark"><span></span><span></span><span></span></div><span>LV / SYSTEMS</span></div>
         </div>
