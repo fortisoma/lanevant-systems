@@ -153,3 +153,18 @@ test("reduced-motion preference removes reveal delays and motion", async ({ page
   expect(revealState.opacity).toBe("1");
   expect(revealState.transform).toBe("none");
 });
+
+test("landmarks, heading hierarchy and interactive controls have accessible names", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("main")).toHaveCount(1);
+  await expect(page.getByRole("navigation", { name: "Primary navigation" })).toHaveCount(1);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+
+  const unnamedControls = await page.locator("button, a").evaluateAll((elements) =>
+    elements.filter((element) => {
+      const label = element.getAttribute("aria-label") || element.getAttribute("title") || element.innerText;
+      return !label || !label.trim();
+    }).map((element) => element.outerHTML.slice(0, 180))
+  );
+  expect(unnamedControls).toEqual([]);
+});
