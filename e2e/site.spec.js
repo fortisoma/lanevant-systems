@@ -209,6 +209,12 @@ test("light-surface text meets WCAG AA contrast thresholds", async ({ page }) =>
     ["#questions .questions-intro", 4.5],
     ["#questions .question-item p", 4.5],
     ["#contact .contact-content > p", 4.5],
+    ["#readiness .readiness-intro > p", 4.5],
+    ["#readiness .readiness-note", 4.5],
+    ["#readiness .readiness-question label", 4.5],
+    ["#readiness .readiness-disclaimer", 4.5],
+    ["#readiness .readiness-question legend span", 4.5],
+
   ];
 
   const results = await page.evaluate((checks) => {
