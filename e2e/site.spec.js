@@ -254,7 +254,8 @@ test("interactive architecture explorer updates its explanation and selected sta
 test("resilience self-check validates answers and calculates a local reflection", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Review my responses" }).click();
-  await expect(page.locator("#readiness-form")).toHaveJSProperty("checkValidity", expect.any(Function));
+  const formValidity = await page.locator("#readiness-form").evaluate((form) => form.checkValidity());
+  expect(formValidity).toBe(false);
   await expect(page.locator("#readiness-form")).toContainText("Can you identify the systems and services");
   await page.locator('input[name="visibility"][value="2"]').check();
   await page.locator('input[name="access"][value="2"]').check();
