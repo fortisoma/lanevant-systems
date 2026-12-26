@@ -27,3 +27,11 @@
   .primary-nav>a{padding:19px 0;border-bottom:1px solid var(--line);font-size:15px}
   .primary-nav .nav-contact{margin-top:20px;justify-content:space-between;padding:16px}
 }
+
+@media(max-width:900px){
+  .opening-layout{grid-template-columns:minmax(0,1fr);min-height:0;gap:28px;padding:40px 0 45px}
+  .opening-copy{padding:12px 0}
+  .opening-art{width:100%;max-width:780px;margin:0 auto}
+  .closing-mark{width:160px;height:160px}
+  .closing-mark>span{font-size:42px}
+}
