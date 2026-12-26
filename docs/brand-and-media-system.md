@@ -110,7 +110,8 @@ Initial editorial pillars:
 2. **Secure systems:** architecture, engineering, assurance and design decisions.
 3. **Operational resilience:** dependencies, continuity, response and recovery.
 4. **Security fundamentals:** clear explanations of important concepts and methods.
-5. **Evidence and assurance:** how claims, findings, assumptions and limitations are evaluated.
+5. **AI security:** the protection of AI models, applications, agents, data flows and tool integrations; and the careful use of AI to support defensive analysis under human oversight.
+6. **Evidence and assurance:** how claims, findings, assumptions and limitations are evaluated.
 
 Each item should have a defined audience, purpose, evidence owner, review status, publication format and next step. Repurpose a substantial researched item into channel-specific outputs (for example, an article, diagram, video briefing and concise social post), but rewrite and redesign each expression for its context rather than copying it verbatim.
 
