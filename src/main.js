@@ -228,23 +228,38 @@ capabilityDialog?.addEventListener("click", (event) => { if (event.target === ca
 
 const menuToggle = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".nav");
+const mobileNavigation = window.matchMedia("(max-width: 720px)");
+
+const setNavigationOpen = (open, { restoreFocus = false } = {}) => {
+  if (!menuToggle || !nav) return;
+  menuToggle.setAttribute("aria-expanded", String(open));
+  menuToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+  menuToggle.innerHTML = icon(open ? "close" : "menu");
+  nav.classList.toggle("nav-open", open);
+  nav.inert = mobileNavigation.matches && !open;
+  document.body.classList.toggle("menu-open", open && mobileNavigation.matches);
+  if (open) nav.querySelector("a")?.focus();
+  if (restoreFocus) menuToggle.focus();
+};
+
+if (nav) nav.inert = mobileNavigation.matches;
 
 menuToggle?.addEventListener("click", () => {
   const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
-  menuToggle.setAttribute("aria-expanded", String(!isOpen));
-  menuToggle.setAttribute("aria-label", isOpen ? "Open navigation" : "Close navigation");
-  menuToggle.innerHTML = icon(isOpen ? "menu" : "close");
-  nav.classList.toggle("nav-open", !isOpen);
-  document.body.classList.toggle("menu-open", !isOpen);
+  setNavigationOpen(!isOpen, { restoreFocus: isOpen });
 });
 
 nav?.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
-  nav.classList.remove("nav-open");
-  document.body.classList.remove("menu-open");
-  menuToggle?.setAttribute("aria-expanded", "false");
-  menuToggle?.setAttribute("aria-label", "Open navigation");
-  if (menuToggle) menuToggle.innerHTML = icon("menu");
+  setNavigationOpen(false);
 }));
+
+mobileNavigation.addEventListener("change", ({ matches }) => {
+  if (!matches) {
+    setNavigationOpen(false);
+  } else if (nav) {
+    nav.inert = menuToggle?.getAttribute("aria-expanded") !== "true";
+  }
+});
 
 document.querySelector("#year").textContent = new Date().getFullYear();
 
