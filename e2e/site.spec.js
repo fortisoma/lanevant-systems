@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 
 test("desktop page exposes the standalone LANEVANT experience", async ({ page }) => {
   await page.goto("/");
-  await expect(page).toHaveTitle(/LANEVANT — Precision\. Intelligence\. Resilience\./);
+  await expect(page).toHaveTitle(/LANEVANT — Precision\\. Intelligence\\. Resilience\\./);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Clarity in the");
   await expect(page.locator(".brand-word").first()).toContainText("LANEVANT");
   await expect(page.locator("body")).not.toContainText("FORTISOMA");
@@ -15,6 +15,16 @@ test("desktop page exposes the standalone LANEVANT experience", async ({ page })
       await expect(page.locator(href)).toHaveCount(1);
     }
   }
+});
+
+test("skip link moves keyboard users directly to main content", async ({ page }) => {
+  await page.goto("/");
+  await page.keyboard.press("Tab");
+  const skipLink = page.getByRole("link", { name: "Skip to content" });
+  await expect(skipLink).toBeFocused();
+  await expect(skipLink).toBeVisible();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#main-content$/);
 });
 
 test("mobile navigation is inert when closed and restores keyboard focus on Escape", async ({ page }) => {
@@ -38,6 +48,38 @@ test("mobile navigation is inert when closed and restores keyboard focus on Esca
   await expect(toggle).toBeFocused();
 });
 
+test("mobile navigation closes after following a section link", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+
+  const toggle = page.locator(".menu-toggle");
+  const nav = page.getByRole("navigation", { name: "Primary navigation" });
+  await toggle.click();
+  await nav.getByRole("link", { name: "Capabilities" }).click();
+
+  await expect(page).toHaveURL(/#capabilities$/);
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(nav).toHaveJSProperty("inert", true);
+});
+
+test("navigation remains usable when viewport changes between mobile and desktop", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+
+  const toggle = page.locator(".menu-toggle");
+  const nav = page.getByRole("navigation", { name: "Primary navigation" });
+  await toggle.click();
+  await expect(nav).toHaveJSProperty("inert", false);
+
+  await page.setViewportSize({ width: 1024, height: 900 });
+  await expect(nav).toHaveJSProperty("inert", false);
+  await expect(nav.getByRole("link", { name: "Capabilities" })).toBeVisible();
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(nav).toHaveJSProperty("inert", true);
+});
+
 test("capability details open accessibly and return focus to the trigger", async ({ page }) => {
   await page.goto("/");
   const trigger = page.getByRole("button", { name: /Cybersecurity strategy/ });
@@ -51,6 +93,42 @@ test("capability details open accessibly and return focus to the trigger", async
   await dialog.getByRole("button", { name: "Close capability details" }).click();
   await expect(dialog).not.toBeVisible();
   await expect(trigger).toBeFocused();
+});
+
+test("capability dialog closes with Escape and restores focus", async ({ page }) => {
+  await page.goto("/");
+  const trigger = page.getByRole("button", { name: /Threat intelligence/ });
+  await trigger.click();
+
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).not.toBeVisible();
+  await expect(trigger).toBeFocused();
+});
+
+test("capability dialog closes when its backdrop is selected", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /Security assessment/ }).click();
+
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  await page.mouse.click(4, 4);
+  await expect(dialog).not.toBeVisible();
+});
+
+test("native FAQ disclosures expand and collapse with keyboard input", async ({ page }) => {
+  await page.goto("/");
+  const question = page.getByText("Is LANEVANT currently accepting formal engagements?");
+  const disclosure = question.locator("xpath=..");
+
+  await expect(disclosure).not.toHaveAttribute("open", "");
+  await question.focus();
+  await page.keyboard.press("Enter");
+  await expect(disclosure).toHaveAttribute("open", "");
+  await expect(disclosure).toContainText("does not currently accept or transmit enquiries");
+  await page.keyboard.press("Enter");
+  await expect(disclosure).not.toHaveAttribute("open", "");
 });
 
 test("key layouts do not create horizontal page overflow", async ({ page }) => {
