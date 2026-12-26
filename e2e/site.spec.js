@@ -186,8 +186,6 @@ test("architecture popup closes by its close control and backdrop", async ({ pag
   await expect(dialog).not.toBeVisible();
   await expect(node).toBeFocused();
   await node.click();
-  await page.locator(".topology-dialog").evaluate((element) => {
-    element.dispatchEvent(new MouseEvent("click", { bubbles: true }));
-  });
+  await page.mouse.click(5, 5);
   await expect(dialog).not.toBeVisible();
 });
