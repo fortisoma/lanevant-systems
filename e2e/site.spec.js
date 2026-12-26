@@ -117,7 +117,7 @@ test("reduced-motion preference removes transitions", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   const transition = await page.locator(".discipline-node").first().evaluate((element) => getComputedStyle(element).transitionDuration);
-  expect(transition).toBe("1e-05s");
+  expect(Number.parseFloat(transition)).toBeLessThanOrEqual(0.00001);
 });
 
 test("landmarks, headings and interactive controls have accessible names", async ({ page }) => {
