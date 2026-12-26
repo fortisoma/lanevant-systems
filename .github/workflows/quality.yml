@@ -26,9 +26,9 @@ jobs:
         run: npm audit --audit-level=high
       - name: Run website contract tests
         run: npm test
-      - name: Install Chromium for browser tests
-        run: npx playwright install --with-deps chromium
-      - name: Run browser interaction and responsive tests
+      - name: Install Chromium, Firefox and WebKit for browser tests
+        run: npx playwright install --with-deps chromium firefox webkit
+      - name: Run cross-browser interaction and responsive tests
         run: npm run test:e2e
       - name: Build website
         run: npm run build
