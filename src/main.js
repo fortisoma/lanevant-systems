@@ -143,7 +143,8 @@ app.innerHTML = `
           <ul>
             <li>Model, application and AI supply-chain security</li>
             <li>Agent identity, permissions, tool access and execution boundaries</li>
-            <li>Prompt injection, unsafe outputs and retrieval / data leakage risks</li>
+            <li>Prompt injection, unsafe outputs, tool misuse and retrieval / data leakage risks</li>
+            <li>Model and data supply-chain integrity, evaluation and lifecycle governance</li>
             <li>API security, monitoring, evaluation and lifecycle assurance</li>
           </ul>
           <div class="ai-card-foot">MODELS / AGENTS / DATA / INTEGRATIONS</div>
@@ -166,7 +167,7 @@ app.innerHTML = `
     </section>
 
     <section class="method-section" id="method">
-      <div class="method-intro"><p class="eyebrow"><span>04 / THE METHOD</span></p><h2>From signal<br>to <em>stronger systems.</em></h2><p>Cybersecurity requires more than identifying a weakness. A disciplined approach connects asset discovery and threat context to risk-based priorities, engineered controls, monitoring and tested recovery. The sequence below describes the intended method, not a claim of currently operating services.</p></div>
+      <div class="method-intro"><p class="eyebrow"><span>05 / THE METHOD</span></p><h2>From signal<br>to <em>stronger systems.</em></h2><p>Cybersecurity requires more than identifying a weakness. A disciplined approach connects asset discovery and threat context to risk-based priorities, engineered controls, monitoring and tested recovery. The sequence below describes the intended method, not a claim of currently operating services.</p></div>
       <div class="method-sequence">
         <article><span>01</span><div><small>ESTABLISH CONTEXT</small><h3>Observe</h3><p>Establish critical assets, internet-facing exposure, identities, attack paths, business dependencies and relevant threat context.</p></div></article>
         <article><span>02</span><div><small>MAKE MEANING</small><h3>Interpret</h3><p>Assess vulnerabilities, configuration weaknesses, control coverage and likely impact; separate verified findings from assumptions.</p></div></article>
@@ -177,7 +178,7 @@ app.innerHTML = `
 
     <section class="assurance-section" id="assurance">
       <div class="section-head">
-        <div><p class="eyebrow"><span>05 / THE EVIDENCE STANDARD</span></p><h2>Make risk<br><em>decision-ready.</em></h2></div>
+        <div><p class="eyebrow"><span>06 / THE EVIDENCE STANDARD</span></p><h2>Make risk<br><em>decision-ready.</em></h2></div>
         <p class="section-intro">Security language is easy to publish. Useful security understanding is harder. A sound assessment should help decision-makers see what is known, what matters, what remains uncertain and what action is proportionate.</p>
       </div>
       <div class="assurance-layout">
@@ -196,7 +197,7 @@ app.innerHTML = `
 
     <section class="perspective-section" id="perspectives">
       <div class="section-head">
-        <div><p class="eyebrow"><span>06 / RESEARCH & PERSPECTIVES</span></p><h2>Look beyond<br><em>the obvious.</em></h2></div>
+        <div><p class="eyebrow"><span>07 / RESEARCH & PERSPECTIVES</span></p><h2>Look beyond<br><em>the obvious.</em></h2></div>
         <p class="section-intro">A considered security perspective is built by examining technology, threats and operational realities in context. These are the editorial territories LANEVANT intends to develop.</p>
       </div>
       <div class="perspective-list">
@@ -208,14 +209,14 @@ app.innerHTML = `
     </section>
 
     <section class="principles-section">
-      <div class="section-rail"><span>07</span><span>OPERATING PRINCIPLES</span></div>
+      <div class="section-rail"><span>08</span><span>OPERATING PRINCIPLES</span></div>
       <div class="principles-heading"><h2>Principles over<br><em>promises.</em></h2><p>Trust is earned through the quality of the work, the honesty of the assessment and the discipline to show what has — and has not — been established.</p></div>
       <div class="principle-grid"><div><span>01</span><h3>Evidence before assertion</h3><p>Trace conclusions to observations, validated information and clearly stated assumptions.</p></div><div><span>02</span><h3>Security by design</h3><p>Build resilience into systems and processes rather than treating it as an afterthought.</p></div><div><span>03</span><h3>Proportionate action</h3><p>Address meaningful risk while respecting operational realities and constraints.</p></div><div><span>04</span><h3>Human accountability</h3><p>Keep responsibility, authority and consequential decisions explicit.</p></div></div>
     </section>
 
     <section class="closing-section" id="contact">
       <div class="closing-grid" aria-hidden="true"></div>
-      <div class="closing-inner"><p class="eyebrow"><span>08 / CURRENT POSITION</span></p><h2>Clarity is where<br>stronger security <em>begins.</em></h2><p>LANEVANT is establishing its public presence. Formal enquiry channels and confirmed service information will be published when they are ready. This website does not currently accept or transmit enquiries.</p><span class="status-label">FORMAL ENQUIRIES NOT YET OPEN</span></div>
+      <div class="closing-inner"><p class="eyebrow"><span>09 / CURRENT POSITION</span></p><h2>Clarity is where<br>stronger security <em>begins.</em></h2><p>LANEVANT is establishing its public presence. Formal enquiry channels and confirmed service information will be published when they are ready. This website does not currently accept or transmit enquiries.</p><span class="status-label">FORMAL ENQUIRIES NOT YET OPEN</span></div>
       <div class="closing-mark"><span>LV</span><small>LANEVANT SYSTEMS<br>PRECISION / INTELLIGENCE / RESILIENCE</small></div>
     </section>
   </main>
