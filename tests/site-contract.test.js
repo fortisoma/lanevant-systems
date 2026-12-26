@@ -10,8 +10,7 @@ const [main, styles, html, architecture] = await Promise.all([
 ]);
 
 test("LANEVANT remains an independent public brand", () => {
-  assert.doesNotMatch([main, styles, html].join("
-"), /FORTISOMA/i);
+  assert.doesNotMatch([main, styles, html].join("\n"), /FORTISOMA/i);
   assert.match(main, /LANEVANT/);
   assert.match(html, /LANEVANT SYSTEMS — Cybersecurity with the whole system/);
 });
