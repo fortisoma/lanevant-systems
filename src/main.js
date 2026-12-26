@@ -55,7 +55,7 @@ app.innerHTML = `
           <p class="eyebrow"><span>INDEPENDENT CYBERSECURITY / AI SECURITY</span><b>01—04</b></p>
           <h1 id="opening-title">Cybersecurity<br><em>for an AI-shaped world.</em></h1>
           <p class="opening-lede">LANEVANT SYSTEMS is an independent cybersecurity organisation focused on securing the systems organisations depend on—including increasingly intelligent and autonomous technologies—and applying intelligence-led thinking to digital exposure, defensive engineering and resilience.</p>
-          <div class="opening-actions"><a class="button-primary" href="#engagement">Explore security pathways <span>↘</span></a><a class="quiet-link" href="#disciplines">Explore the architecture <span>↘</span></a></div>
+          <div class="opening-actions"><a class="button-primary" href="#engagement">Explore security pathways</a><a class="quiet-link" href="#disciplines">Explore the architecture <span>↘</span></a></div>
           <div class="opening-footnote"><span class="footnote-rule"></span><span>CONTEXT BEFORE CONTROL</span><span>·</span><span>EVIDENCE BEFORE ASSERTION</span></div>
         </div>
         <div class="opening-art" role="img" aria-label="Conceptual cybersecurity architecture showing threat sources, exposed assets, identity controls, security monitoring and response across trust boundaries">
