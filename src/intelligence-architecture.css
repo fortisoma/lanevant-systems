@@ -198,8 +198,6 @@
 .topology-interactive rect{transition:stroke .2s ease,fill .2s ease,stroke-width .2s ease}
 .topology-interactive:hover rect,.topology-interactive.is-selected rect{stroke:#9aafff;stroke-opacity:1;stroke-width:1.8;fill:#1a2b43}
 .topology-interactive:focus-visible rect{stroke:#7ce0d2;stroke-opacity:1;stroke-width:2.4}
-.topology-icon{fill:none;stroke:#8fded3;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round;opacity:.95;pointer-events:none}
-.topology-interactive:hover .topology-icon,.topology-interactive.is-selected .topology-icon{stroke:#c2ceff}
 .topology-interactive text{pointer-events:none}
 .topology-detail{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:start;margin:12px 0 2px;padding:20px 22px;border:1px solid rgba(154,175,255,.38);background:linear-gradient(120deg,rgba(25,43,67,.98),rgba(12,25,41,.98));box-shadow:0 14px 36px rgba(0,0,0,.2);animation:topology-detail-in .2s ease-out}
 .topology-detail[hidden]{display:none}
