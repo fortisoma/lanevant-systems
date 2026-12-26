@@ -12,7 +12,7 @@ const [main, styles, html, architecture] = await Promise.all([
 test("LANEVANT remains an independent public brand", () => {
   assert.doesNotMatch([main, styles, html].join("\n"), /FORTISOMA/i);
   assert.match(main, /LANEVANT/);
-  assert.match(html, /LANEVANT SYSTEMS — Cybersecurity with the whole system/);
+  assert.match(html, /LANEVANT SYSTEMS — Cybersecurity for an AI-shaped world/);
 });
 
 test("navigation links resolve to real sections", () => {
@@ -40,11 +40,11 @@ test("new experience uses an original architectural system composition", () => {
 });
 
 test("cybersecurity identity and technical domains are explicit", () => {
-  assert.match(main, /Cybersecurity<br><em>with the whole system in view/);
+  assert.match(main, /Cybersecurity<br><em>for an AI-shaped world/);
   assert.match(main, /AN ILLUSTRATIVE DECISION FRAMEWORK/);
   assert.match(main, /NO CUSTOMER DATA, FINDINGS OR PERFORMANCE CLAIMS ARE REPRESENTED/);
   assert.match(main, /independent cybersecurity organisation/i);
-  for (const term of [/Threat intelligence/, /Attack surface/, /vulnerability management/i, /zero trust/i, /incident response/i, /cyber resilience/i]) assert.match(main, term);
+  for (const term of [/Threat intelligence/, /Attack surface/, /vulnerability management/i, /zero trust/i, /incident response/i, /cyber resilience/i, /AI systems security/i, /prompt injection/i, /agent identity/i, /AI-assisted threat/i]) assert.match(main + architecture, term);\n  assert.match(main, /AI-assisted cybersecurity is not the same as AI systems security/i);\n  assert.match(main, /human oversight/i);
   assert.match(main, /not a deployed environment/i);
   assert.match(main, /not a sample client report, completed assessment or currently available LANEVANT deliverable/i);
 });
