@@ -78,3 +78,10 @@ test("capability card typography targets the actual rendered title and summary e
   assert.match(styles, /\.capability-card \.capability-summary\{display:block/);
   assert.doesNotMatch(styles, /\.capability-card h3|\.capability-card p/);
 });
+
+
+test("contact navigation uses status language while enquiries are not live", () => {
+  assert.match(main, /Enquiry status/);
+  assert.doesNotMatch(main, /Start a conversation/);
+  assert.match(main, /does not currently accept or transmit enquiries/);
+});
