@@ -147,3 +147,47 @@ test("audience and engagement pathways explain intended customer journeys withou
   await page.getByRole("link", { name: /Review intended engagement pathways/ }).click();
   await expect(page).toHaveURL(/#engagement$/);
 });
+
+
+test("all seven architecture boxes open their own accessible popup and restore focus", async ({ page }) => {
+  await page.goto("/");
+  const nodes = [
+    ["threat", "Explore threat activity", "Threat activity"],
+    ["identity", "Explore identity controls", "Identity & access"],
+    ["surface", "Explore the attack surface", "Attack surface"],
+    ["controls", "Explore security controls", "Security controls"],
+    ["assets", "Explore protected assets", "Protected assets"],
+    ["detection", "Explore security detection", "Security detection"],
+    ["recovery", "Explore response and recovery", "Response & recovery"],
+  ];
+  const dialog = page.getByRole("dialog", { name: "Threat activity" });
+  for (const [id, label, heading] of nodes) {
+    const node = page.locator(`[data-topology-node="${id}"]`);
+    await expect(node).toHaveAttribute("aria-haspopup", "dialog");
+    await node.click();
+    const popup = page.getByRole("dialog");
+    await expect(popup).toBeVisible();
+    await expect(popup.getByRole("heading", { name: heading })).toBeVisible();
+    await expect(popup).toContainText("NOT A LIVE SECURITY SERVICE");
+    await expect(node).toHaveAttribute("aria-expanded", "true");
+    await page.keyboard.press("Escape");
+    await expect(popup).not.toBeVisible();
+    await expect(node).toBeFocused();
+    await expect(node).toHaveAttribute("aria-expanded", "false");
+  }
+});
+
+test("architecture popup closes by its close control and backdrop", async ({ page }) => {
+  await page.goto("/");
+  const node = page.locator('[data-topology-node="threat"]');
+  await node.click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("button", { name: "Close component details" }).click();
+  await expect(dialog).not.toBeVisible();
+  await expect(node).toBeFocused();
+  await node.click();
+  await page.locator(".topology-dialog").evaluate((element) => {
+    element.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+  });
+  await expect(dialog).not.toBeVisible();
+});
