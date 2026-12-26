@@ -50,6 +50,13 @@ test("contact status does not imply an operational enquiry channel", () => {
   assert.doesNotMatch(main, /<form\b/i);
 });
 
+test("research section follows sectors and precedes operating principles", () => {
+  const sectors = main.indexOf('id="sectors"');
+  const research = main.indexOf('id="perspectives"');
+  const principles = main.indexOf('id="principles"');
+  assert.ok(sectors >= 0 && research > sectors && principles > research);
+});
+
 test("document includes core search and language metadata", () => {
   assert.match(html, /<html lang="en-GB">/);
   assert.match(html, /name="description"/);
