@@ -2,11 +2,11 @@ import { test, expect } from "@playwright/test";
 
 test("desktop page presents the independent LANEVANT intelligence architecture", async ({ page }) => {
   await page.goto("/");
-  await expect(page).toHaveTitle(/LANEVANT SYSTEMS — See the system/);
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("See the system.");
+  await expect(page).toHaveTitle(/LANEVANT SYSTEMS — Cybersecurity with the whole system in view/);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Cybersecurity");\n  await expect(page.getByRole("heading", { level: 1 })).toContainText("whole system in view");
   await expect(page.locator(".wordmark").first()).toContainText("LANEVANT");
   await expect(page.locator("body")).not.toContainText("FORTISOMA");
-  await expect(page.getByText("ILLUSTRATIVE SYSTEM TOPOLOGY")).toBeVisible();
+  await expect(page.getByText("CYBERSECURITY ARCHITECTURE / CONCEPTUAL")).toBeVisible();\n  await expect(page.locator("#assurance")).toContainText("AN ILLUSTRATIVE DECISION FRAMEWORK");
   const nav = page.getByRole("navigation", { name: "Primary navigation" });
   for (const link of await nav.getByRole("link").all()) {
     const href = await link.getAttribute("href");
