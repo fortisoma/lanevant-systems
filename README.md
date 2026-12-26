@@ -61,6 +61,14 @@ The public website is a standalone LANEVANT experience. Public pages must not ex
 
 A production release requires a successful CI build, responsive browser testing, accessibility review, metadata/link checks, and confirmation that all public claims and contact routes are accurate.
 
+## Interactive experience modules
+
+The public experience includes an interactive conceptual security architecture explorer. Visitors can select Intelligence, Engineering or Resilience to explore the relationship between these disciplines. The diagram is explanatory and does not represent a deployed LANEVANT environment.
+
+A four-question resilience reflection provides an immediate educational summary based on the visitor's selected answers. It is entirely client-side: answers are not submitted, stored or transmitted. The tool is not a security assessment, audit, certification or risk rating, and visitors are instructed not to enter sensitive or operational security information.
+
+The interactive architecture explorer and resilience reflection are implemented as separate JavaScript modules under `src/modules/`, keeping their behaviour independently maintainable.
+
 ## Interactive capability journeys
 
 The six capability cards open accessible, native-dialog detail panels. Each panel explains the relevant area of focus and the questions it helps an organisation frame. The content is intentionally descriptive rather than a claim that a service, certification or operational capability is currently available. The dialog can be dismissed with its close control, the native Escape behaviour, or a backdrop click.
