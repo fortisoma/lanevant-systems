@@ -46,3 +46,16 @@ Formal organisational name: LANEVANT SYSTEMS
 ---
 
 © LANEVANT SYSTEMS. All rights reserved.
+
+
+## Engineering direction
+
+The public website is a standalone LANEVANT experience. Public pages must not expose parent-group branding, private operating structures, or unverified claims.
+
+- Distinctive visual language built around intelligence, engineering and resilience.
+- Clear separation between verified capability, intended service areas and future ambition.
+- Accessible navigation, visible keyboard focus, reduced-motion support and progressive enhancement.
+- No fabricated customer evidence, certifications, accreditations, service-level commitments or operational coverage.
+- Contact features must not imply that an enquiry channel is live until a real destination and handling process are configured.
+
+A production release requires a successful CI build, responsive browser testing, accessibility review, metadata/link checks, and confirmation that all public claims and contact routes are accurate.

@@ -38,6 +38,7 @@ const principles = [
 const app = document.querySelector("#app");
 
 app.innerHTML = `
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="site-shell">
     <div class="topline"><div class="container topline-inner"><span class="status-mark"></span><span>INDEPENDENT SECURITY ENGINEERING & INTELLIGENCE</span><span class="topline-right">PRECISION / INTELLIGENCE / RESILIENCE</span></div></div>
     <header class="header" id="top">
@@ -48,13 +49,13 @@ app.innerHTML = `
         </a>
         <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav">${icon("menu")}</button>
         <nav class="nav" id="primary-nav" aria-label="Primary navigation">
-          <a href="#capabilities">Capabilities</a><a href="#approach">Approach</a><a href="#sectors">Sectors</a><a href="#principles">Principles</a>
+          <a href="#capabilities">Capabilities</a><a href="#model">Our model</a><a href="#approach">Approach</a><a href="#sectors">Sectors</a>
           <a class="nav-cta" href="#contact">Start a conversation ${icon("arrowUp")}</a>
         </nav>
       </div>
     </header>
 
-    <main>
+    <main id="main-content">
       <section class="hero">
         <div class="hero-grid"></div><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
         <div class="container hero-inner">
@@ -87,6 +88,26 @@ app.innerHTML = `
           <div class="section-kicker dark-kicker"><span>01</span><span>WHO WE ARE</span></div>
           <div class="intro-main"><p class="statement">Security is not a product. It is a <em>discipline</em> — built through understanding, engineering and continuous attention.</p><p class="intro-note">LANEVANT is an emerging security organisation focused on the intersection of cyber resilience, technical assurance and intelligence-led decision-making. We believe effective security starts with seeing the environment clearly.</p></div>
           <div class="intro-aside"><div class="aside-rule"></div><span>OUR MANDATE</span><strong>Make the complex<br>understandable.<br>Make the essential<br>more resilient.</strong></div>
+        </div>
+      </section>
+
+
+      <section class="system-model section-mid" id="model">
+        <div class="container">
+          <div class="section-heading model-heading">
+            <div><div class="section-kicker"><span>02</span><span>THE LANEVANT MODEL</span></div><h2>One security picture.<br><em>Connected disciplines.</em></h2></div>
+            <p>Effective protection depends on understanding how people, technology, information and operational dependencies interact. We connect the disciplines needed to make that picture actionable.</p>
+          </div>
+          <div class="model-visual" role="img" aria-label="LANEVANT security model connecting intelligence, engineering and resilience">
+            <div class="model-orbit model-orbit-outer"></div><div class="model-orbit model-orbit-inner"></div>
+            <div class="model-axis model-axis-horizontal"></div><div class="model-axis model-axis-vertical"></div>
+            <div class="model-core"><span>LV</span><small>SECURITY<br>CONTEXT</small></div>
+            <div class="model-node model-node-intel"><span class="model-node-index">01 / UNDERSTAND</span><strong>Intelligence</strong><small>Signals · Threats · Context</small></div>
+            <div class="model-node model-node-engineer"><span class="model-node-index">02 / STRENGTHEN</span><strong>Engineering</strong><small>Architecture · Controls · Assurance</small></div>
+            <div class="model-node model-node-resilience"><span class="model-node-index">03 / ENDURE</span><strong>Resilience</strong><small>Continuity · Response · Recovery</small></div>
+            <span class="model-caption model-caption-a">OBSERVE</span><span class="model-caption model-caption-b">DESIGN</span><span class="model-caption model-caption-c">VERIFY</span>
+          </div>
+          <div class="model-foot"><span>CONTEXT BEFORE CONTROL</span><span>ENGINEERING WITH EVIDENCE</span><span>RESILIENCE BY DESIGN</span></div>
         </div>
       </section>
 
@@ -132,7 +153,7 @@ app.innerHTML = `
       <section class="contact section-light" id="contact">
         <div class="container contact-inner">
           <div class="section-kicker dark-kicker"><span>06</span><span>THE NEXT STEP</span></div>
-          <div class="contact-content"><h2>Make the next<br>decision a <em>stronger one.</em></h2><p>LANEVANT is establishing its public presence. Our formal enquiry channels and service information will be published as they are confirmed.</p><a class="button button-dark" href="https://github.com/fortisoma/lanevant-systems" target="_blank" rel="noreferrer">Follow our development ${icon("arrowUp")}</a></div>
+          <div class="contact-content"><h2>Make the next<br>decision a <em>stronger one.</em></h2><p>LANEVANT is establishing its public presence. Our formal enquiry channels and service information will be published as they are confirmed.</p><span class="button button-dark contact-status" role="status">Formal enquiries opening soon</span></div>
           <div class="contact-mark"><div class="brand-mark large-mark"><span></span><span></span><span></span></div><span>LV / SYSTEMS</span></div>
         </div>
       </section>
@@ -140,7 +161,7 @@ app.innerHTML = `
 
     <footer class="footer">
       <div class="container footer-top"><a class="brand footer-brand" href="#top"><span class="brand-mark"><span></span><span></span><span></span></span><span class="brand-word">LANEVANT<span>SYSTEMS</span></span></a><p>Precision. Intelligence. Resilience.</p><a href="#top" class="back-top">BACK TO TOP ↑</a></div>
-      <div class="container footer-bottom"><span>© <span id="year"></span> LANEVANT SYSTEMS. ALL RIGHTS RESERVED.</span><span>CYBERSECURITY / INTELLIGENCE / RESILIENCE</span><a href="https://github.com/fortisoma/lanevant-systems" target="_blank" rel="noreferrer">GITHUB ${icon("arrowUp")}</a></div>
+      <div class="container footer-bottom"><span>© <span id="year"></span> LANEVANT SYSTEMS. ALL RIGHTS RESERVED.</span><span>CYBERSECURITY / INTELLIGENCE / RESILIENCE</span><span>INDEPENDENT SECURITY ORGANISATION</span></div>
     </footer>
   </div>
 `;
@@ -167,13 +188,24 @@ nav?.querySelectorAll("a").forEach((link) => link.addEventListener("click", () =
 
 document.querySelector("#year").textContent = new Date().getFullYear();
 
-const revealObserver = new IntersectionObserver((entries, observer) => {
+const revealObserver = "IntersectionObserver" in window ? new IntersectionObserver((entries, observer) => {
   entries.forEach((entry) => {
     if (entry.isIntersecting) {
       entry.target.classList.add("is-visible");
       observer.unobserve(entry.target);
     }
   });
-}, { threshold: 0.12 });
+}, { threshold: 0.12 }) : null;
 
-document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
+document.querySelectorAll(".reveal").forEach((element) => { if (revealObserver) revealObserver.observe(element); else element.classList.add("is-visible"); });
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && menuToggle?.getAttribute("aria-expanded") === "true") {
+    nav.classList.remove("nav-open");
+    document.body.classList.remove("menu-open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open navigation");
+    menuToggle.innerHTML = icon("menu");
+    menuToggle.focus();
+  }
+});
