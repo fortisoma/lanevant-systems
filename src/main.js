@@ -270,7 +270,7 @@ capabilityDialog?.addEventListener("click", (event) => { if (event.target === ca
 
 const menuToggle = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".nav");
-const mobileNavigation = window.matchMedia("(max-width: 720px)");
+const mobileNavigation = window.matchMedia("(max-width: 820px)");
 
 const setNavigationOpen = (open, { restoreFocus = false } = {}) => {
   if (!menuToggle || !nav) return;
