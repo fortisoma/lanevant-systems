@@ -60,6 +60,7 @@ test("mobile navigation closes after following a section link", async ({ page })
   await expect(page).toHaveURL(/#capabilities$/);
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
   await expect(nav).toHaveJSProperty("inert", true);
+  await expect(toggle).toBeFocused();
 });
 
 test("navigation remains usable when viewport changes between mobile and desktop", async ({ page }) => {
