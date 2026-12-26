@@ -78,3 +78,16 @@ The FAQ uses native HTML disclosure controls to remain functional without JavaSc
 The sector section now provides short contextual notes to help visitors understand the kinds of dependencies and assurance questions that can differ by environment. These notes are illustrative context, not claims of sector-specific delivery experience or approved service availability.
 
 A Research & Perspectives section establishes three future editorial themes: threat landscape, secure systems, and operational resilience. It is explicitly marked as in development; no reports, intelligence products, research output or publication cadence are claimed until material is actually produced and reviewed.
+
+## Browser assurance
+
+Playwright browser tests exercise the public experience in Chromium, including primary navigation targets, the mobile menu's keyboard and inert behaviour, capability-dialog focus restoration, reduced-motion handling, and horizontal overflow at representative viewport widths.
+
+Run the browser suite locally with:
+
+```bash
+npx playwright install chromium
+npm run test:e2e
+```
+
+The website quality workflow installs Chromium and runs the browser suite alongside the static contract tests and production build. Passing automated browser tests is not a substitute for manual screen-reader testing, cross-browser review, or a final visual/content review.
