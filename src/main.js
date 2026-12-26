@@ -1,4 +1,6 @@
 import "./style.css";
+import { initArchitectureExplorer } from "./modules/architecture-explorer.js";
+import { initReadinessCheck } from "./modules/readiness-check.js";
 
 const icon = (name) => {
   const paths = {
@@ -49,7 +51,7 @@ app.innerHTML = `
         </a>
         <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav">${icon("menu")}</button>
         <nav class="nav" id="primary-nav" aria-label="Primary navigation">
-          <a href="#capabilities">Capabilities</a><a href="#model">Our model</a><a href="#approach">Approach</a><a href="#sectors">Sectors</a><a href="#perspectives">Perspectives</a><a href="#engagement">Engagement</a>
+          <a href="#capabilities">Capabilities</a><a href="#architecture">Architecture</a><a href="#approach">Approach</a><a href="#sectors">Sectors</a><a href="#readiness">Self-check</a><a href="#perspectives">Perspectives</a><a href="#engagement">Engagement</a>
           <a class="nav-cta" href="#contact">Enquiry status ${icon("arrowUp")}</a>
         </nav>
       </div>
@@ -133,14 +135,14 @@ app.innerHTML = `
 
       <section class="capabilities section-dark" id="capabilities">
         <div class="container">
-          <div class="section-heading"><div><div class="section-kicker"><span>03</span><span>WHAT WE FOCUS ON</span></div><h2>Capability, connected.</h2></div><p>Security challenges rarely exist in isolation. Our areas of focus connect intelligence, technical understanding and practical engineering.</p></div>
+          <div class="section-heading"><div><div class="section-kicker"><span>04</span><span>WHAT WE FOCUS ON</span></div><h2>Capability, connected.</h2></div><p>Security challenges rarely exist in isolation. Our areas of focus connect intelligence, technical understanding and practical engineering.</p></div>
           <div class="capability-grid">${capabilities.map(c=>`<button class="capability-card reveal" type="button" data-capability="${c.n}" aria-haspopup="dialog" aria-controls="capability-dialog"><span class="card-top"><span class="card-number">${c.n}</span><span class="card-icon">${icon(c.icon)}</span></span><span class="capability-title">${c.title}</span><span class="capability-summary">${c.text}</span><span class="card-arrow">${icon("arrowUp")}</span></button>`).join("")}</div>
         </div>
       </section>
 
       <section class="approach section-mid" id="approach">
         <div class="container approach-grid">
-          <div class="approach-heading"><div class="section-kicker"><span>04</span><span>HOW WE WORK</span></div><h2>From signal<br>to <em>confidence.</em></h2><p>Good security work follows a clear line of reasoning. We favour deliberate assessment, transparent decisions and improvements that can be verified.</p><a class="text-link light-link" href="#principles">Our operating principles <span>↘</span></a></div>
+          <div class="approach-heading"><div class="section-kicker"><span>05</span><span>HOW WE WORK</span></div><h2>From signal<br>to <em>confidence.</em></h2><p>Good security work follows a clear line of reasoning. We favour deliberate assessment, transparent decisions and improvements that can be verified.</p><a class="text-link light-link" href="#principles">Our operating principles <span>↘</span></a></div>
           <div class="approach-steps">
             <div class="approach-line"></div>
             <article class="step reveal"><span class="step-no">01</span><div><h3>Understand the environment</h3><p>Establish context, critical assets, dependencies, objectives and the constraints that shape the problem.</p></div><span class="step-icon">${icon("compass")}</span></article>
@@ -153,7 +155,7 @@ app.innerHTML = `
 
       <section class="sectors section-light" id="sectors">
         <div class="container">
-          <div class="section-heading sector-heading"><div><div class="section-kicker dark-kicker"><span>05</span><span>WHERE WE LOOK</span></div><h2>Built around what<br><em>must endure.</em></h2></div><p>Our intended focus spans organisations whose people, information and infrastructure depend on trustworthy digital systems.</p></div>
+          <div class="section-heading sector-heading"><div><div class="section-kicker dark-kicker"><span>06</span><span>WHERE WE LOOK</span></div><h2>Built around what<br><em>must endure.</em></h2></div><p>Our intended focus spans organisations whose people, information and infrastructure depend on trustworthy digital systems.</p></div>
           <div class="sector-list">
             <div class="sector-row"><span>01</span><strong>Critical infrastructure</strong><span>Resilience across essential systems and dependencies</span><details class="sector-detail"><summary>Explore context</summary><p>Interconnected operational technology, supplier dependencies, service continuity and recovery assumptions can shape the security picture. The relevant scope varies by organisation and environment.</p></details></div>
             <div class="sector-row"><span>02</span><strong>Public sector & institutions</strong><span>Security, assurance and accountable operations</span><details class="sector-detail"><summary>Explore context</summary><p>Complex estates, sensitive information, public accountability, legacy systems and third-party services can create competing assurance and resilience requirements.</p></details></div>
@@ -181,7 +183,7 @@ app.innerHTML = `
       <section class="perspectives section-dark" id="perspectives">
         <div class="container">
           <div class="section-heading perspectives-heading">
-            <div><div class="section-kicker"><span>06</span><span>RESEARCH & PERSPECTIVES</span></div><h2>Understand the<br><em>changing terrain.</em></h2></div>
+            <div><div class="section-kicker"><span>08</span><span>RESEARCH & PERSPECTIVES</span></div><h2>Understand the<br><em>changing terrain.</em></h2></div>
             <p>Security decisions improve when technical developments are examined in context. This is the editorial framework for future LANEVANT research and analysis.</p>
           </div>
           <div class="perspective-grid">
@@ -195,7 +197,7 @@ app.innerHTML = `
 
       <section class="principles section-dark" id="principles">
         <div class="container principles-grid">
-          <div class="principles-intro"><div class="section-kicker"><span>07</span><span>WHAT GUIDES US</span></div><h2>Principles<br>over <em>promises.</em></h2><p>Trust is earned through the quality of the work, the honesty of the assessment and the discipline to show what has — and has not — been established.</p></div>
+          <div class="principles-intro"><div class="section-kicker"><span>09</span><span>WHAT GUIDES US</span></div><h2>Principles<br>over <em>promises.</em></h2><p>Trust is earned through the quality of the work, the honesty of the assessment and the discipline to show what has — and has not — been established.</p></div>
           <div class="principle-list">${principles.map(p=>`<article class="principle reveal"><span>${p[0]}</span><div><h3>${p[1]}</h3><p>${p[2]}</p></div><b>+</b></article>`).join("")}</div>
         </div>
       </section>
@@ -203,7 +205,7 @@ app.innerHTML = `
       <section class="engagement section-mid" id="engagement">
         <div class="container">
           <div class="section-heading engagement-heading">
-            <div><div class="section-kicker"><span>08</span><span>HOW AN ENGAGEMENT TAKES SHAPE</span></div><h2>Start with the<br><em>right questions.</em></h2></div>
+            <div><div class="section-kicker"><span>10</span><span>HOW AN ENGAGEMENT TAKES SHAPE</span></div><h2>Start with the<br><em>right questions.</em></h2></div>
             <p>Security work is most useful when the problem is understood before a solution is prescribed. A disciplined engagement begins with context and makes its assumptions visible.</p>
           </div>
           <div class="engagement-grid">
@@ -217,7 +219,7 @@ app.innerHTML = `
 
       <section class="questions section-light" id="questions">
         <div class="container questions-grid">
-          <div><div class="section-kicker dark-kicker"><span>09</span><span>QUESTIONS & CLARITY</span></div><h2>Clear answers.<br><em>No assumptions.</em></h2><p class="questions-intro">A few important points about LANEVANT's current position and the way security work should be approached.</p></div>
+          <div><div class="section-kicker dark-kicker"><span>11</span><span>QUESTIONS & CLARITY</span></div><h2>Clear answers.<br><em>No assumptions.</em></h2><p class="questions-intro">A few important points about LANEVANT's current position and the way security work should be approached.</p></div>
           <div class="question-list">
             <details class="question-item"><summary>Is LANEVANT currently accepting formal engagements?</summary><p>Formal enquiry channels and confirmed service information are still being established. This website does not currently accept or transmit enquiries.</p></details>
             <details class="question-item"><summary>Does LANEVANT provide emergency incident response?</summary><p>No emergency response availability or service-level commitment is being represented here. Organisations facing an active incident should use their established incident-response arrangements and appropriate emergency support channels.</p></details>
@@ -231,7 +233,7 @@ app.innerHTML = `
 
       <section class="contact section-light" id="contact">
         <div class="container contact-inner">
-          <div class="section-kicker dark-kicker"><span>10</span><span>THE NEXT STEP</span></div>
+          <div class="section-kicker dark-kicker"><span>12</span><span>THE NEXT STEP</span></div>
           <div class="contact-content"><h2>Make the next<br>decision a <em>stronger one.</em></h2><p>LANEVANT is establishing its public presence. Our formal enquiry channels and service information will be published as they are confirmed. This website does not currently accept or transmit enquiries.</p><span class="button button-dark contact-status" role="status">Formal enquiries opening soon</span></div>
           <div class="contact-mark"><div class="brand-mark large-mark"><span></span><span></span><span></span></div><span>LV / SYSTEMS</span></div>
         </div>
@@ -248,30 +250,9 @@ app.innerHTML = `
 `;
 
 
-const systemDetails = {
-  intelligence: { index:"01 / INTELLIGENCE", title:"Understand the environment.", description:"Build a decision-relevant picture from evidence, signals, assets, dependencies and the context in which systems operate.", points:["Identify what matters and why.","Distinguish meaningful signals from noise.","Make assumptions and uncertainty visible."], footer:"THE INPUT TO INFORMED SECURITY DECISIONS" },
-  engineering: { index:"02 / ENGINEERING", title:"Design protection into the system.", description:"Translate context and requirements into proportionate architectures, safeguards and controls that can be tested and maintained.", points:["Define boundaries, dependencies and trust assumptions.","Integrate safeguards into design and operation.","Verify that controls behave as intended."], footer:"TURNING UNDERSTANDING INTO PRACTICAL CONTROL" },
-  resilience: { index:"03 / RESILIENCE", title:"Prepare systems to endure.", description:"Understand how important services withstand disruption, recover from failure and improve through testing and evidence.", points:["Map critical dependencies and recovery priorities.","Exercise continuity and recovery assumptions.","Capture lessons and improve readiness."], footer:"SUSTAINING IMPORTANT SERVICES THROUGH CHANGE" }
-};
-const explorerDetail = document.querySelector(".explorer-detail");
-document.querySelectorAll("[data-system-node]").forEach((button) => button.addEventListener("click", () => {
-  const detail = systemDetails[button.dataset.systemNode];
-  if (!detail || !explorerDetail) return;
-  document.querySelectorAll("[data-system-node]").forEach((node) => { const active = node === button; node.classList.toggle("is-active", active); node.setAttribute("aria-pressed", String(active)); });
-  explorerDetail.innerHTML = `<span class="detail-index">${detail.index}</span><h3>${detail.title}</h3><p>${detail.description}</p><ul>${detail.points.map((point) => `<li>${point}</li>`).join("")}</ul><div class="detail-linkline">${detail.footer}</div>`;
-}));
-const readinessForm = document.querySelector("#readiness-form");
-const readinessResult = document.querySelector("#readiness-result");
-readinessForm?.addEventListener("submit", (event) => {
-  event.preventDefault();
-  if (!readinessForm.reportValidity() || !readinessResult) return;
-  const score = [...new FormData(readinessForm).values()].map(Number).reduce((sum, value) => sum + value, 0);
-  const outcome = score <= 3 ? ["A useful starting point","Several foundational questions may benefit from clarification. Start by identifying critical services, owners and the evidence needed to understand their current state."] : score <= 6 ? ["Some foundations are visible","Your responses suggest that some practices are established while others may need more consistent ownership, evidence or testing."] : ["Established practices to keep testing","Your responses indicate that several practices are described as routine. Continue validating them through evidence, exercises and reviews; documented practice is not proof that controls are effective."];
-  readinessResult.hidden = false;
-  readinessResult.innerHTML = `<span class="result-label">REFLECTION / NOT A SECURITY RATING</span><h3>${outcome[0]}</h3><p>${outcome[1]}</p><button class="result-reset" type="reset" form="readiness-form">Review answers again</button>`;
-  readinessResult.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",block:"nearest"});
-});
-readinessForm?.addEventListener("reset", () => { if (readinessResult) readinessResult.hidden = true; });
+
+initArchitectureExplorer();
+initReadinessCheck();
 
 const capabilityDialog = document.querySelector("#capability-dialog");
 const capabilityDialogContent = capabilityDialog?.querySelector(".dialog-content");
