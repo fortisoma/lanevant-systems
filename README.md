@@ -34,7 +34,7 @@ npm run preview
 
 ## Status
 
-The website is an initial public-facing foundation. Service descriptions communicate areas of focus and intended capability; they should not be read as claims of certification, accreditation, deployment or guaranteed outcomes.
+The website is an initial public-facing foundation. Its positioning includes AI systems security (protecting models, applications, agents, data and integrations) and AI-assisted cybersecurity (supporting defensive analysis with human accountability). Service descriptions communicate areas of focus and intended capability; they should not be read as claims of certification, accreditation, deployment or guaranteed outcomes.
 
 ## Brand
 
