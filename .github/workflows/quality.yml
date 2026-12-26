@@ -20,8 +20,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
       - name: Install dependencies
         run: npm install
+      - name: Audit dependency tree
+        run: npm audit --audit-level=high
       - name: Run website contract tests
         run: npm test
       - name: Install Chromium for browser tests
