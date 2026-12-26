@@ -111,6 +111,26 @@ app.innerHTML = `
         </div>
       </section>
 
+      <section class="architecture-explorer section-mid" id="architecture">
+        <div class="container">
+          <div class="section-heading">
+            <div><div class="section-kicker"><span>03</span><span>EXPLORE THE SYSTEM</span></div><h2>Security is a<br><em>connected system.</em></h2></div>
+            <p>Select a discipline to explore how intelligence, engineering and resilience inform one another. This is an explanatory model, not a representation of a deployed LANEVANT environment.</p>
+          </div>
+          <div class="explorer-layout">
+            <div class="explorer-diagram" aria-label="Interactive conceptual security architecture diagram">
+              <svg class="explorer-connectors" viewBox="0 0 600 420" role="img" aria-labelledby="explorer-svg-title explorer-svg-desc"><title id="explorer-svg-title">Connected security disciplines</title><desc id="explorer-svg-desc">Three connected disciplines surround a shared security context: intelligence, engineering and resilience.</desc><path d="M300 92 L145 300 L455 300 Z"/><path d="M300 92 L300 210 L145 300 M300 210 L455 300" class="connector-inner"/><circle cx="300" cy="210" r="74" class="connector-orbit"/></svg>
+              <button class="explorer-node explorer-node-intelligence is-active" type="button" data-system-node="intelligence" aria-pressed="true"><span>01 / UNDERSTAND</span><strong>Intelligence</strong><small>Signals · Threats · Context</small></button>
+              <button class="explorer-node explorer-node-engineering" type="button" data-system-node="engineering" aria-pressed="false"><span>02 / STRENGTHEN</span><strong>Engineering</strong><small>Architecture · Controls · Assurance</small></button>
+              <button class="explorer-node explorer-node-resilience" type="button" data-system-node="resilience" aria-pressed="false"><span>03 / ENDURE</span><strong>Resilience</strong><small>Continuity · Response · Recovery</small></button>
+              <div class="explorer-core"><span>LV</span><small>SHARED<br>CONTEXT</small></div>
+              <span class="explorer-legend">CONCEPTUAL SYSTEM MODEL / 001</span>
+            </div>
+            <div class="explorer-detail" aria-live="polite" aria-atomic="true"><span class="detail-index">01 / INTELLIGENCE</span><h3>Understand the environment.</h3><p>Build a decision-relevant picture from evidence, signals, assets, dependencies and the context in which systems operate.</p><ul><li>Identify what matters and why.</li><li>Distinguish meaningful signals from noise.</li><li>Make assumptions and uncertainty visible.</li></ul><div class="detail-linkline">THE INPUT TO INFORMED SECURITY DECISIONS</div></div>
+          </div>
+        </div>
+      </section>
+
       <section class="capabilities section-dark" id="capabilities">
         <div class="container">
           <div class="section-heading"><div><div class="section-kicker"><span>03</span><span>WHAT WE FOCUS ON</span></div><h2>Capability, connected.</h2></div><p>Security challenges rarely exist in isolation. Our areas of focus connect intelligence, technical understanding and practical engineering.</p></div>
@@ -140,6 +160,21 @@ app.innerHTML = `
             <div class="sector-row"><span>03</span><strong>Defence & security ecosystems</strong><span>Trusted technology, intelligence and assurance</span><details class="sector-detail"><summary>Explore context</summary><p>Supply-chain trust, information handling, system assurance, access boundaries and the sensitivity of operating environments require careful definition and governance.</p></details></div>
             <div class="sector-row"><span>04</span><strong>Enterprise & technology</strong><span>Digital risk, secure engineering and continuity</span><details class="sector-detail"><summary>Explore context</summary><p>Cloud and platform dependencies, identity, product security, data flows and business continuity are often tightly connected across modern digital organisations.</p></details></div>
           </div>
+        </div>
+      </section>
+
+      <section class="readiness-tool section-light" id="readiness">
+        <div class="container readiness-layout">
+          <div class="readiness-intro"><div class="section-kicker dark-kicker"><span>07</span><span>RESILIENCE SELF-CHECK</span></div><h2>Four questions.<br><em>A clearer starting point.</em></h2><p>Use this short reflection to identify where your organisation may need a closer look. It is an educational prompt, not a security assessment, audit, certification or measure of actual security.</p><div class="readiness-note"><span class="note-mark">i</span><span>Your answers stay in this browser session. Nothing is submitted, stored or transmitted.</span></div></div>
+          <form class="readiness-form" id="readiness-form">
+            <fieldset class="readiness-question"><legend><span>01</span>Can you identify the systems and services most critical to your organisation?</legend><label><input type="radio" name="visibility" value="0" required><span>No clear or current picture</span></label><label><input type="radio" name="visibility" value="1"><span>Partially documented</span></label><label><input type="radio" name="visibility" value="2"><span>Documented and regularly reviewed</span></label></fieldset>
+            <fieldset class="readiness-question"><legend><span>02</span>How are access rights and privileged accounts reviewed?</legend><label><input type="radio" name="access" value="0" required><span>Ad hoc or unclear</span></label><label><input type="radio" name="access" value="1"><span>Reviewed periodically</span></label><label><input type="radio" name="access" value="2"><span>Owned, evidenced and routinely reviewed</span></label></fieldset>
+            <fieldset class="readiness-question"><legend><span>03</span>Have recovery arrangements for important services been tested?</legend><label><input type="radio" name="recovery" value="0" required><span>Not tested or uncertain</span></label><label><input type="radio" name="recovery" value="1"><span>Some elements tested</span></label><label><input type="radio" name="recovery" value="2"><span>Tested, recorded and improved</span></label></fieldset>
+            <fieldset class="readiness-question"><legend><span>04</span>Can you show evidence that important security controls are working?</legend><label><input type="radio" name="assurance" value="0" required><span>Evidence is limited</span></label><label><input type="radio" name="assurance" value="1"><span>Evidence exists for some controls</span></label><label><input type="radio" name="assurance" value="2"><span>Evidence is routinely reviewed</span></label></fieldset>
+            <button class="button button-primary readiness-submit" type="submit">Review my responses →</button>
+            <div class="readiness-result" id="readiness-result" role="status" aria-live="polite" hidden></div>
+            <p class="readiness-disclaimer">This reflection does not evaluate your systems or establish a risk rating. Do not enter sensitive, confidential or operational security information.</p>
+          </form>
         </div>
       </section>
 
@@ -211,6 +246,32 @@ app.innerHTML = `
     </footer>
   </div>
 `;
+
+
+const systemDetails = {
+  intelligence: { index:"01 / INTELLIGENCE", title:"Understand the environment.", description:"Build a decision-relevant picture from evidence, signals, assets, dependencies and the context in which systems operate.", points:["Identify what matters and why.","Distinguish meaningful signals from noise.","Make assumptions and uncertainty visible."], footer:"THE INPUT TO INFORMED SECURITY DECISIONS" },
+  engineering: { index:"02 / ENGINEERING", title:"Design protection into the system.", description:"Translate context and requirements into proportionate architectures, safeguards and controls that can be tested and maintained.", points:["Define boundaries, dependencies and trust assumptions.","Integrate safeguards into design and operation.","Verify that controls behave as intended."], footer:"TURNING UNDERSTANDING INTO PRACTICAL CONTROL" },
+  resilience: { index:"03 / RESILIENCE", title:"Prepare systems to endure.", description:"Understand how important services withstand disruption, recover from failure and improve through testing and evidence.", points:["Map critical dependencies and recovery priorities.","Exercise continuity and recovery assumptions.","Capture lessons and improve readiness."], footer:"SUSTAINING IMPORTANT SERVICES THROUGH CHANGE" }
+};
+const explorerDetail = document.querySelector(".explorer-detail");
+document.querySelectorAll("[data-system-node]").forEach((button) => button.addEventListener("click", () => {
+  const detail = systemDetails[button.dataset.systemNode];
+  if (!detail || !explorerDetail) return;
+  document.querySelectorAll("[data-system-node]").forEach((node) => { const active = node === button; node.classList.toggle("is-active", active); node.setAttribute("aria-pressed", String(active)); });
+  explorerDetail.innerHTML = `<span class="detail-index">${detail.index}</span><h3>${detail.title}</h3><p>${detail.description}</p><ul>${detail.points.map((point) => `<li>${point}</li>`).join("")}</ul><div class="detail-linkline">${detail.footer}</div>`;
+}));
+const readinessForm = document.querySelector("#readiness-form");
+const readinessResult = document.querySelector("#readiness-result");
+readinessForm?.addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (!readinessForm.reportValidity() || !readinessResult) return;
+  const score = [...new FormData(readinessForm).values()].map(Number).reduce((sum, value) => sum + value, 0);
+  const outcome = score <= 3 ? ["A useful starting point","Several foundational questions may benefit from clarification. Start by identifying critical services, owners and the evidence needed to understand their current state."] : score <= 6 ? ["Some foundations are visible","Your responses suggest that some practices are established while others may need more consistent ownership, evidence or testing."] : ["Established practices to keep testing","Your responses indicate that several practices are described as routine. Continue validating them through evidence, exercises and reviews; documented practice is not proof that controls are effective."];
+  readinessResult.hidden = false;
+  readinessResult.innerHTML = `<span class="result-label">REFLECTION / NOT A SECURITY RATING</span><h3>${outcome[0]}</h3><p>${outcome[1]}</p><button class="result-reset" type="reset" form="readiness-form">Review answers again</button>`;
+  readinessResult.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",block:"nearest"});
+});
+readinessForm?.addEventListener("reset", () => { if (readinessResult) readinessResult.hidden = true; });
 
 const capabilityDialog = document.querySelector("#capability-dialog");
 const capabilityDialogContent = capabilityDialog?.querySelector(".dialog-content");
