@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-GB" data-landing-page="ai-systems-security">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09131a">
+  <meta name="description" content="Understand the security boundaries around AI models, agents, data, APIs and connected tools across the AI system lifecycle.">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="LANEVANT SYSTEMS">
+  <meta property="og:title" content="Secure AI systems by design | LANEVANT SYSTEMS">
+  <meta property="og:description" content="Treat AI security as a whole-system engineering problem: identity, data, tools, boundaries, evaluation and oversight.">
+  <link rel="canonical" href="https://fortisoma.github.io/lanevant-systems/ai-systems-security/">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../src/landing-pages.css">
+  <title>Secure AI systems by design | LANEVANT SYSTEMS</title>
+</head>
+<body class="landing ai">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="lp-header"><a class="lp-brand" href="../" aria-label="LANEVANT SYSTEMS home"><span class="brand-mark">LV</span><span>LANEVANT<small>SYSTEMS</small></span></a><span class="header-context">AI SYSTEMS SECURITY / 02</span><a class="header-link" href="../">Explore LANEVANT <span>↗</span></a></header>
+<main id="main">
+  <section class="ai-hero">
+    <div class="ai-hero-copy"><p class="eyebrow">FOR AI PRODUCT, PLATFORM &amp; SECURITY TEAMS / 02</p><h1>Your AI is a system.<br><em>Secure the whole thing.</em></h1><p class="hero-lede">Models are only one part of the attack surface. Identity, prompts, retrieval, data pipelines, APIs, tools and autonomous actions create connected trust boundaries that need to be understood together.</p><a class="primary-cta" href="#system-map">Explore the AI system map <span>↓</span></a><p class="cta-note">An educational architecture guide. No system details are collected.</p></div>
+    <div class="ai-hero-art" role="img" aria-label="Conceptual AI system trust-boundary architecture"><div class="ai-art-header"><span>AI SYSTEM / TRUST BOUNDARIES</span><span>MODEL 02.1</span></div><div class="ai-flow"><div class="flow-node external">USER / REQUEST</div><div class="flow-arrow">↓</div><div class="flow-node gateway">IDENTITY &amp; POLICY</div><div class="flow-arrow">↓</div><div class="flow-split"><div class="flow-node">MODEL<br>INFERENCE</div><div class="flow-node">RETRIEVAL<br>&amp; DATA</div></div><div class="flow-arrow">↓</div><div class="flow-node agent">AGENT / TOOL EXECUTION</div><div class="flow-arrow">↓</div><div class="flow-node result">OUTPUT / ACTION</div></div><div class="ai-art-footer"><span>OBSERVE</span><span>CONSTRAIN</span><span>VERIFY</span></div></div>
+    <div class="ai-hero-foot"><span>AI SYSTEMS SECURITY ≠ AI ASSISTED CYBER DEFENCE</span><span>CONCEPTUAL / NOT A DEPLOYED ARCHITECTURE</span></div>
+  </section>
+  <section class="ai-thesis"><span class="section-kicker">THE SECURITY QUESTION / 01</span><p>What can the system <em>see</em>, what can it <em>change</em>, who authorised it, and how would you know when it behaves outside its intended boundary?</p></section>
+  <section class="ai-surface" id="system-map">
+    <div class="section-kicker">THE SYSTEM SURFACE / 02</div><h2>Six connected areas.<br><em>One security lifecycle.</em></h2>
+    <div class="surface-grid">
+      <article><span>01 / IDENTITY</span><h3>Agents &amp; permissions</h3><p>Service identities, delegated authority, least privilege, credential handling and separation of duties.</p></article>
+      <article><span>02 / INPUT</span><h3>Prompts &amp; interfaces</h3><p>Prompt injection, untrusted context, input validation, instruction hierarchy and abuse-resistant interfaces.</p></article>
+      <article><span>03 / INFORMATION</span><h3>Data &amp; retrieval</h3><p>Data provenance, access-aware retrieval, tenant boundaries, sensitive information and leakage paths.</p></article>
+      <article><span>04 / EXECUTION</span><h3>Tools &amp; integrations</h3><p>Tool permissions, API security, execution isolation, approval boundaries and constrained side effects.</p></article>
+      <article><span>05 / ASSURANCE</span><h3>Evaluation &amp; monitoring</h3><p>Adversarial testing, behavioural evaluation, logging, traceability, drift and incident signals.</p></article>
+      <article><span>06 / LIFECYCLE</span><h3>Change &amp; governance</h3><p>Model and dependency changes, release controls, human oversight, rollback and accountability.</p></article>
+    </div>
+  </section>
+  <section class="ai-contrast"><div><span class="section-kicker">TWO DISTINCT SECURITY PROBLEMS / 03</span><h2>Protect AI systems.<br><em>Use AI responsibly in defence.</em></h2></div><div class="contrast-columns"><article><span>A / AI SYSTEMS SECURITY</span><h3>Secure the technology being deployed.</h3><p>Examine models, agents, data, retrieval, integrations, execution permissions and lifecycle controls.</p></article><article><span>B / AI-ASSISTED CYBER DEFENCE</span><h3>Govern the use of AI by defenders.</h3><p>Consider AI-supported analysis and workflows with human review, traceability and accountable authority over consequential actions.</p></article></div></section>
+  <section class="ai-check" id="ai-check">
+    <div><span class="section-kicker">BOUNDARY REVIEW / 04</span><h2>Map your AI<br><em>trust boundaries.</em></h2><p>Use this prompt list to identify design questions for your next architecture or security review. Do not enter secrets, prompts, credentials, customer data or operational details.</p></div>
+    <div class="checklist" data-checklist>
+      <label><input type="checkbox"><span><b>01</b> Does every agent and integration have a distinct, least-privilege identity?</span></label>
+      <label><input type="checkbox"><span><b>02</b> Can untrusted input influence instructions, retrieval or tool selection?</span></label>
+      <label><input type="checkbox"><span><b>03</b> Are data access and retrieval constrained by user and tenant permissions?</span></label>
+      <label><input type="checkbox"><span><b>04</b> Are tool actions bounded, logged and subject to approval where impact requires it?</span></label>
+      <label><input type="checkbox"><span><b>05</b> Are behaviour, dependencies and model changes evaluated throughout the lifecycle?</span></label>
+      <div class="check-result" aria-live="polite">Select the controls you can confidently evidence. This is not a security test or score.</div><button class="reset-button" type="button" data-reset>Reset selections</button>
+    </div>
+  </section>
+  <section class="boundary-section"><span class="section-kicker">STATUS / TRANSPARENCY</span><h2>Secure by evidence.<br>Governed by design.</h2><p>LANEVANT is developing an AI-aware cybersecurity practice. This page describes areas of intended focus, not a live AI security service, completed customer deployment, certification or guarantee.</p><a class="text-link" href="../">Explore the LANEVANT architecture <span>↗</span></a></section>
+</main>
+<footer class="lp-footer"><a class="lp-brand" href="../"><span class="brand-mark">LV</span><span>LANEVANT<small>SYSTEMS</small></span></a><span>INDEPENDENT CYBERSECURITY / AI SECURITY</span><span>© LANEVANT SYSTEMS</span></footer>
+<script type="module" src="../src/landing-pages.js"></script>
+</body></html>
