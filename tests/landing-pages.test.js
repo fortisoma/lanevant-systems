@@ -28,6 +28,8 @@ test("each landing page has independent metadata, canonical route and LANEVANT i
   for (const [page, html] of documents) {
     assert.match(html, /<html lang="en-GB"/);
     assert.match(html, /LANEVANT SYSTEMS/);
+    assert.match(html, /class="wordmark-symbol" aria-hidden="true"/);
+    assert.match(html, /family=DM\+Mono/);
     assert.match(html, /name="description"/);
     assert.match(html, /property="og:title"/);
     assert.match(html, /property="og:url"/);
@@ -54,6 +56,13 @@ test("public claims remain bounded and do not imply current service availability
     assert.match(html, /not a live|not a completed assessment|not a live AI security service|not a live incident-response/i);
     assert.match(html, /certification|certifications/);
   }
+});
+
+test("landing page mastheads share the corporate LANEVANT identity", () => {
+  assert.match(stylesheet, /\.lp-header\{height:82px/);
+  assert.match(stylesheet, /\.wordmark-symbol i:nth-child\(2\)/);
+  assert.match(stylesheet, /--lp-mono:"DM Mono",monospace/);
+  assert.match(stylesheet, /rgba\(8,13,21,.96\)/);
 });
 
 test("landing page styles provide responsive and reduced-motion treatments", () => {
