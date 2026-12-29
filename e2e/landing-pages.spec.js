@@ -84,3 +84,14 @@ test("landing page layouts avoid horizontal overflow at common viewport widths",
     }
   }
 });
+
+test("specialist pages provide a clear route back to the central engagement pathways", async ({ page }) => {
+  for (const landing of landingPages) {
+    await page.goto(landing.route);
+    const pathwayLink = page.getByRole("link", { name: "Review intended engagement pathways" });
+    await expect(pathwayLink).toHaveAttribute("href", "../#engagement");
+    await pathwayLink.click();
+    await expect(page).toHaveURL(/\/#engagement$/);
+    await expect(page.getByRole("heading", { name: /Start with the question/i })).toBeVisible();
+  }
+});
