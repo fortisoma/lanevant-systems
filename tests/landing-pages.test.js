@@ -12,6 +12,7 @@ const corporatePage = await readFile(new URL("../src/main.js", import.meta.url),
 const script = await readFile(new URL("../src/landing-pages.js", import.meta.url), "utf8");
 const sitemap = await readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8");
 const robots = await readFile(new URL("../public/robots.txt", import.meta.url), "utf8");
+const enquiryGate = await readFile(new URL("../docs/enquiry-intake-readiness.md", import.meta.url), "utf8");
 
 test("three landing pages have distinct audience, problem and primary action", () => {
   const content = Object.fromEntries(documents);
@@ -119,4 +120,18 @@ test("sitemap and robots declarations cover the corporate page and all specialis
   assert.deepEqual(sitemapUrls, expected);
   assert.match(sitemap, /<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/);
   assert.match(robots, new RegExp(`^Sitemap: ${base.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}sitemap\\.xml$`, "m"));
+});
+
+
+test("enquiry intake remains gated behind explicit approval and security controls", () => {
+  assert.match(enquiryGate, /Status:\*\* Proposed engineering gate; not an approval to collect personal data/);
+  assert.match(enquiryGate, /Do not add a live name\/email form/);
+  assert.match(enquiryGate, /Accountable owner/);
+  assert.match(enquiryGate, /Destination/);
+  assert.match(enquiryGate, /Privacy notice/);
+  assert.match(enquiryGate, /Retention/);
+  assert.match(enquiryGate, /Server-side validation/);
+  assert.match(enquiryGate, /rate limiting/);
+  assert.match(enquiryGate, /No secrets or provider credentials in browser code/);
+  assert.match(enquiryGate, /The form remains \*\*disabled\*\*/);
 });
