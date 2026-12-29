@@ -67,7 +67,7 @@ test("corporate engagement pathways open their matching landing pages", async ({
   for (const [label, route] of routes) {
     await page.goto("/");
     await page.getByRole("link", { name: new RegExp(label) }).click();
-    await expect(page).toHaveURL(new RegExp(`${route.replaceAll("/", "\\\\/")}$`));
+    await expect(page).toHaveURL(new URL(route, page.url()).toString());
   }
 });
 
