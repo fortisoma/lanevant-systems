@@ -1,0 +1,62 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+const pages = ["security-posture", "ai-systems-security", "cyber-resilience"];
+const documents = await Promise.all(pages.map(async (page) => [
+  page,
+  await readFile(new URL(`../${page}/index.html`, import.meta.url), "utf8"),
+]));
+const stylesheet = await readFile(new URL("../src/landing-pages.css", import.meta.url), "utf8");
+const script = await readFile(new URL("../src/landing-pages.js", import.meta.url), "utf8");
+
+test("three landing pages have distinct audience, problem and primary action", () => {
+  const content = Object.fromEntries(documents);
+  assert.match(content["security-posture"], /FOR LEADERS RESPONSIBLE FOR DIGITAL RISK/);
+  assert.match(content["security-posture"], /Frame your security review/);
+  assert.match(content["ai-systems-security"], /FOR AI PRODUCT, PLATFORM &amp; SECURITY TEAMS/);
+  assert.match(content["ai-systems-security"], /Explore the AI system map/);
+  assert.match(content["cyber-resilience"], /FOR TECHNOLOGY, OPERATIONS &amp; RISK LEADERS/);
+  assert.match(content["cyber-resilience"], /Challenge your assumptions/);
+  assert.notEqual(content["security-posture"].match(/<h1>(.*?)<\/h1>/)?.[1], content["ai-systems-security"].match(/<h1>(.*?)<\/h1>/)?.[1]);
+  assert.notEqual(content["ai-systems-security"].match(/<h1>(.*?)<\/h1>/)?.[1], content["cyber-resilience"].match(/<h1>(.*?)<\/h1>/)?.[1]);
+});
+
+test("each landing page has independent metadata, canonical route and LANEVANT identity", () => {
+  for (const [page, html] of documents) {
+    assert.match(html, /<html lang="en-GB"/);
+    assert.match(html, /LANEVANT SYSTEMS/);
+    assert.match(html, /name="description"/);
+    assert.match(html, /property="og:title"/);
+    assert.match(html, new RegExp(`canonical" href="https://fortisoma\\.github\\.io/lanevant-systems/${page}/`));
+    assert.match(html, /href="\.\.\//);
+  }
+});
+
+test("educational checklists are client-side and never collect or transmit responses", () => {
+  for (const [, html] of documents) {
+    assert.match(html, /data-checklist/);
+    assert.match(html, /aria-live="polite"/);
+    assert.doesNotMatch(html, /<form\b|action=|method=|type="email"|name="email"/i);
+    assert.match(html, /never transmitted|not submitted or stored|not transmitted/i);
+  }
+  assert.match(script, /addEventListener\("change"/);
+  assert.match(script, /data-reset/);
+  assert.doesNotMatch(script, /fetch\(|localStorage|sessionStorage|XMLHttpRequest|sendBeacon/);
+});
+
+test("public claims remain bounded and do not imply current service availability", () => {
+  for (const [, html] of documents) {
+    assert.match(html, /not a live|not a completed assessment|not a live AI security service|not a live incident-response/i);
+    assert.match(html, /certification|certifications/);
+  }
+});
+
+test("landing page styles provide responsive and reduced-motion treatments", () => {
+  assert.match(stylesheet, /@media\(max-width:700px\)/);
+  assert.match(stylesheet, /@media\(prefers-reduced-motion:reduce\)/);
+  assert.match(stylesheet, /:focus-visible/);
+  assert.match(stylesheet, /\.posture-visual/);
+  assert.match(stylesheet, /\.ai-hero-art/);
+  assert.match(stylesheet, /\.resilience-visual/);
+});
