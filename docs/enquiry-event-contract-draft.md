@@ -93,6 +93,19 @@ Queueing, retention, retry duration, dead-letter handling, alert thresholds and 
 - Secret rotation, access review, incident response and tested disablement.
 - Synthetic data for automated tests; production recipient confirmation only after explicit release approval.
 
+## Repository and interface discovery (2026-12-29)
+
+A read-only repository discovery pass was completed before considering implementation:
+
+- The connected GitHub account's accessible repository listing did not contain separate repositories named MERIDIAN or ACQUIRA.
+- Repository-name searches scoped to the FORTISOMA owner returned no repositories named MERIDIAN or ACQUIRA.
+- Searches for those terms in the accessible PREMA LATTICE main-branch code index returned no matching files or excerpts.
+- No authoritative MERIDIAN or ACQUIRA API specification, event schema, authentication contract, sandbox endpoint, or accountable service owner was therefore available to verify in this pass.
+
+This is a bounded finding about the repositories and code index visible to the current GitHub connection. It does **not** prove that the systems do not exist elsewhere, in another workspace, or outside GitHub.
+
+**Implementation gate:** do not create a speculative adapter, endpoint, payload mapping, webhook, CRM write, or integration test against an invented interface. Resume integration engineering only after the authoritative repositories or specifications, system owners, and a non-production test environment are identified and accessible.
+
 ## Contract decisions still required
 
 1. Named data controller and accountable LANEVANT enquiry owner.
