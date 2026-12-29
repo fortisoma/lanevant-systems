@@ -75,6 +75,12 @@ test("landing page styles provide responsive and reduced-motion treatments", () 
   assert.match(stylesheet, /\.posture-visual/);
   assert.match(stylesheet, /\.ai-hero-art/);
   assert.match(stylesheet, /\.resilience-visual/);
+  assert.match(stylesheet, /\.posture-visual::before/);
+  assert.match(stylesheet, /\.ai-hero-art::before/);
+  assert.match(stylesheet, /\.resilience-visual::before/);
+  assert.match(stylesheet, /@keyframes posture-breathe/);
+  assert.match(stylesheet, /@keyframes resilience-orbit/);
+  assert.match(stylesheet, /prefers-reduced-motion:reduce/);
 });
 
 test("corporate engagement pathways link to their focused landing pages", () => {
