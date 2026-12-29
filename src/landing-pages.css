@@ -194,3 +194,58 @@ body.landing{margin:0;background:var(--lp-ink);color:#eef2f8;font-family:var(--l
   .posture-visual .orbit-core::after,.res-core::after{animation:none}
   .flow-node{transition:none}
 }
+
+
+/* Specialist hero refinement — restrained technical texture and clearer visual hierarchy. */
+.lp-hero,
+.ai-hero,
+.res-hero{isolation:isolate;overflow:hidden}
+.lp-hero::before,
+.ai-hero::before,
+.res-hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.22;background-image:linear-gradient(rgba(173,194,226,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(173,194,226,.08) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,black,transparent 88%)}
+.lp-hero{position:relative}
+.hero-copy h1,.ai-hero h1,.res-hero h1{max-width:12ch;text-wrap:balance}
+.hero-lede{max-width:58ch}
+.posture-visual,.ai-hero-art,.resilience-visual{box-shadow:0 28px 90px rgba(0,0,0,.2)}
+.posture-visual::after,.ai-hero-art::after,.resilience-visual::after{content:"";position:absolute;inset:12px;border:1px solid rgba(220,232,255,.08);pointer-events:none}
+.posture-visual{background-image:linear-gradient(90deg,rgba(154,175,255,.045) 1px,transparent 1px),linear-gradient(rgba(154,175,255,.045) 1px,transparent 1px),linear-gradient(145deg,rgba(26,43,67,.7),rgba(7,14,24,.5));background-size:32px 32px,32px 32px,auto}
+.orbit-one{animation:posture-orbit 42s linear infinite}
+.orbit-two{animation:posture-orbit 58s linear infinite reverse}
+.orbit-core{position:relative;z-index:2}
+.orbit-core::after{content:"";position:absolute;inset:-10px;border:1px solid rgba(124,224,210,.22);border-radius:50%;animation:core-pulse 4s ease-in-out infinite}
+.label-a,.label-b,.label-c,.label-d{z-index:3}
+.ai-hero-art{position:relative;background-image:linear-gradient(rgba(124,224,210,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(124,224,210,.045) 1px,transparent 1px),rgba(9,25,32,.88);background-size:28px 28px,28px 28px,auto}
+.ai-flow{position:relative}
+.ai-flow::before{content:"";position:absolute;top:8%;bottom:8%;left:50%;width:1px;background:linear-gradient(transparent,rgba(124,224,210,.45),transparent);z-index:0}
+.flow-node{position:relative;z-index:1;box-shadow:0 8px 24px rgba(0,0,0,.18);transition:transform .22s,border-color .22s}
+.flow-node:hover{transform:translateY(-2px);border-color:#d2fff7}
+.flow-split{position:relative;z-index:1}
+.ai-art-header,.ai-art-footer{position:relative;z-index:2}
+.resilience-visual{background-image:linear-gradient(rgba(214,177,138,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(214,177,138,.045) 1px,transparent 1px),linear-gradient(145deg,rgba(52,43,35,.52),rgba(17,21,28,.25));background-size:34px 34px,34px 34px,auto}
+.res-ring{animation:resilience-turn 72s linear infinite}
+.ring-inner{animation-direction:reverse}
+.res-core{position:relative;z-index:2}
+.res-stage{z-index:3;box-shadow:0 8px 25px rgba(0,0,0,.2)}
+.method-steps article,.surface-grid article,.contrast-columns article,.res-method-grid article{transition:background-color .2s,border-color .2s}
+.surface-grid article:hover{background:rgba(124,224,210,.055)}
+.method-steps article:hover{background:rgba(154,175,255,.035)}
+.contrast-columns article:hover{background:#e6eee9}
+.res-method-grid article:hover{background:rgba(136,109,79,.06)}
+.problem-section,.method-section,.check-section,.boundary-section,.ai-thesis,.ai-surface,.ai-contrast,.ai-check,.res-question,.dependency-section,.res-method,.res-check{scroll-margin-top:24px}
+.section-kicker{display:inline-block}
+.lp-footer .wordmark-symbol{transform:skew(-19deg)}
+.lp-footer .brand-mark{display:none}
+@keyframes posture-orbit{to{transform:rotate(360deg)}}
+@keyframes core-pulse{0%,100%{transform:scale(.96);opacity:.4}50%{transform:scale(1.08);opacity:.9}}
+@keyframes resilience-turn{to{transform:rotate(360deg)}}
+@media(max-width:700px){
+  .lp-hero::before,.ai-hero::before,.res-hero::before{background-size:34px 34px;opacity:.15}
+  .posture-visual::after,.ai-hero-art::after,.resilience-visual::after{inset:8px}
+  .orbit-label{font-size:6px;padding:6px 7px}
+  .ai-hero-art{overflow:hidden}
+  .res-stage{max-width:34%;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){
+  .orbit-one,.orbit-two,.orbit-core::after,.res-ring{animation:none}
+  .flow-node,.method-steps article,.surface-grid article,.contrast-columns article,.res-method-grid article{transition:none}
+}
