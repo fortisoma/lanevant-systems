@@ -105,7 +105,8 @@ test("specialist pages expose a keyboard-operable skip link to the main landmark
     await page.keyboard.press("Tab");
     await expect(skipLink).toBeFocused();
     await expect.poll(() => skipLink.evaluate((node) => getComputedStyle(node).outlineStyle)).toBe("solid");
+    const expectedUrl = new URL("#main", page.url()).toString();
     await skipLink.press("Enter");
-    await expect(page).toHaveURL(new RegExp(`${landing.route.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&")}#main$`));
+    await expect(page).toHaveURL(expectedUrl);
   }
 });
