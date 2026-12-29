@@ -15,6 +15,7 @@ test("three landing pages have distinct audience, problem and primary action", (
   const content = Object.fromEntries(documents);
   assert.match(content["security-posture"], /FOR LEADERS RESPONSIBLE FOR DIGITAL RISK/);
   assert.match(content["security-posture"], /Frame your security review/);
+  assert.match(content["security-posture"], /class="posture-visual" role="img"/);
   assert.match(content["ai-systems-security"], /FOR AI PRODUCT, PLATFORM &amp; SECURITY TEAMS/);
   assert.match(content["ai-systems-security"], /Explore the AI system map/);
   assert.match(content["cyber-resilience"], /FOR TECHNOLOGY, OPERATIONS &amp; RISK LEADERS/);
@@ -29,6 +30,8 @@ test("each landing page has independent metadata, canonical route and LANEVANT i
     assert.match(html, /LANEVANT SYSTEMS/);
     assert.match(html, /name="description"/);
     assert.match(html, /property="og:title"/);
+    assert.match(html, /property="og:url"/);
+    assert.match(html, /name="twitter:card" content="summary"/);
     assert.match(html, new RegExp(`canonical" href="https://fortisoma\\.github\\.io/lanevant-systems/${page}/`));
     assert.match(html, /href="\.\.\//);
   }
