@@ -56,7 +56,7 @@ test("public claims remain bounded and do not imply current service availability
 test("landing page styles provide responsive and reduced-motion treatments", () => {
   assert.match(stylesheet, /@media\(max-width:700px\)/);
   assert.match(stylesheet, /@media\(prefers-reduced-motion:reduce\)/);
-  assert.match(stylesheet, /:focus-visible/);
+  assert.match(stylesheet, /:focus-visible/);\n  assert.match(stylesheet, /\\.lp-footer a:focus-visible/);\n  assert.match(stylesheet, /\\.skip-link:focus-visible/);\n  assert.match(stylesheet, /\\.checklist label:focus-within/);
   assert.match(stylesheet, /\.posture-visual/);
   assert.match(stylesheet, /\.ai-hero-art/);
   assert.match(stylesheet, /\.resilience-visual/);
