@@ -10,6 +10,8 @@ const documents = await Promise.all(pages.map(async (page) => [
 const stylesheet = await readFile(new URL("../src/landing-pages.css", import.meta.url), "utf8");
 const corporatePage = await readFile(new URL("../src/main.js", import.meta.url), "utf8");
 const script = await readFile(new URL("../src/landing-pages.js", import.meta.url), "utf8");
+const sitemap = await readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8");
+const robots = await readFile(new URL("../public/robots.txt", import.meta.url), "utf8");
 
 test("three landing pages have distinct audience, problem and primary action", () => {
   const content = Object.fromEntries(documents);
@@ -108,4 +110,13 @@ test("specialist pages have one primary heading, unique IDs and valid in-page de
       assert.ok(idSet.has(fragment), `${page} links to missing in-page destination #${fragment}`);
     }
   }
+});
+
+test("sitemap and robots declarations cover the corporate page and all specialist routes", () => {
+  const base = "https://fortisoma.github.io/lanevant-systems/";
+  const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+  const expected = [base, ...pages.map((page) => `${base}${page}/`)];
+  assert.deepEqual(sitemapUrls, expected);
+  assert.match(sitemap, /<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/);
+  assert.match(robots, new RegExp(`^Sitemap: ${base.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}sitemap\\.xml$`, "m"));
 });
