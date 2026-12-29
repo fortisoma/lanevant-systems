@@ -3,8 +3,10 @@ import { fileURLToPath } from "node:url";
 
 const page = (path) => fileURLToPath(new URL(path, import.meta.url));
 
-export default defineConfig({
-  base: "/lanevant-systems/",
+export default defineConfig(({ command }) => ({
+  // Vite's local dev server is rooted for Playwright; production assets retain
+  // the GitHub Pages repository subpath.
+  base: command === "serve" ? "/" : "/lanevant-systems/",
   build: {
     rollupOptions: {
       input: {
@@ -15,4 +17,4 @@ export default defineConfig({
       },
     },
   },
-});
+}));
