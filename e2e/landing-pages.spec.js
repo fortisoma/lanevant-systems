@@ -34,6 +34,7 @@ for (const landing of landingPages) {
 
     const checklist = page.locator("[data-checklist]");
     const checkboxes = checklist.getByRole("checkbox");
+    const initialResult = await checklist.locator(".check-result").textContent();
     await expect(checkboxes).toHaveCount(5);
     await checkboxes.nth(0).check();
     await checkboxes.nth(1).check();
@@ -41,7 +42,7 @@ for (const landing of landingPages) {
 
     await checklist.getByRole("button", { name: "Reset selections" }).click();
     await expect(checkboxes.nth(0)).not.toBeChecked();
-    await expect(checklist.locator(".check-result")).toContainText("Select the statements");
+    await expect(checklist.locator(".check-result")).toHaveText(initialResult);
     await expect(checkboxes.nth(0)).toBeFocused();
   });
 
