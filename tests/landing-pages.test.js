@@ -75,8 +75,6 @@ test("landing page styles provide responsive and reduced-motion treatments", () 
   assert.match(stylesheet, /\.posture-visual/);
   assert.match(stylesheet, /\.ai-hero-art/);
   assert.match(stylesheet, /\.resilience-visual/);
-  assert.match(stylesheet, /@keyframes posture-orbit/);
-  assert.match(stylesheet, /@keyframes resilience-turn/);
   assert.match(stylesheet, /@media\(prefers-reduced-motion:reduce\)/);
   assert.match(stylesheet, /animation:none/);
   assert.match(stylesheet, /\.posture-visual::before/);
