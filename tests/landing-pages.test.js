@@ -99,8 +99,8 @@ test("specialist journeys return visitors to the central engagement pathways", (
 
 test("specialist pages have one primary heading, unique IDs and valid in-page destinations", () => {
   for (const [page, html] of documents) {
-    assert.equal((html.match(/<h1\\b/g) || []).length, 1, `${page} must expose exactly one primary heading`);
-    const ids = [...html.matchAll(/\\bid="([^"]+)"/g)].map((match) => match[1]);
+    assert.equal((html.match(/<h1\b/g) || []).length, 1, `${page} must expose exactly one primary heading`);
+    const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
     assert.equal(new Set(ids).size, ids.length, `${page} must not contain duplicate IDs`);
     const idSet = new Set(ids);
     const fragments = [...html.matchAll(/href="#([^"]+)"/g)].map((match) => match[1]);
