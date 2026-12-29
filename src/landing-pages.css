@@ -1,5 +1,3 @@
-@import url("./style.css");
-
 :root{--lp-ink:#0b111b;--lp-paper:#e9ece8;--lp-blue:#9aafff;--lp-teal:#7ce0d2;--lp-muted:#9aa9bd;--lp-line:rgba(190,208,235,.2);--lp-mono:"IBM Plex Mono",monospace;--lp-display:"Space Grotesk",sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
