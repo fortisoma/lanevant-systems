@@ -210,3 +210,39 @@ test("architecture popups work from the keyboard and move focus into the dialog"
   await expect(dialog).not.toBeVisible();
   await expect(node).toBeFocused();
 });
+
+test("architecture diagram controls expose individual accessible names", async ({ page }) => {
+  await page.goto("/");
+  const labels = [
+    "Explore threat activity",
+    "Explore identity controls",
+    "Explore the attack surface",
+    "Explore security controls",
+    "Explore protected assets",
+    "Explore security detection",
+    "Explore response and recovery",
+  ];
+  for (const label of labels) {
+    const control = page.getByRole("button", { name: label, exact: true });
+    await expect(control).toHaveCount(1);
+    await expect(control).toHaveAttribute("tabindex", "0");
+  }
+});
+
+test("architecture modal keeps keyboard focus inside while open", async ({ page }) => {
+  await page.goto("/");
+  const node = page.locator('[data-topology-node="threat"]');
+  const dialog = page.getByRole("dialog");
+  const close = dialog.getByRole("button", { name: "Close component details" });
+  await node.focus();
+  await page.keyboard.press("Enter");
+  await expect(dialog).toBeVisible();
+  await expect(close).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(close).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await expect(close).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(dialog).not.toBeVisible();
+  await expect(node).toBeFocused();
+});
