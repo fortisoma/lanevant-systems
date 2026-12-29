@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://fortisoma.github.io/lanevant-systems/sitemap.xml
