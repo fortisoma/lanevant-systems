@@ -22,7 +22,7 @@ Record explicit approval for each item:
 - [ ] **Processors and transfers:** approved providers, contracts/terms, data locations and any international-transfer safeguards.
 - [ ] **Operational handling:** acknowledgement wording, triage ownership, response expectations, escalation and a process for misdirected or sensitive submissions.
 
-No personal email address, mailbox, CRM account, API key, webhook or production secret may be inferred or invented.
+No personal email address, mailbox, CRM account, API key, webhook or production secret may be inferred or invented. The proposed target ownership model is ACQUIRA for acquisition and MERIDIAN for the canonical CRM/customer lifecycle; this remains a proposed architecture, not evidence that either system has a production-ready intake interface. See [meridian-acquira-enquiry-routing.md](meridian-acquira-enquiry-routing.md). HubSpot is not selected by this proposal.
 
 ## Minimum data design
 
