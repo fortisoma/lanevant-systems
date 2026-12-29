@@ -14,6 +14,7 @@ const sitemap = await readFile(new URL("../public/sitemap.xml", import.meta.url)
 const robots = await readFile(new URL("../public/robots.txt", import.meta.url), "utf8");
 const enquiryGate = await readFile(new URL("../docs/enquiry-intake-readiness.md", import.meta.url), "utf8");
 const routingArchitecture = await readFile(new URL("../docs/meridian-acquira-enquiry-routing.md", import.meta.url), "utf8");
+const eventContract = await readFile(new URL("../docs/enquiry-event-contract-draft.md", import.meta.url), "utf8");
 const readme = await readFile(new URL("../README.md", import.meta.url), "utf8");
 
 test("three landing pages have distinct audience, problem and primary action", () => {
