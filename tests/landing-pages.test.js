@@ -8,6 +8,7 @@ const documents = await Promise.all(pages.map(async (page) => [
   await readFile(new URL(`../${page}/index.html`, import.meta.url), "utf8"),
 ]));
 const stylesheet = await readFile(new URL("../src/landing-pages.css", import.meta.url), "utf8");
+const corporatePage = await readFile(new URL("../src/main.js", import.meta.url), "utf8");
 const script = await readFile(new URL("../src/landing-pages.js", import.meta.url), "utf8");
 
 test("three landing pages have distinct audience, problem and primary action", () => {
@@ -59,4 +60,10 @@ test("landing page styles provide responsive and reduced-motion treatments", () 
   assert.match(stylesheet, /\.posture-visual/);
   assert.match(stylesheet, /\.ai-hero-art/);
   assert.match(stylesheet, /\.resilience-visual/);
+});
+
+test("corporate engagement pathways link to their focused landing pages", () => {
+  assert.match(corporatePage, /href="\.\/security-posture\//);
+  assert.match(corporatePage, /href="\.\/ai-systems-security\//);
+  assert.match(corporatePage, /href="\.\/cyber-resilience\//);
 });
