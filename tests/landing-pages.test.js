@@ -161,3 +161,12 @@ test("draft event contract defines guarded, idempotent routing without authorisi
   assert.match(eventContract, /must not claim to offer an active enquiry channel/);
   assert.match(readme, /enquiry-event-contract-draft\.md/);
 });
+
+
+test("MERIDIAN and ACQUIRA integration remains blocked until authoritative interfaces and owners are verified", () => {
+  assert.match(eventContract, /Repository and interface discovery \(2026-12-29\)/);
+  assert.match(eventContract, /does \*\*not\*\* prove that the systems do not exist elsewhere/);
+  assert.match(eventContract, /No authoritative MERIDIAN or ACQUIRA API specification, event schema, authentication contract, sandbox endpoint, or accountable service owner/);
+  assert.match(eventContract, /do not create a speculative adapter, endpoint, payload mapping, webhook, CRM write, or integration test/);
+  assert.match(eventContract, /non-production test environment are identified and accessible/);
+});
