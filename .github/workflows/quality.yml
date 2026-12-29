@@ -2,9 +2,9 @@ name: Website quality
 
 on:
   push:
-    branches: [main, engineering/website-foundation-v1]
+    branches: [main, engineering/website-foundation-v1, 'landing-pages/**']
   pull_request:
-    branches: [main]
+    branches: [main, engineering/website-foundation-v1]
 
 permissions:
   contents: read
