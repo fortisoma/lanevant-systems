@@ -54,7 +54,10 @@ test("educational checklists are client-side and never collect or transmit respo
   }
   assert.match(script, /addEventListener\("change"/);
   assert.match(script, /data-reset/);
-  assert.match(content["security-posture"], /remain visible only while this page is open/);\n  assert.match(content["security-posture"], /not transmitted or stored/);\n  assert.doesNotMatch(script, /fetch\(|localStorage|sessionStorage|XMLHttpRequest|sendBeacon/);
+  const securityPage = documents.find(([page]) => page === "security-posture")[1];
+  assert.match(securityPage, /remain visible only while this page is open/);
+  assert.match(securityPage, /not transmitted or stored/);
+  assert.doesNotMatch(script, /fetch\(|localStorage|sessionStorage|XMLHttpRequest|sendBeacon/);
 });
 
 test("public claims remain bounded and do not imply current service availability", () => {
