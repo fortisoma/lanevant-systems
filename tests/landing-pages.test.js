@@ -28,7 +28,7 @@ test("each landing page has independent metadata, canonical route and LANEVANT i
   for (const [page, html] of documents) {
     assert.match(html, /<html lang="en-GB"/);
     assert.match(html, /LANEVANT SYSTEMS/);
-    assert.match(html, /class="wordmark-symbol" aria-hidden="true"/);
+    assert.equal((html.match(/class="wordmark-symbol" aria-hidden="true"/g) || []).length, 2, `${page} header and footer must use the same LV mark`);
     assert.match(html, /family=DM\+Mono/);
     assert.match(html, /name="description"/);
     assert.match(html, /property="og:title"/);
@@ -75,6 +75,9 @@ test("landing page styles provide responsive and reduced-motion treatments", () 
   assert.match(stylesheet, /\.posture-visual/);
   assert.match(stylesheet, /\.ai-hero-art/);
   assert.match(stylesheet, /\.resilience-visual/);
+  assert.match(stylesheet, /@keyframes posture-orbit/);
+  assert.match(stylesheet, /@keyframes resilience-turn/);
+  assert.match(stylesheet, /prefers-reduced-motion:reduce\}\{\n  \.orbit-one/);
   assert.match(stylesheet, /\.posture-visual::before/);
   assert.match(stylesheet, /\.ai-hero-art::before/);
   assert.match(stylesheet, /\.resilience-visual::before/);
