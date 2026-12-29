@@ -60,7 +60,68 @@ for (const landing of landingPages) {
     await expect(page.getByRole("link", { name: new RegExp(landing.action) })).toHaveAttribute("href", landing.target);
 
     await page.getByRole("link", { name: new RegExp(landing.action) }).click();
-    ));
+    await expect(page).toHaveURL(new RegExp(`${landing.target}import { test, expect } from "@playwright/test";
+
+const landingPages = [
+  {
+    route: "/security-posture/",
+    heading: "Know where you stand.",
+    action: "Frame your security review",
+    target: "#posture-check",
+  },
+  {
+    route: "/ai-systems-security/",
+    heading: "Your AI is a system.",
+    action: "Explore the AI system map",
+    target: "#system-map",
+  },
+  {
+    route: "/cyber-resilience/",
+    heading: "When disruption happens,",
+    action: "Challenge your assumptions",
+    target: "#resilience-check",
+  },
+];
+
+for (const landing of landingPages) {
+  test(`${landing.route} presents its own audience journey and private reflection`, async ({ page }) => {
+    await page.goto(landing.route);
+    await expect(page).toHaveTitle(/LANEVANT SYSTEMS/);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(landing.heading);
+    await expect(page.getByRole("link", { name: new RegExp(landing.action) })).toHaveAttribute("href", landing.target);
+
+    await page.getByRole("link", { name: new RegExp(landing.action) }).click();
+    await expect(page).toHaveURL(new RegExp(`${landing.target}import { test, expect } from "@playwright/test";
+
+const landingPages = [
+  {
+    route: "/security-posture/",
+    heading: "Know where you stand.",
+    action: "Frame your security review",
+    target: "#posture-check",
+  },
+  {
+    route: "/ai-systems-security/",
+    heading: "Your AI is a system.",
+    action: "Explore the AI system map",
+    target: "#system-map",
+  },
+  {
+    route: "/cyber-resilience/",
+    heading: "When disruption happens,",
+    action: "Challenge your assumptions",
+    target: "#resilience-check",
+  },
+];
+
+for (const landing of landingPages) {
+  test(`${landing.route} presents its own audience journey and private reflection`, async ({ page }) => {
+    await page.goto(landing.route);
+    await expect(page).toHaveTitle(/LANEVANT SYSTEMS/);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(landing.heading);
+    await expect(page.getByRole("link", { name: new RegExp(landing.action) })).toHaveAttribute("href", landing.target);
+
+));
 
     const checklist = page.locator("[data-checklist]");
     const checkboxes = checklist.getByRole("checkbox");
