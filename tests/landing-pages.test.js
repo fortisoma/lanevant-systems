@@ -13,6 +13,8 @@ const script = await readFile(new URL("../src/landing-pages.js", import.meta.url
 const sitemap = await readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8");
 const robots = await readFile(new URL("../public/robots.txt", import.meta.url), "utf8");
 const enquiryGate = await readFile(new URL("../docs/enquiry-intake-readiness.md", import.meta.url), "utf8");
+const routingArchitecture = await readFile(new URL("../docs/meridian-acquira-enquiry-routing.md", import.meta.url), "utf8");
+const readme = await readFile(new URL("../README.md", import.meta.url), "utf8");
 
 test("three landing pages have distinct audience, problem and primary action", () => {
   const content = Object.fromEntries(documents);
@@ -134,4 +136,15 @@ test("enquiry intake remains gated behind explicit approval and security control
   assert.match(enquiryGate, /rate limiting/);
   assert.match(enquiryGate, /No secrets or provider credentials in browser code/);
   assert.match(enquiryGate, /The form remains \*\*disabled\*\*/);
+});
+
+
+test("proposed enquiry routing preserves ACQUIRA and MERIDIAN ownership without implying an active integration", () => {
+  assert.match(routingArchitecture, /Status:\*\* Proposed target architecture/);
+  assert.match(routingArchitecture, /\*\*ACQUIRA\*\* owns acquisition activity/);
+  assert.match(routingArchitecture, /\*\*MERIDIAN\*\* owns the canonical commercial relationship/);
+  assert.match(routingArchitecture, /Anonymous page visits and content interactions must not create identifiable CRM or acquisition records/);
+  assert.match(routingArchitecture, /HubSpot is not selected/);
+  assert.match(routingArchitecture, /No form, submission API, tracking pixel or personal-data capture is authorised/);
+  assert.match(readme, /meridian-acquira-enquiry-routing\.md/);
 });
