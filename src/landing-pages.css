@@ -14,7 +14,7 @@ body.landing{margin:0;background:var(--lp-ink);color:#eef2f8;font-family:var(--l
 .header-context{color:#8e9cb0}
 .header-link{text-decoration:none;color:#c1ceff;font-size:10px}
 .header-link span,.text-link span{color:var(--lp-teal);margin-left:6px}
-.lp-header a:focus-visible,.primary-cta:focus-visible,.text-link:focus-visible,.reset-button:focus-visible{outline:2px solid var(--lp-teal);outline-offset:5px}
+.lp-header a:focus-visible,.lp-footer a:focus-visible,.primary-cta:focus-visible,.text-link:focus-visible,.reset-button:focus-visible{outline:2px solid var(--lp-teal);outline-offset:5px}\n.skip-link:focus-visible{left:8px;outline:3px solid #405e9e;outline-offset:3px}\n.checklist label:focus-within{outline:2px solid #405e9e;outline-offset:4px}\n.ai-check .checklist label:focus-within{outline-color:#397e78}\n.res-check .checklist label:focus-within{outline-color:#886d4f}
 .lp-hero{padding:30px clamp(22px,6vw,88px) 22px;background:radial-gradient(ellipse at 78% 45%,rgba(64,91,140,.18),transparent 48%),#0b111b}
 .hero-index,.hero-foot{display:flex;justify-content:space-between;gap:20px;color:#8091a9;font-size:8px}
 .hero-grid{max-width:1480px;margin:0 auto;min-height:650px;padding:clamp(54px,8vw,118px) 0;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(360px,.9fr);gap:clamp(42px,7vw,110px);align-items:center}
