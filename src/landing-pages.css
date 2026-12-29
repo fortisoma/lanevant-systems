@@ -233,8 +233,6 @@ body.landing{margin:0;background:var(--lp-ink);color:#eef2f8;font-family:var(--l
 .res-method-grid article:hover{background:rgba(136,109,79,.06)}
 .problem-section,.method-section,.check-section,.boundary-section,.ai-thesis,.ai-surface,.ai-contrast,.ai-check,.res-question,.dependency-section,.res-method,.res-check{scroll-margin-top:24px}
 .section-kicker{display:inline-block}
-.lp-footer .wordmark-symbol{transform:skew(-19deg)}
-.lp-footer .brand-mark{display:none}
 @keyframes posture-orbit{to{transform:rotate(360deg)}}
 @keyframes core-pulse{0%,100%{transform:scale(.96);opacity:.4}50%{transform:scale(1.08);opacity:.9}}
 @keyframes resilience-turn{to{transform:rotate(360deg)}}
