@@ -77,6 +77,8 @@ The six capability cards open accessible, native-dialog detail panels. Each pane
 
 The website includes an engagement-philosophy section and a short FAQ. These explain the intended reasoning process without promising availability, deliverables, emergency response, certifications or service levels. The enquiry status is deliberately explicit: the current website does not accept or transmit enquiries. A live contact path must not be added until an authorised destination, privacy notice and handling process are configured.
 
+The proposed implementation gate is documented in [docs/enquiry-intake-readiness.md](docs/enquiry-intake-readiness.md). It defines the approvals, data-minimisation, security, accessibility, operational and release checks required before any enquiry form is enabled. This specification does not approve data collection or make an enquiry channel live.
+
 The FAQ uses native HTML disclosure controls to remain functional without JavaScript.
 
 ## Sector context and research framework
