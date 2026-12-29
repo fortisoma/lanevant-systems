@@ -90,3 +90,9 @@ test("corporate engagement pathways link to their focused landing pages", () => 
   assert.match(corporatePage, /href="\.\/ai-systems-security\//);
   assert.match(corporatePage, /href="\.\/cyber-resilience\//);
 });
+
+test("specialist journeys return visitors to the central engagement pathways", () => {
+  for (const [page, html] of documents) {
+    assert.match(html, /href="\.\.\/#engagement">Review intended engagement pathways/);
+  }
+});
