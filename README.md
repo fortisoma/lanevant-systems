@@ -108,5 +108,6 @@ LANEVANT's evidence-led competitive engineering foundation is documented in:
 - [RCSP-003 — Rapid7 Product Intelligence & Capability Decomposition](docs/rcsp-003-rapid7-product-intelligence-decomposition.md): public-source product inventory, capability crosswalk, architecture observations, LANEVANT repository maturity boundary and proposed first competitive wedge.
 - [RCSP-004 — Asset Evidence Foundation](docs/rcsp-004-asset-evidence-foundation.md): versioned asset evidence schema, tenant-scoped references, provenance-aware claims, strict dependency-free validator and synthetic regression tests.
 - [RCSP-005 — Asset Identity Resolution](docs/rcsp-005-asset-identity-resolution.md): conservative tenant- and asset-type-scoped identity linking, weak-signal handling, conflict reporting and deterministic synthetic tests.
+- [RCSP-006 — Exposure Finding & Evidence Correlation](docs/rcsp-006-exposure-finding-correlation.md): versioned finding observations, provenance references, severity/confidence separation, explicit lifecycle transitions and deterministic correlation.
 
 These are internal engineering specifications and strategic ambitions, not evidence of implemented security capabilities or demonstrated superiority. They do not authorise customer-data ingestion, third-party scanning, production deployment, public superiority claims or additional spending.
