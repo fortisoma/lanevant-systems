@@ -5,7 +5,7 @@ function correlationKey(record) {
     record.tenant_id,
     record.asset_ref,
     record.finding_type,
-    record.title.trim().toLowerCase().replace(/\\s+/g, " ")
+    record.title.trim().toLowerCase().replace(/\s+/g, " ")
   ]);
 }
 
@@ -91,7 +91,7 @@ function correlateExposureFindings(observations) {
       tenant_id: items[0].record.tenant_id,
       asset_ref: items[0].record.asset_ref,
       finding_type: items[0].record.finding_type,
-      title: items[0].record.title.trim().replace(/\\s+/g, " "),
+      title: items[0].record.title.trim().replace(/\s+/g, " "),
       lifecycle_state: lifecycle,
       first_seen: events[0].detected_at,
       last_seen: events[events.length - 1].detected_at,
