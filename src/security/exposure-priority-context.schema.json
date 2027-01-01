@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:lanevant:schema:exposure-priority-context:1.0.0",
+  "title": "LANEVANT Exposure Priority Context",
+  "description": "An explicitly attributed assessment context used for explainable prioritisation; not an objective risk measurement.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "tenant_id", "asset_ref", "asset_criticality", "reachability", "evidence_assessment", "assessor_ref", "assessment_ref", "assessed_at"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "tenant_id": { "type": "string", "minLength": 3, "maxLength": 128, "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]*$" },
+    "asset_ref": { "type": "string", "minLength": 3, "maxLength": 256, "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:/-]*$" },
+    "asset_criticality": { "type": "string", "enum": ["critical", "high", "medium", "low", "unknown"] },
+    "reachability": { "type": "string", "enum": ["internet_reachable", "externally_reachable", "internal_only", "isolated", "unknown"] },
+    "evidence_assessment": { "type": "string", "enum": ["independently_verified", "corroborated", "single_source", "unverified", "unknown"] },
+    "assessor_ref": { "type": "string", "minLength": 1, "maxLength": 256 },
+    "assessment_ref": { "type": "string", "minLength": 1, "maxLength": 256 },
+    "assessed_at": { "type": "string", "format": "date-time" }
+  }
+}
