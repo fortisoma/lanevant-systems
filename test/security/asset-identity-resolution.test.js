@@ -108,3 +108,9 @@ test("does not mutate evidence records", () => {
 test("rejects non-array input without throwing", () => {
   assert.equal(resolveAssetIdentities(null).invalid_records[0].code, "array_required");
 });
+
+test("reports a strong identity with no matching peer as unresolved", () => {
+  const result = resolveAssetIdentities([record()]);
+  assert.equal(result.groups.length, 0);
+  assert.equal(result.unresolved[0].reason, "strong_identity_has_no_matching_peer");
+});
