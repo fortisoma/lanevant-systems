@@ -114,6 +114,19 @@ function resolveAssetIdentities(records) {
     }))
     .sort((a, b) => a.identity_key.localeCompare(b.identity_key));
 
+  for (const [identity_key, members] of grouped) {
+    if (members.length === 1) {
+      const member = members[0];
+      unresolved.push({
+        record_index: member.record_index,
+        evidence_id: member.evidence_id,
+        asset_ref: member.asset_ref,
+        reason: "strong_identity_has_no_matching_peer",
+        weak_signals: []
+      });
+    }
+  }
+
   conflicts.sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b)));
   unresolved.sort((a, b) => a.evidence_id.localeCompare(b.evidence_id));
   invalid_records.sort((a, b) => a.index - b.index);
