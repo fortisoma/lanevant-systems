@@ -92,3 +92,14 @@ test("is deterministic regardless of input order and does not mutate records", (
 test("rejects non-array input safely", () => {
   assert.equal(correlateExposureFindings(null).invalid_observations[0].code, "array_required");
 });
+
+test("normalises title whitespace for correlation without changing tenant or asset scope", () => {
+  const differentlyFormatted = finding({
+    finding_id: "8d8f3f5b-0f57-4d91-9f16-62ec4a7e8e13",
+    title: "  OUTDATED   COMPONENT VERSION  ",
+    detected_at: "2026-12-31T11:00:00Z"
+  });
+  const result = correlateExposureFindings([finding(), differentlyFormatted]);
+  assert.equal(result.findings.length, 1);
+  assert.equal(result.findings[0].events.length, 2);
+});
