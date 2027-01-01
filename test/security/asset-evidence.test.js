@@ -72,6 +72,15 @@ test("rejects invalid date-time values", () => {
   assert.ok(validateAssetEvidence(record).errors.some((error) => error.path === "collected_at"));
 });
 
+test("rejects impossible calendar dates and out-of-range clock values", () => {
+  const impossibleDate = validRecord();
+  impossibleDate.collected_at = "2026-02-30T10:01:00.000Z";
+  assert.ok(validateAssetEvidence(impossibleDate).errors.some((error) => error.path === "collected_at"));
+  const invalidClock = validRecord();
+  invalidClock.collected_at = "2026-12-31T25:01:00Z";
+  assert.ok(validateAssetEvidence(invalidClock).errors.some((error) => error.path === "collected_at"));
+});
+
 test("rejects source observations later than collection time", () => {
   const record = validRecord();
   record.source.observed_at = "2027-01-01T10:02:00.000Z";
