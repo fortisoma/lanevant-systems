@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://lanevant.example/schemas/asset-evidence-1.0.0.json",
+  "$id": "urn:lanevant:schema:asset-evidence:1.0.0",
   "title": "LANEVANT Asset Evidence Record",
   "description": "A tenant-scoped, provenance-preserving observation about a digital asset. This contract does not authorise collection or scanning.",
   "type": "object",
