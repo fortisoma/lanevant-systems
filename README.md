@@ -105,5 +105,6 @@ The website quality workflow installs all three browser engines and runs the cro
 LANEVANT's evidence-led competitive engineering foundation is documented in:
 - [RCSP-001 — Rapid7 Competitive Superiority Programme](docs/rcsp-001-competitive-superiority-programme.md): competitive scope, eight strategic pillars, PREMA LATTICE boundary, benchmark protocol, stage gates and approval boundaries.
 - [RCSP-002 — Competitive Evidence Register and Scorecard Schema](docs/rcsp-002-competitive-evidence-scorecard.md): evidence provenance, comparison rules, maturity levels and criteria for substantiated superiority claims.
+- [RCSP-003 — Rapid7 Product Intelligence & Capability Decomposition](docs/rcsp-003-rapid7-product-intelligence-decomposition.md): public-source product inventory, capability crosswalk, architecture observations, LANEVANT repository maturity boundary and proposed first competitive wedge.
 
 These are internal engineering specifications and strategic ambitions, not evidence of implemented security capabilities or demonstrated superiority. They do not authorise customer-data ingestion, third-party scanning, production deployment, public superiority claims or additional spending.
