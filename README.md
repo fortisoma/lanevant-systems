@@ -99,3 +99,11 @@ npm run test:e2e
 ```
 
 The website quality workflow installs all three browser engines and runs the cross-browser suite alongside the static contract tests and production build. Passing automated browser tests is not a substitute for manual screen-reader testing or a final visual/content review.
+
+## Competitive engineering programme
+
+LANEVANT's evidence-led competitive engineering foundation is documented in:
+- [RCSP-001 — Rapid7 Competitive Superiority Programme](docs/rcsp-001-competitive-superiority-programme.md): competitive scope, eight strategic pillars, PREMA LATTICE boundary, benchmark protocol, stage gates and approval boundaries.
+- [RCSP-002 — Competitive Evidence Register and Scorecard Schema](docs/rcsp-002-competitive-evidence-scorecard.md): evidence provenance, comparison rules, maturity levels and criteria for substantiated superiority claims.
+
+These are internal engineering specifications and strategic ambitions, not evidence of implemented security capabilities or demonstrated superiority. They do not authorise customer-data ingestion, third-party scanning, production deployment, public superiority claims or additional spending.
